@@ -5,6 +5,8 @@ import {
   Clapperboard,
   Crosshair,
   Download,
+  Eye,
+  Loader2,
   Plus,
   Sparkles,
   Upload,
@@ -51,7 +53,7 @@ import {
   type TimelineTrack,
 } from "./CompositionTimeline";
 import { FormationControls } from "./Controls";
-import { DevToolsButton } from "./DevToolsButton";
+import { useHomeCopy } from "./visual/useHomeCopy";
 import { OverlayInspector } from "./OverlayInspector";
 import { PerformingExportDialog } from "./PerformingExportDialog";
 import { PerformerSignalRenderer } from "./PerformerSignalRenderer";
@@ -73,6 +75,10 @@ interface PerformingWorkspaceProps {
   project: PerformingProject;
   src: string;
   onBack: () => void;
+  backToProjects: boolean;
+  onPractice: () => void;
+  switchingWorkspace: boolean;
+  workspaceError: string | null;
   onProjectChange: (project: PerformingProject) => void;
   onCalibrationChange: (project: PerformingProject) => void;
 }
@@ -158,9 +164,14 @@ export function PerformingWorkspace({
   project,
   src,
   onBack,
+  backToProjects,
+  onPractice,
+  switchingWorkspace,
+  workspaceError,
   onProjectChange,
   onCalibrationChange,
 }: PerformingWorkspaceProps) {
+  const copy = useHomeCopy();
   const { language, t, translateText } = useLanguage();
   const { videoRef, videoProps, state, actions } = usePlayer();
   const clipVideoRef = useRef<HTMLVideoElement>(null);
@@ -741,6 +752,7 @@ export function PerformingWorkspace({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (switchingWorkspace) return;
       const target = event.target as HTMLElement;
       if (
         target.tagName === "INPUT" ||
@@ -770,7 +782,7 @@ export function PerformingWorkspace({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [actions, jumpBeat, selectedId]);
+  }, [actions, jumpBeat, selectedId, switchingWorkspace]);
 
   useEffect(() => {
     const area = stageAreaRef.current;
@@ -795,11 +807,16 @@ export function PerformingWorkspace({
   }, [mediaAspectRatio]);
 
   return (
-    <div className="flex h-full w-full flex-col bg-black">
-      <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
+    <div className="dm-editor-shell dm-performance-editor flex h-full w-full flex-col bg-black" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
+      <header className="dm-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
         <button
           type="button"
-          onClick={onBack}
+          disabled={switchingWorkspace}
+          title={backToProjects ? copy.projects : copy.back}
+          onClick={() => {
+            actions.pause();
+            onBack();
+          }}
           className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -811,9 +828,18 @@ export function PerformingWorkspace({
         >
           {project.name}
         </span>
-        <span className="shrink-0 rounded-full border border-violet-400/20 bg-violet-400/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-violet-300">
-          {t("演出")}
-        </span>
+        <button
+          type="button"
+          disabled={switchingWorkspace}
+          onClick={() => {
+            actions.pause();
+            onPractice();
+          }}
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+        >
+          {switchingWorkspace ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Eye className="h-3.5 w-3.5" aria-hidden="true" />}
+          {copy.practice}
+        </button>
         <button
           type="button"
           onClick={() => {
@@ -826,8 +852,8 @@ export function PerformingWorkspace({
           <Download className="h-3.5 w-3.5" />
           {t("导出")}
         </button>
-        <DevToolsButton />
       </header>
+      {workspaceError && <p role="alert" className="shrink-0 bg-red-950/40 px-4 py-2 text-xs text-red-200">{translateText(workspaceError)}</p>}
 
       <div className="flex min-h-0 flex-1">
         <div className="relative flex min-w-0 flex-1 flex-col">
@@ -946,7 +972,7 @@ export function PerformingWorkspace({
                 onClick={() => setCalibrationOpen((open) => !open)}
                 className={`flex h-6 w-6 items-center justify-center rounded-md transition-colors ${
                   calibrationOpen
-                    ? "bg-blue-500/20 text-blue-300"
+                    ? "bg-dm-accent/20 text-dm-accent"
                     : "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-neutral-200"
                 }`}
               >
@@ -1029,7 +1055,7 @@ export function PerformingWorkspace({
       </div>
 
       <aside
-        className={`flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950 ${
+        className={`dm-panel flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950 ${
           language === "en"
             ? "w-[clamp(340px,30vw,420px)]"
             : "w-[clamp(300px,28vw,380px)]"
@@ -1077,7 +1103,7 @@ export function PerformingWorkspace({
           <div
             role="tablist"
             aria-label={t("素材库")}
-            className="mx-3 grid shrink-0 grid-cols-2 rounded-lg bg-neutral-900 p-0.5 text-sm"
+            className="dm-segmented mx-3 grid shrink-0 grid-cols-2 rounded-lg bg-neutral-900 p-0.5 text-sm"
           >
             {([
               ["generated", "生成素材", Sparkles],
@@ -1111,8 +1137,8 @@ export function PerformingWorkspace({
                 className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs transition-colors ${
                   libraryTab === id
                     ? id === "clips"
-                      ? "bg-[#30E6FF] text-black"
-                      : "bg-violet-500 text-white"
+                      ? "bg-dm-accent text-dm-on-accent"
+                      : "bg-dm-accent text-dm-on-accent"
                     : "text-neutral-400 hover:text-white"
                 }`}
               >
@@ -1130,7 +1156,7 @@ export function PerformingWorkspace({
             {libraryTab === "clips" ? (
               <div
                 className={`min-h-full px-3 pb-3 transition-colors ${
-                  clipDropActive ? "bg-[#30E6FF]/[0.04]" : ""
+                  clipDropActive ? "bg-dm-accent/[0.04]" : ""
                 }`}
                 onDragEnter={(event) => {
                   if (!event.dataTransfer.types.includes("Files")) return;
@@ -1170,10 +1196,10 @@ export function PerformingWorkspace({
               type="button"
               onClick={() => clipInputRef.current?.click()}
               disabled={addingClips}
-              className={`flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-[11px] text-[#30E6FF] transition-colors disabled:opacity-40 ${
+              className={`flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-[11px] text-dm-accent transition-colors disabled:opacity-40 ${
                 clipDropActive
-                  ? "border-[#30E6FF]/70 bg-[#30E6FF]/15"
-                  : "border-[#30E6FF]/25 bg-[#30E6FF]/5 hover:border-[#30E6FF]/50 hover:bg-[#30E6FF]/10"
+                  ? "border-dm-accent/70 bg-dm-accent/15"
+                  : "border-dm-accent/25 bg-dm-accent/5 hover:border-dm-accent/50 hover:bg-dm-accent/10"
               }`}
             >
               {clipDropActive ? (
@@ -1228,7 +1254,7 @@ export function PerformingWorkspace({
                     }}
                     className={`flex w-full cursor-grab items-center gap-3 rounded-lg border p-2 text-left transition-colors active:cursor-grabbing ${
                       selectedId === clip.id && placed
-                        ? "border-[#30e6ff66] bg-[#30E6FF]/10"
+                        ? "border-dm-accent/40 bg-dm-accent/10"
                         : "border-white/[0.07] bg-black/30 hover:border-white/15 hover:bg-white/[0.035] active:border-white/25"
                     }`}
                   >
@@ -1269,7 +1295,7 @@ export function PerformingWorkspace({
                       <span className="mt-1 flex items-center gap-2 text-[10px] tabular-nums text-neutral-600">
                         <span>{formatTime(clip.sourceDuration)}</span>
                         {instanceCount > 0 && (
-                          <span className="rounded bg-[#30E6FF]/10 px-1.5 py-0.5 text-[#30E6FF]">
+                          <span className="rounded bg-dm-accent/10 px-1.5 py-0.5 text-dm-accent">
                             {t("时间线 ×")}{instanceCount}
                           </span>
                         )}

@@ -37,7 +37,6 @@ import { FormationControls } from "./Controls";
 import { cn } from "@/lib/cn";
 import { PausedVideoFrame } from "./PausedVideoFrame";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { DevToolsButton } from "./DevToolsButton";
 
 type Endpoint = "start" | "end";
 const HISTORY_LIMIT = 5;
@@ -515,8 +514,8 @@ export function FormationEditorPage({
   };
 
   return (
-    <div className="flex h-full w-full flex-col bg-black">
-      <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
+    <div className="dm-editor-shell dm-formation-editor flex h-full w-full flex-col bg-black">
+      <header className="dm-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
         <button
           type="button"
           onClick={onBack}
@@ -527,7 +526,6 @@ export function FormationEditorPage({
           {t("返回")}
         </button>
         <span className="flex-1 text-sm font-semibold text-white">{t("编辑走位")}</span>
-        <DevToolsButton />
       </header>
 
       <div className="flex min-h-0 flex-1">

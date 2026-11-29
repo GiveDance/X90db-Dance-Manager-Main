@@ -15,8 +15,18 @@ import type { PerformingProject, SavedDanceMeta } from "@/lib/types";
 import { formatTime } from "@/lib/format";
 import type { WorkspaceMode } from "./Home";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { ProjectGallery } from "./ProjectGallery";
+import type { LibraryView, ProjectDeletionTarget } from "./visual/libraryNavigation";
+import { pairProjects } from "@/lib/projectLibrary";
+export type { ProjectPair } from "@/lib/projectLibrary";
 
-interface ProjectLibraryProps {
+export interface ProjectLibraryProps {
+  view?: "grid" | "gallery";
+  previewEnabled?: boolean;
+  libraryView?: LibraryView;
+  onLibraryViewChange: (view: LibraryView) => void;
+  onDeleteProject: (target: ProjectDeletionTarget) => Promise<boolean>;
+  onNewProject?: () => void;
   mode: WorkspaceMode;
   dances: SavedDanceMeta[];
   performingProjects: PerformingProject[];
@@ -32,64 +42,6 @@ interface ProjectLibraryProps {
   onExportLearning: (id: string) => void;
   onDeleteLearning: (id: string) => void;
   onDeletePerforming: (id: string) => void;
-}
-
-interface ProjectPair {
-  id: string;
-  learning?: SavedDanceMeta;
-  performing?: PerformingProject;
-  updatedAt: number;
-}
-
-function mediaKey(
-  name: string,
-  size: number | undefined,
-  duration: number | undefined,
-) {
-  const normalizedName = name.toLocaleLowerCase().replace(/\.[^.]+$/, "");
-  return `${normalizedName}:${size ?? 0}:${Math.round((duration ?? 0) * 10)}`;
-}
-
-function pairProjects(
-  dances: SavedDanceMeta[],
-  performingProjects: PerformingProject[],
-): ProjectPair[] {
-  const unusedPerforming = new Map(
-    performingProjects.map((project) => [project.id, project]),
-  );
-  const pairs: ProjectPair[] = dances.map((learning) => {
-    const linked =
-      performingProjects.find(
-        (project) =>
-          unusedPerforming.has(project.id) &&
-          project.learningProjectId === learning.id,
-      ) ??
-      performingProjects.find(
-        (project) =>
-          unusedPerforming.has(project.id) &&
-          mediaKey(
-            project.sourceName ?? project.name,
-            project.size,
-            project.duration,
-          ) === mediaKey(learning.name, learning.size, learning.duration),
-      );
-    if (linked) unusedPerforming.delete(linked.id);
-    return {
-      id: learning.id,
-      learning,
-      performing: linked,
-      updatedAt: Math.max(learning.updatedAt, linked?.updatedAt ?? 0),
-    };
-  });
-
-  for (const performing of unusedPerforming.values()) {
-    pairs.push({
-      id: performing.id,
-      performing,
-      updatedAt: performing.updatedAt,
-    });
-  }
-  return pairs.sort((first, second) => second.updatedAt - first.updatedAt);
 }
 
 function projectDate(timestamp: number, locale: string) {
@@ -115,6 +67,12 @@ export function ProjectLibrary({
   onExportLearning,
   onDeleteLearning,
   onDeletePerforming,
+  onDeleteProject,
+  libraryView = "cards",
+  onLibraryViewChange,
+  view = "grid",
+  previewEnabled = true,
+  onNewProject,
 }: ProjectLibraryProps) {
   const { language, t } = useLanguage();
   const projects = useMemo(
@@ -122,8 +80,33 @@ export function ProjectLibrary({
     [dances, performingProjects],
   );
 
+  if (view === "gallery") {
+    return (
+      <ProjectGallery
+        libraryView={libraryView}
+        onLibraryViewChange={onLibraryViewChange}
+        onDeleteProject={onDeleteProject}
+        previewEnabled={previewEnabled}
+        projects={projects}
+        loading={loading}
+        openingLearningId={openingLearningId}
+        openingPerformingId={openingPerformingId}
+        creatingLearningId={creatingLearningId}
+        creatingPerformanceId={creatingPerformanceId}
+        onOpenLearning={onOpenLearning}
+        onOpenPerforming={onOpenPerforming}
+        onCreateLearning={onCreateLearning}
+        onCreatePerformance={onCreatePerformance}
+        onExportLearning={onExportLearning}
+        onDeleteLearning={onDeleteLearning}
+        onDeletePerforming={onDeletePerforming}
+        onNewProject={onNewProject}
+      />
+    );
+  }
+
   return (
-    <section className="mt-10">
+    <section className="dm-project-grid mt-10">
       <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
         <Music className="h-4 w-4" />
         {t("我的项目")}
@@ -171,26 +154,8 @@ export function ProjectLibrary({
               }
             };
             const deletePreferred = () => {
-              if (preferred === "learning" && learning) {
-                if (
-                  confirm(
-                    language === "en"
-                      ? `Delete the practice project “${name}”?`
-                      : `删除「${name}」的练习项目？`,
-                  )
-                ) {
-                  onDeleteLearning(learning.id);
-                }
-              } else if (performing) {
-                if (
-                  confirm(
-                    language === "en"
-                      ? `Delete the performance project “${name}”?`
-                      : `删除「${name}」的演出项目？`,
-                  )
-                ) {
-                  onDeletePerforming(performing.id);
-                }
+              if (confirm(language === "en" ? `Delete “${name}” and its saved practice and performance data?` : `删除「${name}」及其已保存的练习和演出数据？`)) {
+                void onDeleteProject({ learningId: learning?.id, performingId: performing?.id });
               }
             };
 

@@ -124,7 +124,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
   return (
     <aside
       className={cn(
-        "flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950",
+        "dm-panel dm-sidebar flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950",
         language === "en"
           ? "w-[clamp(340px,30vw,420px)]"
           : "w-[clamp(300px,28vw,380px)]",
@@ -140,15 +140,15 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
             aria-expanded={calibrating}
             onClick={onToggleCalibration}
             className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+              "flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
               calibrating
-                ? "bg-blue-500/20 text-blue-300"
+                ? "bg-dm-accent/20 text-dm-accent"
                 : "text-neutral-500 hover:bg-white/10 hover:text-white",
             )}
           >
             <Crosshair className="h-4 w-4" />
           </button>
-          <div className="flex rounded-lg bg-neutral-900 p-0.5 text-sm">
+          <div className="dm-segmented flex rounded-lg bg-neutral-900 p-0.5 text-sm">
             {(
               [
                 ["beat", "八拍"],
@@ -160,7 +160,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                 onClick={() => onTabChange(key)}
                 className={cn(
                   "rounded-md px-3 py-1 transition-colors",
-                  tab === key ? "bg-blue-500 text-white" : "text-neutral-400 hover:text-white",
+                  tab === key ? "bg-dm-accent text-dm-on-accent" : "text-neutral-400 hover:text-white",
                 )}
               >
                 {translateText(label)}
@@ -194,7 +194,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
             <div
               role="group"
               aria-label={t("八拍视图")}
-              className="flex rounded-lg bg-neutral-900 p-0.5"
+              className="dm-segmented flex rounded-lg bg-neutral-900 p-0.5"
             >
               <button
                 type="button"
@@ -203,9 +203,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                 aria-pressed={beatView === "list"}
                 onClick={() => setBeatView("list")}
                 className={cn(
-                  "flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                  "flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                   beatView === "list"
-                    ? "bg-blue-500 text-white"
+                    ? "bg-dm-accent text-dm-on-accent"
                     : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200",
                 )}
               >
@@ -218,9 +218,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                 aria-pressed={beatView === "tile"}
                 onClick={() => setBeatView("tile")}
                 className={cn(
-                  "flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                  "flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                   beatView === "tile"
-                    ? "bg-blue-500 text-white"
+                    ? "bg-dm-accent text-dm-on-accent"
                     : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200",
                 )}
               >
@@ -242,18 +242,18 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                   ref={isActive ? activeRef : undefined}
                   onClick={() => onJump(seg)}
                   className={cn(
-                    "group/beat flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors",
+                    "dm-segment-card group/beat flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors",
                     isActive
-                      ? "border-blue-500 bg-blue-500/10"
+                      ? "dm-segment-card-selected border-dm-accent bg-dm-accent/10"
                       : isSelected
-                        ? "border-blue-500/40 bg-blue-500/5"
+                        ? "border-dm-accent/40 bg-dm-accent/5"
                       : "border-transparent bg-neutral-900/60 hover:bg-neutral-900",
                   )}
                 >
                   <span
                     className={cn(
                       "flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-semibold",
-                      isActive ? "bg-blue-500 text-white" : "bg-neutral-800 text-neutral-400",
+                      isActive ? "bg-dm-accent text-dm-on-accent" : "bg-neutral-800 text-neutral-400",
                     )}
                   >
                     {seg.num}
@@ -264,7 +264,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                       <span className="text-sm font-medium text-white">
                         {language === "en" ? `8-count ${seg.num}` : `8拍 ${seg.num}`}
                       </span>
-                      {isActive && <BarChart3 className="h-3.5 w-3.5 text-blue-400" />}
+                      {isActive && <BarChart3 className="h-3.5 w-3.5 text-dm-accent" />}
                     </div>
                     <div className="truncate text-xs tabular-nums text-neutral-500">
                       {formatTime(seg.start)} - {formatTime(seg.end)}
@@ -305,9 +305,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                         }
                       }}
                       className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                         isSelected
-                          ? "bg-blue-500/20 text-blue-300 hover:bg-blue-500/25 hover:text-blue-200"
+                          ? "bg-dm-accent/20 text-dm-accent hover:bg-dm-accent/25 hover:text-dm-accent"
                           : "text-neutral-500 opacity-0 hover:bg-white/10 hover:text-white group-hover/beat:opacity-100 focus-visible:opacity-100",
                       )}
                     >
@@ -333,9 +333,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                         }
                       }}
                       className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                         isLooping
-                          ? "bg-blue-500/20 text-blue-300 hover:bg-blue-500/25 hover:text-blue-200"
+                          ? "bg-dm-accent/20 text-dm-accent hover:bg-dm-accent/25 hover:text-dm-accent"
                           : "text-neutral-400 hover:bg-white/10 hover:text-white",
                       )}
                     >
@@ -373,9 +373,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                                 groupOffset === 0 && "rounded-l-[11px]",
                                 groupOffset === group.length - 1 && "rounded-r-[11px]",
                                 isActive
-                                  ? "bg-blue-500/10 ring-1 ring-inset ring-blue-500"
+                                  ? "bg-dm-accent/10 ring-1 ring-inset ring-dm-focus"
                                   : isSelected
-                                    ? "bg-blue-500/15"
+                                    ? "bg-dm-accent/15"
                                     : "bg-neutral-900/40 hover:bg-neutral-800",
                               )}
                             >
@@ -389,11 +389,11 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                                     : `播放第 ${seg.num} 个八拍`
                                 }
                                 className={cn(
-                                  "flex h-full w-full flex-col items-center justify-center gap-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-300",
+                                  "flex h-full w-full flex-col items-center justify-center gap-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-dm-focus",
                                   isActive
                                     ? "text-white"
                                     : isSelected
-                                      ? "text-blue-200"
+                                      ? "text-dm-accent"
                                       : "text-neutral-400 group-hover/tile:text-white",
                                 )}
                               >
@@ -403,7 +403,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                                 <span
                                   className={cn(
                                     "text-[9px] tabular-nums",
-                                    isActive ? "text-blue-300" : "text-neutral-600",
+                                    isActive ? "text-dm-accent" : "text-neutral-600",
                                   )}
                                 >
                                   {formatTime(seg.start)}
@@ -423,9 +423,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                                 data-tooltip={isSelected ? t("取消选择") : t("选择该八拍")}
                                 onClick={() => onToggleBeatSelection(index)}
                                 className={cn(
-                                  "absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200",
+                                  "absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                                   isSelected
-                                    ? "bg-blue-500/20 text-blue-300"
+                                    ? "bg-dm-accent/20 text-dm-accent"
                                     : "text-neutral-500 opacity-0 hover:bg-white/10 hover:text-white group-hover/tile:opacity-100 focus-visible:opacity-100",
                                 )}
                               >
@@ -448,9 +448,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                                 data-tooltip={isLooping ? t("关闭单段循环") : t("循环当前 8 拍")}
                                 onClick={() => onToggleBeatLoop(index, seg)}
                                 className={cn(
-                                  "absolute bottom-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200",
+                                  "absolute bottom-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                                   isLooping
-                                    ? "bg-white text-blue-600"
+                                    ? "bg-dm-accent text-dm-on-accent"
                                     : "bg-black/40 text-neutral-400 opacity-0 hover:text-white group-hover/tile:opacity-100 focus:opacity-100",
                                 )}
                               >
@@ -480,9 +480,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                 }
                 onClick={onCreateSectionFromSelection}
                 className={cn(
-                  "flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950",
+                  "dm-primary-control flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950",
                   selectionIsContinuous
-                    ? "border-blue-500 bg-blue-500 text-white hover:border-blue-600 hover:bg-blue-600"
+                    ? "border-dm-accent bg-dm-accent text-dm-on-accent hover:border-dm-accent hover:bg-dm-accent-hover"
                     : "cursor-not-allowed border-neutral-500 bg-neutral-600 text-white",
                 )}
               >
@@ -529,7 +529,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                     className={cn(
                       "flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors",
                       isActive
-                        ? "border-blue-500 bg-blue-500/10"
+                        ? "border-dm-accent bg-dm-accent/10"
                         : "border-transparent bg-neutral-900/60 hover:bg-neutral-900",
                     )}
                   >
@@ -563,7 +563,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                             onEditSection(i);
                           }
                         }}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus"
                       >
                         <Pencil className="h-4 w-4" />
                       </span>
@@ -583,9 +583,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                           }
                         }}
                         className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                           isLooping
-                            ? "bg-blue-500/20 text-blue-300 hover:bg-blue-500/25 hover:text-blue-200"
+                            ? "bg-dm-accent/20 text-dm-accent hover:bg-dm-accent/25 hover:text-dm-accent"
                             : "text-neutral-400 hover:bg-white/10 hover:text-white",
                         )}
                       >

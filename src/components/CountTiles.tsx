@@ -51,17 +51,17 @@ export function CountTiles({
           <div
             key={index}
             className={cn(
-              "relative flex min-h-10 min-w-10 flex-1 items-center justify-center rounded-[14px] border font-extrabold tracking-[-0.035em] tabular-nums transition-[filter] duration-75",
+              "dm-beat-tile relative flex min-h-10 min-w-10 flex-1 items-center justify-center border font-extrabold tracking-[-0.035em] tabular-nums transition-[filter] duration-75",
               orientation === "vertical"
                 ? "text-[clamp(28px,4vw,58px)]"
                 : "text-[clamp(24px,3vw,44px)]",
-              !musicStarted && !isActive && isStrong && "border-neutral-500 bg-neutral-600/25",
-              !musicStarted && !isActive && !isStrong && "border-neutral-700 bg-neutral-800/80",
-              !musicStarted && isActive && "border-transparent bg-gradient-to-br from-neutral-500 to-neutral-700 text-white shadow-[0_0_34px_rgba(163,163,163,0.55),0_0_70px_rgba(82,82,91,0.3)]",
-              musicStarted && isStrong && !isActive && "border-[rgba(219,39,119,0.22)] bg-[rgba(219,39,119,0.07)]",
-              musicStarted && !isStrong && !isActive && "border-[rgba(37,99,235,0.20)] bg-[rgba(37,99,235,0.06)]",
-              musicStarted && isStrong && isActive && "border-transparent bg-gradient-to-br from-[#db2777] to-[#9333ea] text-white shadow-[0_0_40px_rgba(219,39,119,0.7),0_0_90px_rgba(147,51,234,0.4)]",
-              musicStarted && !isStrong && isActive && "border-transparent bg-gradient-to-br from-[#2563eb] to-[#22d3ee] text-white shadow-[0_0_34px_rgba(37,99,235,0.6),0_0_70px_rgba(34,211,238,0.3)]",
+              !musicStarted && !isActive && isStrong && "dm-beat-preroll-strong",
+              !musicStarted && !isActive && !isStrong && "dm-beat-preroll",
+              !musicStarted && isActive && "dm-beat-preroll-active",
+              musicStarted && isStrong && !isActive && "dm-beat-strong-idle",
+              musicStarted && !isStrong && !isActive && "dm-beat-idle",
+              musicStarted && isStrong && isActive && "dm-beat-strong-active",
+              musicStarted && !isStrong && isActive && "dm-beat-active",
             )}
           >
             <span
@@ -69,15 +69,15 @@ export function CountTiles({
                 "transition-colors duration-75",
                 !musicStarted
                  ? isActive
-                   ? "text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.35)]"
+                   ? "dm-beat-number-active"
                    : isStrong
-                     ? "text-neutral-400"
-                     : "text-neutral-500"
+                     ? "dm-beat-number-strong"
+                     : "dm-beat-number-idle"
                   : isActive
-                    ? "text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.35),0_0_24px_rgba(255,255,255,0.25)]"
+                    ? "dm-beat-number-active"
                     : isStrong
-                      ? "text-pink-200/35"
-                      : "text-blue-200/30",
+                      ? "dm-beat-number-strong"
+                      : "dm-beat-number-idle",
               )}
             >
               {labels[index]}

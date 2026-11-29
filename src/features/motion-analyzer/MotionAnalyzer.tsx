@@ -16,7 +16,6 @@ import { syncViaAudio } from "@/features/motion-analyzer/lib/audio-sync";
 import type { AudioSyncResult } from "@/features/motion-analyzer/lib/audio-sync";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import type { TranslationKey } from "@/i18n/messages";
-import { DevToolsButton } from "@/components/DevToolsButton";
 
 interface MotionAnalyzerProps {
   onBack: () => void;
@@ -309,7 +308,6 @@ export function MotionAnalyzer({
             {t("重新分析")}
           </button>
         )}
-        <DevToolsButton />
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">

@@ -150,7 +150,7 @@ export function ClipInspector({
                 [control.key]: numericValue(event.target.value, control.value),
               })
             }
-            className="mt-2 w-full accent-[#30E6FF]"
+            className="mt-2 w-full accent-dm-accent"
           />
           <span className="mt-1.5 block text-[11px] leading-4 text-neutral-500">
             {translateText(control.help)}

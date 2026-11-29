@@ -266,7 +266,7 @@ export function FormationTimeline({
               className={cn(
                 "absolute bottom-0 top-0 w-px",
                 beat.primary
-                  ? "bg-[#25568aa6]"
+                  ? "bg-dm-accent/20"
                   : beat.secondary
                     ? shouldCondenseTimelineBeats(beat.beatCount, zoom)
                       ? "bg-white/[0.04]"
@@ -279,7 +279,7 @@ export function FormationTimeline({
           {beatGuides.filter((beat) => beat.primary).map((beat, index) => (
             <span
               key={`dot-${beat.time}-${index}`}
-              className="absolute bottom-0 h-[3px] w-1.5 -translate-x-1/2 rounded-t-full bg-blue-300/55"
+              className="absolute bottom-0 h-[3px] w-1.5 -translate-x-1/2 rounded-t-full bg-dm-accent/55"
               style={{ left: `${pct(beat.time)}%` }}
             />
           ))}
@@ -297,10 +297,10 @@ export function FormationTimeline({
               className={cn(
                 "absolute bottom-1 top-1 flex min-w-8 cursor-grab items-center overflow-hidden rounded-md border py-0 pl-4 pr-3 transition-colors active:cursor-grabbing",
                 selectedId === change.id
-                  ? "border-[#6ba1d2] bg-[#2f6198db] text-white shadow-[0_0_12px_rgba(59,130,246,0.18)]"
+                  ? "dm-timeline-selected"
                   : active
-                    ? "border-[#4d83ba] bg-[#234b7adb] text-blue-100"
-                    : "border-[#25568a] bg-[#142b4adb] text-blue-200 hover:border-[#3c78b5] hover:bg-[#1c3d67db] active:border-[#4d83ba] active:bg-[#234b7adb]",
+                    ? "dm-timeline-active"
+                    : "dm-timeline-clip",
                 draggingId === change.id && "z-20 opacity-80 shadow-xl",
               )}
               style={{
@@ -322,7 +322,7 @@ export function FormationTimeline({
                 onPointerDown={(event) =>
                   startResize(event, change, "start")
                 }
-                className="absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize bg-[#1d4268db] hover:bg-[#2b5f91db]"
+                className="absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize dm-timeline-handle"
               />
               <p className="w-full truncate text-left text-[11px] font-medium">
                 {language === "en" ? `Transition ${index + 1}` : `变化 ${index + 1}`}
@@ -335,7 +335,7 @@ export function FormationTimeline({
                     : `调整变化 ${index + 1} 的结束位置`
                 }
                 onPointerDown={(event) => startResize(event, change, "end")}
-                className="absolute inset-y-0 right-0 w-2 cursor-ew-resize bg-[#1d4268db] hover:bg-[#2b5f91db]"
+                className="absolute inset-y-0 right-0 w-2 cursor-ew-resize dm-timeline-handle"
               />
             </div>
           );
@@ -343,7 +343,7 @@ export function FormationTimeline({
         {creating &&
           Math.abs(creating.currentTime - creating.startTime) > 0.4 && (
             <div
-              className="pointer-events-none absolute bottom-1 top-1 rounded-md border border-[#6ba1d2] bg-[#234b7adb]"
+              className="pointer-events-none absolute bottom-1 top-1 rounded-md border dm-timeline-preview"
               style={{
                 left: `${pct(
                   Math.min(creating.startTime, creating.currentTime),

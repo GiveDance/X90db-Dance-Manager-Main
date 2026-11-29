@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Download, Upload } from "lucide-react";
+import { ArrowLeft, Download, Loader2, Sparkles, Upload } from "lucide-react";
 import { VideoStage } from "./VideoStage";
 import { Controls } from "./Controls";
 import { SegmentSidebar, type SidebarTab } from "./SegmentSidebar";
 import { SectionTimeline } from "./SectionTimeline";
 import { SectionDialog } from "./SectionDialog";
 import { ExportDialog } from "./ExportDialog";
-import { DevToolsButton } from "./DevToolsButton";
+import { useHomeCopy } from "./visual/useHomeCopy";
 import { FormationEditorPage } from "./FormationEditorPage";
 import { usePlayer } from "@/hooks/usePlayer";
 import { ThumbnailGenerator } from "@/lib/thumbnailGenerator";
@@ -81,6 +81,10 @@ interface PlayerProps {
   initialFormationChanges?: FormationChange[];
   initialFormationAudiencePosition?: FormationAudiencePosition;
   onReset: () => void;
+  backToProjects: boolean;
+  onEditPerformance: () => void;
+  switchingWorkspace: boolean;
+  workspaceError: string | null;
   onOpenMotionAnalyzer: () => void;
   /** 校准 / 标记 / 段落 / 时长变化时回调，用于自动保存到舞蹈库（防抖后触发）。 */
   onPersist?: (data: {
@@ -110,10 +114,15 @@ export function Player({
   initialFormationChanges,
   initialFormationAudiencePosition = "bottom",
   onReset,
+  backToProjects,
+  onEditPerformance,
+  switchingWorkspace,
+  workspaceError,
   onOpenMotionAnalyzer,
   onPersist,
 }: PlayerProps) {
-  const { language, t } = useLanguage();
+  const copy = useHomeCopy();
+  const { language, t, translateText } = useLanguage();
   const { videoRef, videoProps, state, actions } = usePlayer();
   const { currentTime, duration } = state;
 
@@ -583,6 +592,7 @@ export function Player({
     offset,
     calibratedBeats,
     musicStart,
+    performanceStart,
     tempoChanged,
     markers,
     sections,
@@ -603,7 +613,7 @@ export function Player({
   // 键盘快捷键：Space / ← / →，忽略输入框与任何弹窗
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (sectionDialog || exportOpen || formationEditing) return;
+      if (switchingWorkspace || sectionDialog || exportOpen || formationEditing) return;
       const t = e.target as HTMLElement;
       const tag = t.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || t.isContentEditable) return;
@@ -625,6 +635,7 @@ export function Player({
     return () => window.removeEventListener("keydown", onKey);
   }, [
     actions,
+    switchingWorkspace,
     sectionDialog,
     exportOpen,
     formationEditing,
@@ -677,16 +688,18 @@ export function Player({
   }
 
   return (
-    <div className="flex h-full w-full bg-black">
+    <div className="dm-editor-shell flex h-full w-full bg-black" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
+        <header className="dm-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
           <button
             type="button"
+            disabled={switchingWorkspace}
             onClick={() => {
+              actions.pause();
               persistCurrentState();
               onReset();
             }}
-            title={t("返回首页")}
+            title={backToProjects ? copy.projects : copy.back}
             className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -700,6 +713,20 @@ export function Player({
           </span>
           <button
             type="button"
+            disabled={switchingWorkspace}
+            onClick={() => {
+              actions.pause();
+              persistCurrentState();
+              onEditPerformance();
+            }}
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+          >
+            {switchingWorkspace ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />}
+            {copy.editPerformance}
+          </button>
+          <button
+            type="button"
+            disabled={switchingWorkspace}
             onClick={() => {
               actions.pause();
               persistCurrentState();
@@ -723,8 +750,8 @@ export function Player({
             <Download className="h-3.5 w-3.5" />
             {t("导出")}
           </button>
-          <DevToolsButton />
         </header>
+        {workspaceError && <p role="alert" className="shrink-0 bg-red-950/40 px-4 py-2 text-xs text-red-200">{translateText(workspaceError)}</p>}
 
         <VideoStage
           src={src}

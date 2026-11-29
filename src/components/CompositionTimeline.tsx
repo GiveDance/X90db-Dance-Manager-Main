@@ -291,7 +291,7 @@ export function CompositionTimeline({
         key={`${prefix}-beat-${beat.time}-${beat.index}`}
         className={`pointer-events-none absolute inset-y-0 w-px ${
           beat.primary
-            ? "bg-[#5b4a82a6]"
+            ? "bg-dm-accent/20"
             : beat.secondary
               ? condensedBeats
                 ? "bg-white/[0.04]"
@@ -306,7 +306,7 @@ export function CompositionTimeline({
     .map((beat) => (
       <span
         key={`timeline-beat-dot-${beat.time}-${beat.index}`}
-        className="pointer-events-none absolute bottom-0 h-[3px] w-[6px] -translate-x-1/2 rounded-t-full bg-violet-200"
+        className="pointer-events-none absolute bottom-0 h-[3px] w-[6px] -translate-x-1/2 rounded-t-full bg-dm-accent"
         style={{ left: `${percentage(beat.time)}%` }}
       />
     ));
@@ -369,8 +369,8 @@ export function CompositionTimeline({
                 !trackVisibility.overlay
                   ? "border-[#262626] bg-[#141414db] text-neutral-600"
                   : overlaySelected
-                    ? "border-[#9f86ca] bg-[#594777db] text-white shadow-[0_0_12px_rgba(139,92,246,0.2)]"
-                    : "border-[#5b4a82] bg-[#2a233cdb] text-violet-100/85 hover:border-[#7561a0] hover:bg-[#3a3052db]"
+                    ? "border-dm-accent bg-dm-timeline-selected text-white shadow-[var(--dm-timeline-shadow)]"
+                    : "border-dm-timeline-border bg-dm-timeline text-dm-accent/85 hover:border-dm-accent/70 hover:bg-dm-timeline-hover"
               }`}
               style={{ width: `${percentage(duration)}%` }}
             >
@@ -460,7 +460,7 @@ export function CompositionTimeline({
             />
             <span
               ref={dropIndicatorRef}
-              className="pointer-events-none absolute inset-0 bg-violet-500/25 opacity-0 transition-opacity duration-75"
+              className="pointer-events-none absolute inset-0 bg-dm-accent/25 opacity-0 transition-opacity duration-75"
             />
             <div
               className={`pointer-events-none absolute inset-0 ${trackContentClass("composition")}`}
@@ -486,11 +486,11 @@ export function CompositionTimeline({
                   className={`absolute inset-y-0 flex min-w-8 cursor-grab items-center overflow-hidden rounded-md border py-0 pl-4 pr-3 transition-colors active:cursor-grabbing ${trackContentClass("composition")} ${
                     generated
                       ? selected
-                        ? "z-10 border-[#9f86ca] bg-[#594777db] shadow-[0_0_12px_rgba(139,92,246,0.2)]"
-                        : "border-[#5b4a82] bg-[#2a233cdb] hover:border-[#7561a0] hover:bg-[#3a3052db]"
+                        ? "z-10 border-dm-accent bg-dm-timeline-selected shadow-[var(--dm-timeline-shadow)]"
+                        : "border-dm-timeline-border bg-dm-timeline hover:border-dm-accent/70 hover:bg-dm-timeline-hover"
                       : selected
-                        ? "z-10 border-[#55b9c2] bg-[#1d6871db] shadow-[0_0_12px_rgba(48,230,255,0.18)]"
-                        : "border-[#246b75] bg-[#102f35db] hover:border-[#33929e] hover:bg-[#17434bdb]"
+                        ? "z-10 border-dm-accent bg-dm-timeline-selected shadow-[var(--dm-timeline-shadow)]"
+                        : "border-dm-timeline-border bg-dm-timeline hover:border-dm-accent/70 hover:bg-dm-timeline-hover"
                   } ${dragging ? "z-20 opacity-80 shadow-xl" : ""}`}
                   style={{
                     left: `${percentage(clip.timelineStart)}%`,
@@ -511,13 +511,13 @@ export function CompositionTimeline({
                     onPointerDown={(event) => startStartResize(event, clip)}
                     className={`absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize ${
                       generated
-                        ? "bg-[#41365bdb] hover:bg-[#594a78db]"
-                        : "bg-[#16434adb] hover:bg-[#205d66db]"
+                        ? "bg-dm-timeline-hover hover:bg-dm-timeline-selected"
+                        : "bg-dm-timeline-hover hover:bg-dm-timeline-selected"
                     }`}
                   />
                   <p
                     className={`w-full truncate text-[11px] font-medium ${
-                      generated ? "text-violet-100" : "text-[#30E6FF]"
+                      generated ? "text-dm-accent" : "text-dm-accent"
                     }`}
                   >
                     {translateText(displayName)}
@@ -532,8 +532,8 @@ export function CompositionTimeline({
                     onPointerDown={(event) => startEndResize(event, clip)}
                     className={`absolute inset-y-0 right-0 w-2 cursor-ew-resize ${
                       generated
-                        ? "bg-[#41365bdb] hover:bg-[#594a78db]"
-                        : "bg-[#16434adb] hover:bg-[#205d66db]"
+                        ? "bg-dm-timeline-hover hover:bg-dm-timeline-selected"
+                        : "bg-dm-timeline-hover hover:bg-dm-timeline-selected"
                     }`}
                   />
                 </div>

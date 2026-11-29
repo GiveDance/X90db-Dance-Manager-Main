@@ -77,7 +77,7 @@ function BeatTimeInput({
   };
 
   return (
-    <div className="flex h-9 overflow-hidden rounded-lg border border-white/10 bg-black/30 focus-within:border-blue-500/60 focus-within:ring-1 focus-within:ring-blue-500/40">
+    <div className="flex h-9 overflow-hidden rounded-lg border border-white/10 bg-black/30 focus-within:border-dm-accent/60 focus-within:ring-1 focus-within:ring-dm-focus/40">
       <button
         type="button"
         aria-label={`${localizedLabel} — ${t("提前一拍")}`}
@@ -144,8 +144,8 @@ function FormationKeyframeThumbnail({
       className={cn(
         "relative z-10 h-14 w-24 shrink-0 overflow-hidden rounded-lg border bg-neutral-900 transition-colors",
         selected
-          ? "border-blue-400 ring-1 ring-blue-400/40"
-          : "border-white/10 hover:border-white/25",
+          ? "border-dm-accent ring-1 ring-dm-focus/40"
+          : "border-white/10 hover:border-dm-accent/50",
       )}
     >
       <FormationStageEditor
@@ -233,10 +233,10 @@ export function FormationSidebar({
             <div
               key={change.id}
               className={cn(
-                "relative rounded-xl border bg-neutral-900/60 p-3 transition-colors",
+                "dm-formation-change relative rounded-xl border bg-neutral-900/60 p-3 transition-colors",
                 sourceSelected || targetSelected
-                  ? "border-[#60a5fa8c]"
-                  : "border-white/[0.05] hover:border-white/[0.12] active:border-white/20",
+                  ? "border-dm-accent/55"
+                  : "border-white/[0.05] hover:border-dm-accent/40 active:border-dm-accent/65",
               )}
             >
               {index > 0 && (
@@ -245,7 +245,7 @@ export function FormationSidebar({
                   className={cn(
                     "pointer-events-none absolute -top-6 left-[60px] h-[76px] border-l border-dashed",
                     sourceSelected
-                      ? "border-blue-400"
+                      ? "border-dm-accent"
                       : "border-neutral-600/70",
                   )}
                 />
@@ -256,7 +256,7 @@ export function FormationSidebar({
               >
                 <ArrowDown
                   strokeWidth={2.5}
-                  className="absolute left-0 top-0 h-5 w-4 -translate-x-1/2 text-blue-400"
+                  className="absolute left-0 top-0 h-5 w-4 -translate-x-1/2 text-dm-accent"
                 />
               </span>
 

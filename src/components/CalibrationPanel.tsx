@@ -77,11 +77,11 @@ export function CalibrationPanel({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.18 }}
-      className="max-h-[calc(100dvh-7rem)] w-full max-w-[480px] overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900/95 p-4 shadow-2xl backdrop-blur"
+      className="dm-popover dm-calibration max-h-[calc(100dvh-7rem)] w-full max-w-[480px] overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900/95 p-4 shadow-2xl backdrop-blur"
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Crosshair className="h-4 w-4 text-blue-400" />
+          <Crosshair className="h-4 w-4 text-dm-accent" />
           <h3 className="text-sm font-semibold text-white">{t("节奏校准")}</h3>
         </div>
         <div className="flex items-center gap-1">
@@ -116,7 +116,7 @@ export function CalibrationPanel({
         <span
           className={cn(
             "flex h-9 w-9 items-center justify-center rounded-lg text-lg font-bold tabular-nums transition-colors",
-            currentCount > 0 ? "bg-blue-500 text-white" : "bg-neutral-800 text-neutral-600",
+            currentCount > 0 ? "bg-dm-accent text-dm-on-accent" : "bg-neutral-800 text-neutral-600",
           )}
         >
           {currentCount > 0 ? currentCount : "–"}
@@ -159,7 +159,7 @@ export function CalibrationPanel({
               if (e.key === "Enter") e.currentTarget.blur();
             }}
             aria-label="BPM"
-            className="h-9 min-w-0 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 text-center text-base font-semibold tabular-nums text-white outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500"
+            className="h-9 min-w-0 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 text-center text-base font-semibold tabular-nums text-white outline-none focus:border-dm-accent/60 focus:ring-1 focus:ring-dm-focus"
           />
           <button
             type="button"
@@ -174,10 +174,10 @@ export function CalibrationPanel({
         <button
           type="button"
           onClick={tap}
-          className="mt-2 flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-lg bg-blue-500/15 px-4 py-2.5 text-blue-300 transition-colors hover:bg-blue-500/25 active:scale-[0.99]"
+          className="mt-2 flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-lg bg-dm-accent/15 px-4 py-2.5 text-dm-accent transition-colors hover:bg-dm-accent/25 active:scale-[0.99]"
         >
           <span className="text-sm font-medium">{t("Tap 测速")}</span>
-          <span className="text-xs font-normal text-blue-400/70">
+          <span className="text-xs font-normal text-dm-accent/70">
             {tapCount > 0
               ? language === "en"
                 ? `${tapCount} ${tapCount === 1 ? "tap" : "taps"}`
@@ -213,7 +213,7 @@ export function CalibrationPanel({
                 if (event.key === "Enter") event.currentTarget.blur();
               }}
               aria-label={t("第1拍时间点（秒）")}
-              className="h-9 min-w-0 w-full rounded-lg border border-white/10 bg-neutral-950 pl-3 pr-7 text-center text-sm font-semibold tabular-nums text-white outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500"
+              className="h-9 min-w-0 w-full rounded-lg border border-white/10 bg-neutral-950 pl-3 pr-7 text-center text-sm font-semibold tabular-nums text-white outline-none focus:border-dm-accent/60 focus:ring-1 focus:ring-dm-focus"
             />
             <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-neutral-500">
               s

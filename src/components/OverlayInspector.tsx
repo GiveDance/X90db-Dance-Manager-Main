@@ -170,7 +170,7 @@ function RangeControl({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-2 w-full accent-violet-400"
+        className="mt-2 w-full accent-dm-accent"
       />
     </label>
   );
@@ -243,12 +243,12 @@ function SignalCard({
   return (
     <section
       className={`${order} overflow-hidden rounded-lg border transition-colors ${
-        enabled ? "border-violet-500/25" : "border-white/[0.06]"
+        enabled ? "border-dm-accent/25" : "border-white/[0.06]"
       }`}
     >
       <div
         className={`flex items-center gap-3 px-3 py-2.5 ${
-          enabled ? "bg-violet-500/10" : "bg-white/[0.025]"
+          enabled ? "bg-dm-accent/10" : "bg-white/[0.025]"
         }`}
       >
         <button
@@ -257,7 +257,7 @@ function SignalCard({
           onClick={() => onExpandedChange(!expanded)}
           className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/5 text-violet-300">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/5 text-dm-accent">
             {icon}
           </span>
           <span className="min-w-0 flex-1">
@@ -332,7 +332,7 @@ export function OverlayInspector({
                 {t("选择使用重拍色的拍点")}
               </p>
             </div>
-            <span className="shrink-0 rounded bg-violet-400/10 px-1.5 py-0.5 text-[10px] tabular-nums text-violet-300">
+            <span className="shrink-0 rounded bg-dm-accent/10 px-1.5 py-0.5 text-[10px] tabular-nums text-dm-accent">
               {settings.secondaryAccentCount === 0
                 ? language === "en"
                   ? t("关")
@@ -348,7 +348,7 @@ export function OverlayInspector({
                 onClick={() => onChange({ secondaryAccentCount: count })}
                 className={`rounded-md px-1 py-1.5 text-[11px] transition-colors ${
                   settings.secondaryAccentCount === count
-                    ? "bg-violet-400/20 text-violet-200"
+                    ? "bg-dm-accent/20 text-dm-accent"
                     : "text-neutral-600 hover:text-neutral-300"
                 }`}
               >
@@ -546,18 +546,18 @@ export function OverlayInspector({
             <section
               className={`order-3 overflow-hidden rounded-lg border transition-colors ${
                 settings.visualLeadEnabled
-                  ? "border-violet-500/25"
+                  ? "border-dm-accent/25"
                   : "border-white/[0.06]"
               }`}
             >
               <div
                 className={`flex items-center gap-4 px-3 py-2.5 ${
               settings.visualLeadEnabled
-                ? "bg-violet-500/10"
+                ? "bg-dm-accent/10"
                 : "bg-white/[0.025]"
                 }`}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-violet-300">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-dm-accent">
                   <Eye className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">

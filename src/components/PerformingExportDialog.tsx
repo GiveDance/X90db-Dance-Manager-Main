@@ -201,7 +201,7 @@ export function PerformingExportDialog({
                       onClick={() => setResolution(value)}
                       className={`rounded-xl border px-3 py-3 text-left transition-colors ${
                         resolution === value
-                          ? "border-violet-400/45 bg-violet-400/10"
+                          ? "border-dm-accent/45 bg-dm-accent/10"
                           : "border-white/10 bg-white/[0.025] hover:bg-white/[0.045]"
                       } disabled:opacity-50`}
                     >
@@ -218,7 +218,7 @@ export function PerformingExportDialog({
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
-                  <Film className="h-4 w-4 text-violet-300" />
+                  <Film className="h-4 w-4 text-dm-accent" />
                   <span>
                     <span className="block text-[11px] text-neutral-300">
                       {t("画面")}
@@ -229,7 +229,7 @@ export function PerformingExportDialog({
                   </span>
                 </div>
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
-                  <Music2 className="h-4 w-4 text-cyan-300" />
+                  <Music2 className="h-4 w-4 text-dm-accent" />
                   <span>
                     <span className="block text-[11px] text-neutral-300">
                       {t("音频")}
@@ -249,10 +249,10 @@ export function PerformingExportDialog({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-xl border border-violet-400/20 bg-violet-400/[0.07] p-3"
+                  className="rounded-xl border border-dm-accent/20 bg-dm-accent/[0.07] p-3"
                 >
                   <div className="mb-2 flex items-center justify-between text-[11px]">
-                    <span className="flex items-center gap-2 text-violet-200">
+                    <span className="flex items-center gap-2 text-dm-accent">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       {t("正在合成并编码")}
                     </span>
@@ -262,7 +262,7 @@ export function PerformingExportDialog({
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-[width] duration-200"
+                      className="h-full rounded-full dm-progress-fill transition-[width] duration-200"
                       style={{ width: `${Math.round(progress * 100)}%` }}
                     />
                   </div>

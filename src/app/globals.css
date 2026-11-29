@@ -1,9 +1,12 @@
 @import "tailwindcss";
+@import "./dance-theme.css";
+@import "./home.css";
+@import "./library-views.css";
 
 :root {
-  --background: #000000;
-  --foreground: #ededed;
-  --text-secondary: #a3a3a3;
+  --background: var(--dm-canvas);
+  --foreground: var(--dm-text);
+  --text-secondary: var(--dm-text-muted);
   --text-disabled: #525252;
 }
 
@@ -12,8 +15,16 @@
   --color-foreground: var(--foreground);
   --color-ui-secondary: var(--text-secondary);
   --color-ui-disabled: var(--text-disabled);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-dm-accent: var(--dm-accent);
+  --color-dm-accent-hover: var(--dm-lavender-200);
+  --color-dm-on-accent: var(--dm-accent-ink);
+  --color-dm-focus: var(--dm-focus);
+  --color-dm-timeline: var(--dm-timeline-fill);
+  --color-dm-timeline-border: var(--dm-border);
+  --color-dm-timeline-hover: var(--dm-timeline-hover);
+  --color-dm-timeline-selected: var(--dm-timeline-selected);
+  --font-sans: var(--dm-font-sans);
+  --font-mono: var(--dm-font-mono);
 }
 
 html,

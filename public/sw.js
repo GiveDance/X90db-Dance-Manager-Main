@@ -1,43 +1,63 @@
-// LearnDance 离线 Service Worker：首次加载后缓存全部资源，
-// 之后即使关闭服务器 / 断网也能本地运行（可「安装」为桌面应用）。
-const CACHE = "learndance-1.1";
-const CORE = ["./", "./index.html", "./favicon.ico", "./manifest.webmanifest"];
+const BUILD_ID = "__DANCE_BUILD_ID__";
+const PRECACHE = [];
+const CACHE_PREFIX = "learndance-";
+const CACHE = `${CACHE_PREFIX}${BUILD_ID}`;
+const SCOPE = self.registration.scope;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((c) => c.addAll(CORE))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil((async () => {
+    if (PRECACHE.length === 0) throw new Error("Run the full production build to generate the offline asset manifest.");
+    try {
+      const cache = await caches.open(CACHE);
+      await cache.addAll(PRECACHE.map((path) => new Request(new URL(path, SCOPE).href, { cache: "reload" })));
+      await self.skipWaiting();
+    } catch (error) {
+      await caches.delete(CACHE);
+      throw error;
+    }
+  })());
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim()),
-  );
+  event.waitUntil((async () => {
+    const keys = (await caches.keys()).filter((key) => key.startsWith(CACHE_PREFIX));
+    const previous = keys.filter((key) => key !== CACHE).at(-1);
+    await Promise.all(keys.filter((key) => key !== CACHE && key !== previous).map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-// 同源 GET 请求：缓存优先，未命中则联网并写入缓存；离线时回退缓存。
+async function navigate(request) {
+  let response;
+  try {
+    response = await fetch(request, { cache: "no-cache" });
+    if (response.ok) return response;
+  } catch {}
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(request, { ignoreSearch: true })
+    ?? await cache.match(new URL("index.html", SCOPE).href);
+  return cached ?? response ?? Response.error();
+}
+
+async function asset(request) {
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  if (new URL(request.url).pathname.startsWith(new URL("_next/static/", SCOPE).pathname)) {
+    const previous = await caches.match(request);
+    if (previous) return previous;
+  }
+  try {
+    const response = await fetch(request);
+    if (response.ok && response.status !== 206) await cache.put(request, response.clone()).catch(() => {});
+    return response;
+  } catch {
+    return Response.error();
+  }
+}
+
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  if (new URL(req.url).origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-    }),
-  );
+  const request = event.request;
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(request.mode === "navigate" ? navigate(request) : asset(request));
 });

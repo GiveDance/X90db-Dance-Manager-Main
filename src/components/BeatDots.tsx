@@ -40,14 +40,14 @@ export function BeatDots({
           >
             <span
               className={cn(
-                "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-100",
-                !musicStarted && !isActive && isStrong && "border-neutral-500 bg-neutral-600/25",
-                !musicStarted && !isActive && !isStrong && "border-neutral-700 bg-neutral-800/80",
-                !musicStarted && isActive && "scale-110 border-neutral-300 bg-gradient-to-br from-neutral-500 to-neutral-700 shadow-[0_0_14px_3px_rgba(163,163,163,0.55)]",
-                musicStarted && isStrong && !isActive && "border-pink-500/55 bg-pink-500/10",
-                musicStarted && !isStrong && !isActive && "border-blue-500/45 bg-blue-500/10",
-                musicStarted && isStrong && isActive && "scale-110 border-pink-300 bg-gradient-to-br from-pink-500 to-purple-600 shadow-[0_0_14px_3px_rgba(219,39,119,0.72)]",
-                musicStarted && !isStrong && isActive && "scale-110 border-cyan-300 bg-gradient-to-br from-blue-600 to-cyan-400 shadow-[0_0_12px_2px_rgba(37,99,235,0.7)]",
+                "dm-beat-dot flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-100",
+                !musicStarted && !isActive && isStrong && "dm-beat-preroll-strong",
+                !musicStarted && !isActive && !isStrong && "dm-beat-preroll",
+                !musicStarted && isActive && "scale-110 dm-beat-preroll-active",
+                musicStarted && isStrong && !isActive && "dm-beat-strong-idle",
+                musicStarted && !isStrong && !isActive && "dm-beat-idle",
+                musicStarted && isStrong && isActive && "scale-110 dm-beat-strong-active",
+                musicStarted && !isStrong && isActive && "scale-110 dm-beat-active",
               )}
             />
             <span
@@ -55,17 +55,17 @@ export function BeatDots({
                 "text-[11px] font-semibold tabular-nums transition-colors",
                 !musicStarted
                   ? isActive
-                    ? "text-neutral-100"
+                    ? "dm-dot-label-active"
                     : isStrong
-                      ? "text-neutral-400"
-                      : "text-neutral-500"
+                      ? "dm-dot-label-strong"
+                      : "dm-dot-label-idle"
                   : isStrong
                     ? isActive
-                      ? "text-pink-200"
-                      : "text-pink-300/55"
+                      ? "dm-dot-label-active"
+                      : "dm-dot-label-strong"
                     : isActive
-                      ? "text-blue-200"
-                      : "text-blue-300/45",
+                      ? "dm-dot-label-active"
+                      : "dm-dot-label-idle",
               )}
             >
               {label}

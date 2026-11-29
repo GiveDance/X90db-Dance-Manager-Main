@@ -418,7 +418,7 @@ export function FormationStageEditor({
             <circle
               r={MARKER_RADIUS + 8}
               fill="none"
-              stroke="#60a5fa"
+              stroke="var(--dm-accent)"
               strokeWidth="4"
               strokeDasharray="7 5"
               className="pointer-events-none"
@@ -456,8 +456,8 @@ export function FormationStageEditor({
           height={
             Math.abs(selectionBox.end.y - selectionBox.start.y) * STAGE_HEIGHT
           }
-          fill="rgba(96,165,250,0.12)"
-          stroke="#60a5fa"
+          fill="var(--dm-selection-fill)"
+          stroke="var(--dm-accent)"
           strokeWidth="2"
           strokeDasharray="8 6"
           className="pointer-events-none"

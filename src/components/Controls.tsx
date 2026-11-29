@@ -100,13 +100,13 @@ function VizModeButton({
         className={cn(
           "flex h-9 items-center justify-center rounded-lg px-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
           (open || anyOn) && "text-white",
-          open && "bg-white/10",
+          open && "dm-control-open",
         )}
       >
         <Sparkles className="h-5 w-5" />
       </button>
       {open && (
-        <div className="absolute bottom-full right-0 z-30 mb-2 w-72 rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-2xl">
+        <div className="absolute bottom-full right-0 z-30 mb-2 w-72 dm-flyout rounded-xl border border-white/10 bg-neutral-900 p-2 shadow-2xl">
           <div className="px-2 pb-1.5 pt-1 text-[11px] font-medium text-neutral-500">
             {t("节拍视觉")}
           </div>
@@ -115,7 +115,7 @@ function VizModeButton({
             className={cn(
               "overflow-hidden rounded-lg border transition-colors",
               config.countPoints
-                ? "border-blue-500/25"
+                ? "border-dm-accent/25"
                 : "border-transparent",
             )}
           >
@@ -126,9 +126,9 @@ function VizModeButton({
                 onChange({ ...config, countPoints: !config.countPoints })
               }
               className={cn(
-                "flex w-full items-center gap-2.5 px-2 py-2 text-left transition-colors",
+                "dm-menu-item flex w-full items-center gap-2.5 px-2 py-2 text-left transition-colors",
                 config.countPoints
-                  ? "bg-blue-500/15 text-blue-300"
+                  ? "bg-dm-accent/15 text-dm-accent"
                   : "text-neutral-300 hover:bg-white/10",
               )}
             >
@@ -147,9 +147,9 @@ function VizModeButton({
               </span>
               <span
                 className={cn(
-                  "flex h-5 w-5 items-center justify-center rounded-md border",
+                  "dm-checkbox flex h-5 w-5 items-center justify-center rounded-md border",
                   config.countPoints
-                    ? "border-blue-500 bg-blue-500 text-white"
+                    ? "border-dm-accent bg-dm-accent text-dm-on-accent"
                     : "border-white/20",
                 )}
               >
@@ -158,9 +158,9 @@ function VizModeButton({
             </button>
 
             {config.countPoints && (
-              <div className="border-t border-blue-500/20 bg-black/25 p-2.5">
+              <div className="border-t border-dm-accent/20 bg-black/25 p-2.5">
                 <div className="mb-1.5 text-[11px] text-neutral-500">{t("样式")}</div>
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
+                <div className="dm-segmented grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
                   {(
                     [
                       ["dots", "圆点"],
@@ -175,7 +175,7 @@ function VizModeButton({
                       className={cn(
                         "rounded-md px-2 py-1.5 text-xs font-medium transition-colors",
                         config.countPointStyle === style
-                          ? "bg-neutral-700 text-white"
+                          ? "bg-dm-accent text-dm-on-accent"
                           : "text-neutral-400 hover:bg-white/5 hover:text-neutral-200",
                       )}
                     >
@@ -187,7 +187,7 @@ function VizModeButton({
                 <div className="mb-1.5 mt-2.5 text-[11px] text-neutral-500">
                   {t("位置")}
                 </div>
-                <div className="grid grid-cols-4 gap-1 rounded-lg bg-black/25 p-1">
+                <div className="dm-segmented grid grid-cols-4 gap-1 rounded-lg bg-black/25 p-1">
                   {(
                     [
                       ["top", "顶部"],
@@ -204,7 +204,7 @@ function VizModeButton({
                       className={cn(
                         "rounded-md px-1 py-1.5 text-[11px] font-medium transition-colors",
                         config.countPointPosition === position
-                          ? "bg-neutral-700 text-white"
+                          ? "bg-dm-accent text-dm-on-accent"
                           : "text-neutral-400 hover:bg-white/5 hover:text-neutral-200",
                       )}
                     >
@@ -228,8 +228,8 @@ function VizModeButton({
                   onChange({ ...config, [mode.key]: !config[mode.key] })
                 }
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors",
-                  on ? "bg-blue-500/15 text-blue-300" : "text-neutral-300 hover:bg-white/10",
+                  "dm-menu-item flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors",
+                  on ? "bg-dm-accent/15 text-dm-accent" : "text-neutral-300 hover:bg-white/10",
                 )}
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/5">
@@ -245,8 +245,8 @@ function VizModeButton({
                 </span>
                 <span
                   className={cn(
-                    "flex h-5 w-5 items-center justify-center rounded-md border",
-                    on ? "border-blue-500 bg-blue-500 text-white" : "border-white/20",
+                    "dm-checkbox flex h-5 w-5 items-center justify-center rounded-md border",
+                    on ? "border-dm-accent bg-dm-accent text-dm-on-accent" : "border-white/20",
                   )}
                 >
                   {on && <Check className="h-3.5 w-3.5" />}
@@ -317,8 +317,8 @@ function IconBtn({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "flex h-9 items-center justify-center rounded-lg px-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
-        active && "bg-blue-500/20 text-blue-400 hover:bg-blue-500/25 hover:text-blue-300",
+        "dm-control flex h-9 items-center justify-center rounded-lg px-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
+        active && "dm-control-active bg-dm-accent/20 text-dm-accent hover:bg-dm-accent/25 hover:text-dm-accent",
         className,
       )}
     >
@@ -398,8 +398,8 @@ function RateButton({
         aria-expanded={open}
         onClick={() => setOpen(true)}
         className={cn(
-          "flex h-9 w-10 min-w-10 items-center justify-center rounded-lg px-0 text-[11px] font-medium tabular-nums text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
-          open && "bg-white/10 text-white",
+          "flex h-9 w-10 min-w-10 items-center justify-center rounded-lg px-0 text-[11px] font-medium tabular-nums text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
+          open && "dm-control-open",
         )}
       >
         {value}×
@@ -408,7 +408,7 @@ function RateButton({
         <div className="absolute bottom-full right-0 z-30 pb-2">
           <div
             role="menu"
-            className="w-24 rounded-xl border border-white/10 bg-neutral-900 p-1.5 shadow-2xl"
+            className="w-24 dm-flyout rounded-xl border border-white/10 bg-neutral-900 p-1.5 shadow-2xl"
           >
             {RATES.map((rate) => (
               <button
@@ -421,9 +421,9 @@ function RateButton({
                   setOpen(false);
                 }}
                 className={cn(
-                  "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs tabular-nums transition-colors hover:bg-white/10",
+                  "dm-menu-item flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs tabular-nums transition-colors hover:bg-white/10",
                   rate === value
-                    ? "bg-blue-500/15 text-blue-300"
+                    ? "bg-dm-accent/15 text-dm-accent"
                     : "text-neutral-300",
                 )}
               >
@@ -487,7 +487,7 @@ function VolumeControl(props: {
         data-tooltip={open ? undefined : translateText(muteLabel)}
         aria-label={translateText(muteLabel)}
         aria-expanded={open}
-        className="flex h-9 items-center justify-center rounded-lg px-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
+        className="flex h-9 items-center justify-center rounded-lg px-2.5 text-neutral-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
       >
         {props.muted || props.volume === 0 ? (
           <VolumeX className="h-5 w-5" />
@@ -497,14 +497,14 @@ function VolumeControl(props: {
       </button>
       {open && (
         <div className="absolute bottom-full right-0 z-30 pb-2">
-          <div className="flex w-14 flex-col items-center rounded-xl border border-white/10 bg-neutral-900 px-2 py-3 shadow-2xl">
+          <div className="flex w-14 flex-col items-center dm-flyout rounded-xl border border-white/10 bg-neutral-900 px-2 py-3 shadow-2xl">
             <span className="mb-2 text-xs font-medium tabular-nums text-neutral-300">
               {Math.round(displayedVolume * 100)}
             </span>
             <div className="relative flex h-24 w-8 items-center justify-center">
               <span className="absolute bottom-2 top-2 w-1 rounded-full bg-white/15" />
               <span
-                className="absolute bottom-2 w-1 rounded-full bg-blue-500"
+                className="absolute bottom-2 w-1 rounded-full bg-dm-accent"
                 style={{ height: `${displayedVolume * 80}px` }}
               />
               <input
@@ -520,7 +520,7 @@ function VolumeControl(props: {
                 className="peer absolute h-8 w-20 -rotate-90 cursor-pointer opacity-0"
               />
               <span
-                className="pointer-events-none absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-neutral-900 bg-blue-400 shadow-md transition-[top] peer-focus-visible:ring-2 peer-focus-visible:ring-blue-300"
+                className="pointer-events-none absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-neutral-900 bg-dm-accent shadow-md transition-[top] peer-focus-visible:ring-2 peer-focus-visible:ring-dm-focus"
                 style={{ top: `${8 + (1 - displayedVolume) * 80}px` }}
               />
             </div>
@@ -595,7 +595,7 @@ function HintMenu(props: {
   };
 
   const inputClass =
-    "h-9 w-full rounded-lg border border-white/10 bg-black/30 px-2.5 text-sm text-white outline-none placeholder:text-neutral-600 focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/40";
+    "h-9 w-full rounded-lg border border-white/10 bg-black/30 px-2.5 text-sm text-white outline-none placeholder:text-neutral-600 focus:border-dm-accent/60 focus:ring-1 focus:ring-dm-focus/40";
 
   return (
     <div ref={ref} className="relative">
@@ -609,7 +609,7 @@ function HintMenu(props: {
         </IconBtn>
       )}
       {open && (
-        <div className="absolute bottom-full right-0 z-30 mb-2 max-h-[calc(100dvh-5rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-xl border border-white/10 bg-neutral-900 p-3 shadow-2xl">
+        <div className="absolute bottom-full right-0 z-30 mb-2 max-h-[calc(100dvh-5rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto dm-flyout rounded-xl border border-white/10 bg-neutral-900 p-3 shadow-2xl">
           <h3 className="mb-3 text-sm font-semibold text-white">
             {props.showToggle ? t("动作提示") : t("添加提示")}
           </h3>
@@ -698,7 +698,7 @@ function HintMenu(props: {
                     aria-pressed={color === option}
                     onClick={() => setColor(option)}
                     className={cn(
-                      "h-7 w-7 rounded-full border-2 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                      "h-7 w-7 rounded-full border-2 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus",
                       MARKER_COLORS[option].dot,
                       color === option
                         ? "scale-110 border-white"
@@ -713,7 +713,7 @@ function HintMenu(props: {
             type="button"
             disabled={!canAdd}
             onClick={addHint}
-            className="mt-4 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-500 text-sm font-medium text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:bg-neutral-600 disabled:text-white"
+            className="dm-primary-control mt-4 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-dm-accent text-sm font-medium text-dm-on-accent transition-colors hover:bg-dm-accent-hover disabled:cursor-not-allowed disabled:bg-neutral-600 disabled:text-dm-on-accent"
           >
             <Plus className="h-4 w-4" />
             {t("添加提示")}
@@ -760,13 +760,13 @@ function MoreMenu(props: {
     setOpen(false);
   };
   const itemClass =
-    "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
+    "dm-menu-item flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus";
   const checkbox = (checked: boolean) => (
     <span
       className={cn(
-        "flex h-4 w-4 items-center justify-center rounded border",
+        "dm-checkbox flex h-4 w-4 items-center justify-center rounded border",
         checked
-          ? "border-blue-500 bg-blue-500 text-white"
+          ? "border-dm-accent bg-dm-accent text-dm-on-accent"
           : "border-white/25 text-transparent",
       )}
     >
@@ -786,14 +786,14 @@ function MoreMenu(props: {
       {open && (
         <div
           role="menu"
-          className="absolute bottom-full right-0 z-30 mb-2 w-48 rounded-xl border border-white/10 bg-neutral-900 p-1.5 shadow-2xl"
+          className="absolute bottom-full right-0 z-30 mb-2 w-48 dm-flyout rounded-xl border border-white/10 bg-neutral-900 p-1.5 shadow-2xl"
         >
           <button
             type="button"
             role="menuitemcheckbox"
             aria-checked={props.mirrored}
             onClick={props.onToggleMirror}
-            className={cn(itemClass, props.mirrored && "text-blue-300")}
+            className={cn(itemClass, props.mirrored && "text-dm-accent")}
           >
             <FlipHorizontal2 className="h-4 w-4" />
             <span className="flex-1">{t("镜像跟练")}</span>
@@ -804,7 +804,7 @@ function MoreMenu(props: {
             role="menuitemcheckbox"
             aria-checked={props.formationOpen}
             onClick={props.onToggleFormation}
-            className={cn(itemClass, props.formationOpen && "text-blue-300")}
+            className={cn(itemClass, props.formationOpen && "text-dm-accent")}
           >
             <UsersRound className="h-4 w-4" />
             <span className="flex-1">{t("走位")}</span>
@@ -815,7 +815,7 @@ function MoreMenu(props: {
             role="menuitemcheckbox"
             aria-checked={props.hintsEnabled}
             onClick={props.onToggleHints}
-            className={cn(itemClass, props.hintsEnabled && "text-blue-300")}
+            className={cn(itemClass, props.hintsEnabled && "text-dm-accent")}
           >
             <MessageSquareText className="h-4 w-4" />
             <span className="flex-1">
@@ -871,13 +871,13 @@ export function Controls(props: ControlsProps) {
   }, []);
 
   return (
-    <div className="bg-neutral-950">
+    <div className="dm-transport bg-neutral-950">
       {/* 全宽进度条（置顶；段落 tab 时由底部段落时间轴替代，这里隐藏） */}
       {props.showProgress && (
         <div className="px-5 pt-3">
           {props.beatLoopName && (
             <div className="mb-1.5 flex items-center">
-              <span className="flex items-center gap-1 rounded-md bg-blue-500/20 px-2 py-0.5 text-xs text-blue-300">
+              <span className="flex items-center gap-1 rounded-md bg-dm-accent/20 px-2 py-0.5 text-xs text-dm-accent">
                 <Repeat className="h-3 w-3" />
                 {t("循环:")} {props.beatLoopName}
                 <button
@@ -885,7 +885,7 @@ export function Controls(props: ControlsProps) {
                   data-tooltip={t("取消循环")}
                   aria-label={t("取消八拍循环")}
                   onClick={props.onStopLoop}
-                  className="ml-0.5 rounded-sm hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+                  className="ml-0.5 rounded-sm hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-focus"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -1055,7 +1055,7 @@ export function FormationControls(props: FormationControlsProps) {
   return (
     <div
       className={cn(
-        "shrink-0 bg-black",
+        "dm-transport shrink-0 bg-black",
         props.className,
       )}
     >
