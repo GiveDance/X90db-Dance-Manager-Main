@@ -776,7 +776,7 @@
     .home-stage, .home-stage .home-landing { pointer-events: none; }
     .home-stage .hero-actions, .home-stage .scroll-story { pointer-events: auto; }
       /* Soft focus around foreground actions where orbit cards cannot be hovered. */
-    .home-landing .hero-actions { position: relative; }
+    .home-landing .hero-actions { position: relative; left: var(--actions-center-offset, 0px); width: max-content; max-width: calc(100% - 48px); margin-inline: auto; }
     .home-landing .hero-actions::before,
     .home-landing .scroll-story::before { content: ""; position: absolute; pointer-events: none; z-index: -1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: #100a191f; mask-image: radial-gradient(ellipse, #000 20%, #000b 45%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse, #000 20%, #000b 45%, transparent 72%); }
     .home-landing .hero-actions::before { inset: -48px -50px; }
@@ -917,6 +917,29 @@
     .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { width: 100%; height: auto; max-height: none; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; }
     .hardware-gallery .design-figure figcaption { font-size: 11px; }
     @media(max-width:480px) { .hardware-gallery { gap: 10px; } .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { border-radius: 16px; } }
+
+    /* Let orbit cards grow with large displays while retaining their original proportions. */
+    @media (min-width: 1440px) {
+      .dancer-card { width: clamp(178px, 13.2vw, 254px); height: clamp(221px, 16.4vw, 316px); }
+      .dancer-card:nth-child(3n + 2) { width: clamp(164px, 12.2vw, 234px); height: clamp(184px, 13.7vw, 263px); }
+      .dancer-card:nth-child(3n) { width: clamp(174px, 12.9vw, 248px); height: clamp(215px, 16vw, 307px); }
+    }
+
+    .hero-actions { position: relative; left: var(--actions-center-offset, 0px); width: max-content; max-width: calc(100% - 48px); margin-inline: auto; }
+    .early-access { z-index: 30; position: absolute; left: calc(100% + 10px); top: 0; height: 100%; pointer-events: auto; }
+    .hero-actions #early-toggle { min-width: 0; width: 41px; height: 100%; padding: 0; font-size: 24px; line-height: 1; background: #ffffff08; border-color: #cab6e537; color: #ded4e9; }
+    #early-menu { position: absolute; right: auto; top: 0; z-index: 20; width: 310px; padding: 10px; text-align: left; border: 1px solid #cab6e52b; border-radius: 20px; background: #20162b; backdrop-filter: blur(24px); box-shadow: 0 16px 48px #0006; }
+    #early-menu[hidden] { display: none; }
+    .early-label { display: block; padding: 7px 10px 12px; color: #a995b8; font-size: 10px; letter-spacing: .12em; }
+    .hero-actions #early-menu button { width: 100%; min-width: 0; display: flex; padding: 12px 10px; gap: 10px; border: 0; border-radius: 12px; background: transparent; color: #eee3f5; font-size: 12px; justify-content: flex-start; transform: none; text-align: left; }
+    .hero-actions #early-menu button:hover { background: #ffffff09; }
+    .hero-actions #early-menu button:disabled { opacity: .48; cursor: default; }
+    #early-menu small { margin-left: auto; font-size: 9px; white-space: nowrap; color: #c2a3d8; }
+    .early-icon { color: #c2a3e8; font-size: 20px; }
+    @media(max-width:650px) { .hero-actions { margin-inline: auto; width: calc(100% - 48px); } .hero-actions button[data-go] { padding-inline: 12px; min-width: 0; white-space: nowrap; gap: 7px; font-size: 11px; } .early-access { left: calc(100% + 7px); } .hero-actions #early-toggle { width: 34px; } #early-menu { width: min(310px, 85vw); } }
+
+    .scroll-story { font-size: 12px; font-weight: 550; }
+    @media(max-width:650px) { .scroll-story { font-size: 11px; } }
 </style>
 <style>.projects-entry { box-sizing: border-box; min-height: 0; font-weight: 550; pointer-events: auto; margin: 14px auto 0; padding: 9px 18px; border-radius: 999px; border: 1px solid #cab6e537; background: #ffffff04; color: #ded4e9; font-size: 12px; } .projects-entry #projects-count { margin-left: 8px; opacity: .65; }</style></head>
 <body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -973,6 +996,14 @@
         <div class="hero-actions">
           <button data-go="practice"><svg class="icon"><use href="#i-eye"/></svg><span id="practice-label">开始练习</span></button>
           <button data-go="performance"><svg class="icon"><use href="#i-sparkle"/></svg><span id="performance-label">创作演出</span></button>
+          <div class="early-access">
+            <button type="button" id="early-toggle" aria-label="Early access" aria-haspopup="menu" aria-expanded="false" aria-controls="early-menu">⋯</button>
+            <div id="early-menu" role="menu" hidden>
+              <span class="early-label" data-story-zh="抢先体验" data-story-en="EARLY ACCESS">EARLY ACCESS</span>
+              <button type="button" role="menuitem" id="early-motion"><span class="early-icon">⌁</span><span data-story-zh="动作校准器" data-story-en="Motion calibration">Motion calibration</span><small data-story-zh="抢先体验" data-story-en="Preview">Preview</small></button>
+              <button type="button" role="menuitem" disabled><span class="early-icon">♧</span><span data-story-zh="随身节拍震动器" data-story-en="Portable haptic metronome">Portable haptic metronome</span><small data-story-zh="开发中" data-story-en="Coming soon">Coming soon</small></button>
+            </div>
+          </div>
         </div>
         <button class="projects-entry" id="projects-entry"><span id="projects-label">My projects</span> <span id="projects-count"></span></button>
       </div>
@@ -1437,12 +1468,35 @@
       syncHomeMotion(); syncBackgroundMusic(); updateProjectsEntry();
     });
     document.addEventListener('visibilitychange', syncHomeMotion);
+
+    const earlyToggle = $('#early-toggle'), earlyMenu = $('#early-menu');
+    function closeEarlyMenu(focus = false) { earlyMenu.hidden = true; earlyToggle.setAttribute('aria-expanded', 'false'); if (focus) earlyToggle.focus(); }
+    earlyToggle.addEventListener('click', () => { const open = earlyMenu.hidden; earlyMenu.hidden = !open; earlyToggle.setAttribute('aria-expanded', String(open)); if (open) { positionEarlyMenu(); $('#early-motion').focus(); } });
+    document.addEventListener('pointerdown', event => { if (!event.target.closest('.early-access')) closeEarlyMenu(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !earlyMenu.hidden) closeEarlyMenu(true); });
+    $('#early-motion').addEventListener('click', () => { closeEarlyMenu(); send('motion'); });
+    function positionEarlyMenu() {
+      if (earlyMenu.hidden) return;
+      const trigger = earlyToggle.getBoundingClientRect();
+      const projects = $('#projects-entry').getBoundingClientRect();
+      const width = earlyMenu.getBoundingClientRect().width;
+      const fitsRight = trigger.right + 12 + width <= innerWidth - 16;
+      earlyMenu.style.left = `${fitsRight ? trigger.width + 12 : Math.max(16, Math.min(trigger.left, innerWidth - width - 16)) - trigger.left}px`;
+      earlyMenu.style.top = `${fitsRight ? 0 : projects.bottom - trigger.top + 12}px`;
+    }
+    window.addEventListener('resize', positionEarlyMenu);
+    window.addEventListener('scroll', () => closeEarlyMenu(), {passive: true});
     const syncProjectsWidth = () => {
-      const buttons = $$('.hero-actions button');
+      const buttons = $$('.hero-actions button[data-go]');
       const first = buttons[0].getBoundingClientRect();
-      const last = buttons[buttons.length - 1].getBoundingClientRect();
+      const last = $('#early-toggle').getBoundingClientRect();
       $('#projects-entry').style.width = `${last.right - first.left}px`;
       $('#projects-entry').style.height = `${first.height}px`;
+      const actions = $('.hero-actions').getBoundingClientRect();
+      $('.hero-actions').style.setProperty('--actions-center-offset', `${-(last.right - actions.right) / 2}px`);
+      $('#projects-entry').style.position = 'relative';
+      $('#projects-entry').style.left = '0px';
+      positionEarlyMenu();
     };
     const actionSizeObserver = new ResizeObserver(syncProjectsWidth);
     actionSizeObserver.observe($('.hero-actions'));

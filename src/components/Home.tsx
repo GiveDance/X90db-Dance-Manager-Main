@@ -104,7 +104,7 @@ export function Home(props: HomeProps) {
   return (
     <div ref={mainRef} tabIndex={-1} className="dm-home" data-view={target}>
       {target === "landing" ? (
-        <LandingExperience active={uploadMode === null} projectCount={projectCount} projectsLoading={props.loading || props.performingLoading} onPractice={() => openUpload("learning")} onPerformance={() => openUpload("performing")} onProjects={() => navigate("projects")} />
+        <LandingExperience onMotion={props.onOpenMotionAnalyzer} active={uploadMode === null} projectCount={projectCount} projectsLoading={props.loading || props.performingLoading} onPractice={() => openUpload("learning")} onPerformance={() => openUpload("performing")} onProjects={() => navigate("projects")} />
       ) : (
         <main className="dm-project-page dm-editor-shell">
           <header className="dm-toolbar dm-library-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
