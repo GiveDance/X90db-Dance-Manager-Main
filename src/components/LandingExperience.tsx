@@ -1,310 +1,191 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ArrowDown } from "lucide-react";
-import {
-  LANDING_BEAT_EVENT,
-  LANDING_VIDEO_PLAYBACK_RATE,
-  landingCharacterAt,
-} from "@/lib/landingRhythm";
-import { useLanguage } from "@/i18n/LanguageProvider";
+import Image from "next/image";
+import { Eye, FolderOpen, Pause, Play, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { DevToolsButton } from "./DevToolsButton";
+import { BrandButton, BrandWordmark } from "./visual/Brand";
+import { useHomeCopy } from "./visual/useHomeCopy";
+import { charlotteCardPosition, charlotteHomeGlow } from "./visual/charlotteHomeMotion";
 
-const VERTEX_SHADER = `
-  attribute vec2 aPosition;
-  varying vec2 vUv;
+const dancers = [
+  { file: "contemporary", angle: 205, tilt: -17, credit: "Contemporary · Morgan Petroski", photo: "dancing-woman-on-stageb-LsMxdW1zWEQ" },
+  { file: "urban", angle: 250, tilt: 12, credit: "Expression · Ahmad Odeh", photo: "dancing-woman-on-concrete-pavement-JhqhGfX_Wd8" },
+  { file: "breaking", angle: 295, tilt: 17, credit: "Breaking · Ilja Tulit", photo: "man-in-white-dress-shirt-and-white-pants-jumping-on-brown-wooden-floor-ucAMMD36Si0" },
+  { file: "freestyle", angle: 340, tilt: -12, credit: "Freestyle · Karsten Winegeart", photo: "bald-man-in-sunglasses-dancing-in-studio-SQ5SFrjoXy4" },
+  { file: "stage", angle: 25, tilt: 15, credit: "Stage · Samantha Weisburg", photo: "group-of-people-performing-on-stage-hFTcxZFsG6g" },
+  { file: "ballet", angle: 70, tilt: -17, credit: "Ballet · Hudson Hintze", photo: "photography-of-dancing-ballerina-pzgn0feLJwg" },
+  { file: "street", angle: 115, tilt: 14, credit: "Street · Karsten Winegeart", photo: "man-jumping-against-stone-wall-austin-UicC_FIozPc" },
+  { file: "classical", angle: 160, tilt: -10, credit: "Classical · Gang Hao", photo: "ballerina-in-white-tutu-dancing-zCZzSK5yX5A" },
+];
 
-  void main() {
-    vUv = aPosition * 0.5 + 0.5;
-    gl_Position = vec4(aPosition, 0.0, 1.0);
-  }
-`;
-
-const FRAGMENT_SHADER = `
-  precision highp float;
-
-  varying vec2 vUv;
-  uniform sampler2D uVideo;
-  uniform vec2 uResolution;
-  uniform vec2 uMouse;
-  uniform float uTime;
-
-  float hash(vec2 point) {
-    return fract(sin(dot(point, vec2(12.9898, 78.233))) * 43758.5453);
-  }
-
-  float luminance(vec3 color) {
-    return dot(color, vec3(0.299, 0.587, 0.114));
-  }
-
-  void main() {
-    vec2 uv = vUv;
-    vec2 centered = uv * 2.0 - 1.0;
-    float aspect = uResolution.x / max(1.0, uResolution.y);
-    centered.x *= aspect;
-
-    float radius = dot(centered, centered);
-    centered *= 1.0 + radius * 0.055;
-    centered.x /= aspect;
-    uv = centered * 0.5 + 0.5;
-
-    float row = floor(uv.y * 92.0);
-    float glitchGate = step(0.91, hash(vec2(row, floor(uTime * 2.4))));
-    float glitchDirection = hash(vec2(row + 17.0, floor(uTime * 1.7))) - 0.5;
-    uv.x += glitchGate * glitchDirection * 0.035;
-    uv.x += (uMouse.x - 0.5) * 0.006 * smoothstep(0.25, 0.0, abs(uv.y - uMouse.y));
-
-    float inside =
-      step(0.0, uv.x) * step(uv.x, 1.0) *
-      step(0.0, uv.y) * step(uv.y, 1.0);
-
-    vec2 ghostOffset = vec2(0.0025 + glitchGate * 0.004, 0.0);
-    vec2 videoUv = vec2(uv.x, 0.14 + (1.0 - uv.y) * 0.86);
-    float base = luminance(texture2D(uVideo, videoUv).rgb);
-    float ghostBefore = luminance(texture2D(uVideo, videoUv - ghostOffset).rgb);
-    float ghostAfter = luminance(texture2D(uVideo, videoUv + ghostOffset).rgb);
-    float edgeGhost = abs(ghostBefore - ghostAfter);
-
-    float scanline = 0.90 + 0.10 * sin(gl_FragCoord.y * 1.62);
-    float fineLine = 0.965 + 0.035 * sin(gl_FragCoord.y * 3.14159);
-    float staticGrain = hash(gl_FragCoord.xy * 0.217) - 0.5;
-    float slowFlicker = 0.985 + 0.015 * sin(uTime * 7.0);
-
-    float monochrome = base * scanline * fineLine * slowFlicker;
-    monochrome += edgeGhost * 0.32;
-    monochrome += staticGrain * 0.105;
-    monochrome = smoothstep(0.035, 0.96, monochrome);
-
-    vec2 vignetteUv = vUv * (1.0 - vUv.yx);
-    float vignette = pow(clamp(vignetteUv.x * vignetteUv.y * 18.0, 0.0, 1.0), 0.34);
-    monochrome *= mix(0.38, 1.0, vignette) * inside;
-
-    gl_FragColor = vec4(vec3(monochrome * 0.58), 1.0);
-  }
-`;
-
-function compileShader(
-  gl: WebGLRenderingContext,
-  type: number,
-  source: string,
-) {
-  const shader = gl.createShader(type);
-  if (!shader) throw new Error("Unable to create landing shader.");
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    const message = gl.getShaderInfoLog(shader) ?? "Unknown shader error.";
-    gl.deleteShader(shader);
-    throw new Error(message);
-  }
-  return shader;
-}
-
-export function LandingExperience() {
-  const { t } = useLanguage();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+export function LandingExperience({ onPractice, onPerformance, onProjects, projectCount, projectsLoading }: {
+  onPractice: () => void;
+  onPerformance: () => void;
+  onProjects: () => void;
+  projectCount: number;
+  projectsLoading: boolean;
+}) {
+  const copy = useHomeCopy();
+  const rootRef = useRef<HTMLElement>(null);
+  const elapsedRef = useRef(0);
+  const cardMotionRef = useRef(dancers.map(() => ({ elapsed: 0, hovered: false, focused: false })));
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
-    if (!video || !canvas) return;
-
-    const gl = canvas.getContext("webgl", {
-      alpha: false,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    if (!gl) {
-      console.error("WebGL is unavailable; using the monochrome video fallback.");
-      return;
-    }
-
-    let vertexShader: WebGLShader;
-    let fragmentShader: WebGLShader;
-    try {
-      vertexShader = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-      fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-    } catch (error) {
-      console.error("Landing shader failed to compile.", error);
-      return;
-    }
-
-    const program = gl.createProgram();
-    if (!program) {
-      console.error("Unable to create the landing shader program.");
-      return;
-    }
-    gl.attachShader(program, vertexShader);
-    gl.attachShader(program, fragmentShader);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error(
-        "Landing shader failed to link.",
-        gl.getProgramInfoLog(program),
-      );
-      gl.deleteProgram(program);
-      return;
-    }
-
-    const buffer = gl.createBuffer();
-    const texture = gl.createTexture();
-    if (!buffer || !texture) {
-      console.error("Unable to allocate landing shader resources.");
-      return;
-    }
-
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW,
-    );
-    const position = gl.getAttribLocation(program, "aPosition");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.uniform1i(gl.getUniformLocation(program, "uVideo"), 0);
-
-    const resolutionUniform = gl.getUniformLocation(program, "uResolution");
-    const mouseUniform = gl.getUniformLocation(program, "uMouse");
-    const timeUniform = gl.getUniformLocation(program, "uTime");
-    const mouse = { x: 0.5, y: 0.5 };
-    const startedAt = performance.now();
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    let animationFrame = 0;
-    let active = true;
-    let lastCharacter = -1;
-    video.playbackRate = LANDING_VIDEO_PLAYBACK_RATE;
-
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-      const width = Math.round(canvas.clientWidth * ratio);
-      const height = Math.round(canvas.clientHeight * ratio);
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-      gl.viewport(0, 0, width, height);
-    };
-    const movePointer = (event: PointerEvent) => {
-      mouse.x = event.clientX / Math.max(1, window.innerWidth);
-      mouse.y = 1 - event.clientY / Math.max(1, window.innerHeight);
-    };
-    const render = () => {
-      animationFrame = 0;
-      if (!active) return;
-      resize();
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-        const character = landingCharacterAt(video.currentTime);
-        if (character !== lastCharacter) {
-          lastCharacter = character;
-          window.dispatchEvent(
-            new CustomEvent(LANDING_BEAT_EVENT, { detail: character }),
-          );
-        }
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.RGBA,
-          gl.RGBA,
-          gl.UNSIGNED_BYTE,
-          video,
-        );
-      }
-      gl.uniform2f(resolutionUniform, canvas.width, canvas.height);
-      gl.uniform2f(mouseUniform, mouse.x, mouse.y);
-      gl.uniform1f(
-        timeUniform,
-        reduceMotion ? 0 : (performance.now() - startedAt) / 1000,
-      );
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-      animationFrame = window.requestAnimationFrame(render);
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        active = entry.isIntersecting;
-        if (active) {
-          if (!reduceMotion) {
-            void video.play().catch((error) => {
-              console.error("Landing video playback failed.", error);
-            });
-          }
-          if (!animationFrame) render();
-        } else {
-          video.pause();
-          window.cancelAnimationFrame(animationFrame);
-          animationFrame = 0;
-        }
-      },
-      { threshold: 0.01 },
-    );
-
-    window.addEventListener("pointermove", movePointer, { passive: true });
-    window.addEventListener("resize", resize);
-    observer.observe(canvas);
-    if (reduceMotion) video.pause();
-    else void video.play().catch((error) => {
-      console.error("Landing video autoplay failed.", error);
-    });
-    render();
-
-    return () => {
-      window.cancelAnimationFrame(animationFrame);
-      observer.disconnect();
-      window.removeEventListener("pointermove", movePointer);
-      window.removeEventListener("resize", resize);
-      gl.deleteTexture(texture);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-      gl.deleteShader(vertexShader);
-      gl.deleteShader(fragmentShader);
-    };
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".dm-dancer"));
+    const field = root.querySelector<HTMLElement>(".dm-dancer-field");
+    const cardMotion = cardMotionRef.current;
+    let frame = 0;
+    let elapsed = elapsedRef.current;
+    let previousTime: number | null = null;
+    let width = root.clientWidth;
+    let height = root.clientHeight;
+    const position = () => {
+      cards.forEach((card, index) => {
+        const placement = charlotteCardPosition(cardMotion[index].elapsed, index, dancers[index].angle, dancers[index].tilt, width, height);
+        card.style.transform = `translate(-50%, -50%) translate3d(${placement.x.toFixed(2)}px, ${placement.y.toFixed(2)}px, 0)`;
+        card.style.setProperty("--card-tilt", `${placement.tilt.toFixed(2)}deg`);
+      });
+    };
+    const animate = (now: number) => {
+      if (previousTime !== null) {
+        const delta = Math.min(now - previousTime, 64);
+        elapsed += delta;
+        for (const motion of cardMotion) {
+          if (!motion.hovered && !motion.focused) motion.elapsed += delta;
+        }
+      }
+      elapsedRef.current = elapsed;
+      previousTime = now;
+      position();
+      const glow = charlotteHomeGlow(elapsed);
+      root.style.setProperty("--glow-scale", glow.scale.toFixed(4));
+      root.style.setProperty("--glow-opacity", glow.opacity.toFixed(4));
+      frame = window.requestAnimationFrame(animate);
+    };
+    const sync = () => {
+      window.cancelAnimationFrame(frame);
+      previousTime = null;
+      const running = !paused && !reducedMotion && !document.hidden;
+      root.dataset.motionRunning = String(running);
+      if (reducedMotion) {
+        root.style.removeProperty("--glow-scale");
+        root.style.removeProperty("--glow-opacity");
+      }
+      if (document.hidden) cards.forEach((card, index) => {
+        cardMotion[index].hovered = false;
+        cardMotion[index].focused = false;
+        card.classList.remove("is-active");
+      });
+      if (!running && field) field.style.transform = "";
+      if (running) frame = window.requestAnimationFrame(animate);
+    };
+    const observer = new ResizeObserver(() => {
+      width = root.clientWidth;
+      height = root.clientHeight;
+      position();
+    });
+    observer.observe(root);
+    const cleanups = cards.map((card, index) => {
+      const motion = cardMotion[index];
+      const update = () => card.classList.toggle("is-active", motion.hovered || motion.focused);
+      const enter = () => { motion.hovered = true; update(); };
+      const leave = () => { motion.hovered = false; update(); };
+      const focus = () => { motion.focused = true; update(); };
+      const blur = () => { motion.focused = false; update(); };
+      card.addEventListener("pointerenter", enter);
+      card.addEventListener("pointerleave", leave);
+      card.addEventListener("focus", focus);
+      card.addEventListener("blur", blur);
+      return () => {
+        card.removeEventListener("pointerenter", enter);
+        card.removeEventListener("pointerleave", leave);
+        card.removeEventListener("focus", focus);
+        card.removeEventListener("blur", blur);
+      };
+    });
+    const pointerMove = (event: PointerEvent) => {
+      if (!field || paused || reducedMotion || event.pointerType !== "mouse" || cardMotion.some((motion) => motion.hovered || motion.focused)) return;
+      const bounds = root.getBoundingClientRect();
+      const horizontal = ((event.clientX - bounds.left) / width - .5) * 10;
+      const vertical = ((event.clientY - bounds.top) / height - .5) * 8;
+      field.style.transform = `translate3d(${horizontal.toFixed(2)}px, ${vertical.toFixed(2)}px, 0)`;
+    };
+    const pointerLeave = () => { if (field) field.style.transform = ""; };
+    root.addEventListener("pointermove", pointerMove);
+    root.addEventListener("pointerleave", pointerLeave);
+    position();
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      root.dataset.motionRunning = "false";
+      observer.disconnect();
+      for (const cleanup of cleanups) cleanup();
+      root.removeEventListener("pointermove", pointerMove);
+      root.removeEventListener("pointerleave", pointerLeave);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [paused, reducedMotion]);
+
   return (
-    <section className="relative flex min-h-full items-center justify-center overflow-hidden bg-black px-6 pb-36 pt-20 text-white">
-      <video
-        ref={videoRef}
-        src="/media/landing-bg.mov"
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover grayscale"
-      />
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,rgba(0,0,0,0.18)_58%,rgba(0,0,0,0.72)_100%)]" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/80 to-transparent" />
-
-      <header className="absolute inset-x-0 top-7 z-10 mx-auto flex max-w-5xl justify-center px-6">
-        <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-mono text-[11px] tracking-[0.16em] text-white/58">
-          <span>{t("听障人士舞蹈小助手")}</span>
-          <span className="text-white/38">
-            {t("Designed for X90dB 聋人街舞团 by Studio 8 × Give")}
-          </span>
-        </p>
-      </header>
-
-      <span className="absolute inset-x-6 bottom-8 z-10 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
-        <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
-        {t("选择模式开始")}
-      </span>
+    <section ref={rootRef} className="dm-landing" data-paused={paused || reducedMotion} aria-label="Dance Manager">
+      <div className="dm-landing-glow" aria-hidden="true" />
+      <div className="dm-home-topline">
+        <BrandWordmark />
+        <span className="dm-eyebrow dm-edition">FOR EVERY BODY. EVERY BEAT.</span>
+        <div className="dm-home-tools">
+          <BrandButton variant="quiet" className="dm-motion-control" onClick={() => setPaused(!paused)} aria-pressed={paused || reducedMotion} disabled={reducedMotion}>
+            {paused || reducedMotion ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+            <span>{reducedMotion ? copy.reduced : paused ? copy.resume : copy.pause}</span>
+          </BrandButton>
+          <DevToolsButton showLibraryControls />
+        </div>
+      </div>
+      <div className="dm-orbit" aria-hidden="true" />
+      <div className="dm-dancer-field">
+        {dancers.map((dancer, index) => (
+          <figure key={dancer.file} className="dm-dancer" tabIndex={0} role="group" aria-label={dancer.credit} style={{ "--order": index } as CSSProperties}>
+            <div className="dm-dancer-photo">
+              <Image src={`./images/dancers/${dancer.file}.jpg`} alt="" width={600} height={750} priority={index < 3} draggable={false} />
+            </div>
+          </figure>
+        ))}
+      </div>
+      <div className="dm-hero-copy">
+        <p className="dm-hero-kicker">{copy.kicker}</p>
+        <h1 lang="en" aria-label="Move to your own rhythm">
+          <span>MOVE TO</span><em>your own</em><span>RHYTHM.</span>
+        </h1>
+        <p className="dm-hero-description">{copy.description}<span>{copy.subheading}</span></p>
+        <div className="dm-hero-actions">
+          <BrandButton variant="primary" onClick={onPractice}><Eye aria-hidden="true" />{copy.practice}</BrandButton>
+          <BrandButton onClick={onPerformance}><Sparkles aria-hidden="true" />{copy.performance}</BrandButton>
+          <BrandButton className="dm-projects-entry" onClick={onProjects} aria-label={projectsLoading ? copy.loading : `${copy.projects} (${projectCount})`}>
+            <FolderOpen aria-hidden="true" />{copy.projects}<span className="dm-project-count" aria-hidden="true">{projectsLoading ? "…" : projectCount}</span>
+          </BrandButton>
+        </div>
+      </div>
+      <footer className="dm-home-footer">
+        <p>Designed for Y90dB<span>Human × Intelligence · Studio 8 × Give</span></p>
+        <span className="dm-eyebrow dm-footer-motto">EVERY BODY HAS A RHYTHM</span>
+        <details className="dm-photo-credits">
+          <summary>{copy.credits} ↗</summary>
+          <div><p>Photography · Unsplash</p>{dancers.map((dancer) => <a key={dancer.file} href={`https://unsplash.com/photos/${dancer.photo}`} target="_blank" rel="noreferrer">{dancer.credit}</a>)}<a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash License</a></div>
+        </details>
+      </footer>
     </section>
   );
 }

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "postbuild": "node scripts/build-offline.mjs",
     "start": "next start",
     "serve": "npx --yes serve out -l 5050",
     "lint": "eslint"

@@ -1,10 +1,13 @@
 @import "tailwindcss";
+@import "./dance-theme.css";
+@import "./home.css";
+@import "./library-views.css";
 @custom-variant workspace (&:where(.dm-workspace, .dm-workspace *));
 
 :root {
-  --background: #000000;
-  --foreground: #ededed;
-  --text-secondary: #a3a3a3;
+  --background: var(--dm-canvas);
+  --foreground: var(--dm-text);
+  --text-secondary: var(--dm-text-muted);
   --text-disabled: #525252;
 }
 
@@ -13,8 +16,14 @@
   --color-foreground: var(--foreground);
   --color-ui-secondary: var(--text-secondary);
   --color-ui-disabled: var(--text-disabled);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--dm-font-sans);
+  --font-mono: var(--dm-font-mono);
+  --color-dm-accent-hover: var(--dm-lavender-200);
+  --color-dm-focus: var(--dm-focus);
+  --color-dm-timeline: var(--dm-timeline-fill);
+  --color-dm-timeline-border: var(--dm-border);
+  --color-dm-timeline-hover: var(--dm-timeline-hover);
+  --color-dm-timeline-selected: var(--dm-timeline-selected);
   --color-dm-accent: #d3b5f1;
   --color-dm-primary: #f2edf8;
   --color-dm-secondary: #aa9db9;
@@ -136,8 +145,9 @@
   }
 }
 
-.dm-segmented {
+.dm-workspace .dm-segmented {
   display: flex;
+  border: 0;
   min-height: 42px;
   gap: 3px;
   padding: 3px;
@@ -145,7 +155,8 @@
   background: var(--color-dm-control);
 }
 
-.dm-segmented > button {
+.dm-workspace .dm-segmented > button {
+  border-radius: 6px;
   min-height: 36px;
   font-size: var(--text-dm-body);
   line-height: 22px;

@@ -21,14 +21,14 @@ export function Toggle({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2",
+        "dm-toggle relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2",
         accent === "violet"
           ? "focus-visible:ring-violet-400"
           : "focus-visible:ring-blue-400",
         checked
           ? accent === "violet"
-            ? "bg-violet-500"
-            : "bg-blue-500"
+            ? "dm-toggle-on bg-violet-500"
+            : "dm-toggle-on bg-blue-500"
           : "bg-neutral-600",
       )}
     >

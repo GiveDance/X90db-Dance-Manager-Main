@@ -5,6 +5,8 @@ import {
   Clapperboard,
   Crosshair,
   Download,
+  Eye,
+  Loader2,
   Plus,
   Sparkles,
   Upload,
@@ -52,6 +54,7 @@ import {
 } from "./CompositionTimeline";
 import { FormationControls } from "./Controls";
 import { LanguageButton } from "./LanguageButton";
+import { useHomeCopy } from "./visual/useHomeCopy";
 import { OverlayInspector } from "./OverlayInspector";
 import { PerformingExportDialog } from "./PerformingExportDialog";
 import { PerformerSignalRenderer } from "./PerformerSignalRenderer";
@@ -74,6 +77,10 @@ interface PerformingWorkspaceProps {
   project: PerformingProject;
   src: string;
   onBack: () => void;
+  backToProjects: boolean;
+  onPractice: () => void;
+  switchingWorkspace: boolean;
+  workspaceError: string | null;
   onProjectChange: (project: PerformingProject) => void;
   onCalibrationChange: (project: PerformingProject) => void;
 }
@@ -159,9 +166,14 @@ export function PerformingWorkspace({
   project,
   src,
   onBack,
+  backToProjects,
+  onPractice,
+  switchingWorkspace,
+  workspaceError,
   onProjectChange,
   onCalibrationChange,
 }: PerformingWorkspaceProps) {
+  const copy = useHomeCopy();
   const { language, t, translateText } = useLanguage();
   const { videoRef, videoProps, state, actions } = usePlayer();
   const clipVideoRef = useRef<HTMLVideoElement>(null);
@@ -741,6 +753,7 @@ export function PerformingWorkspace({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (switchingWorkspace) return;
       const target = event.target as HTMLElement;
       if (
         target.tagName === "INPUT" ||
@@ -770,7 +783,7 @@ export function PerformingWorkspace({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [actions, jumpBeat, selectedId]);
+  }, [actions, jumpBeat, selectedId, switchingWorkspace]);
 
   useEffect(() => {
     const area = stageAreaRef.current;
@@ -795,11 +808,16 @@ export function PerformingWorkspace({
   }, [mediaAspectRatio]);
 
   return (
-    <div className="dm-workspace dm-performing flex h-full w-full flex-col bg-dm-app">
+    <div className="dm-workspace dm-performing flex h-full w-full flex-col bg-dm-app" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
       <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-2 border-b border-dm-border bg-dm-toolbar px-4 py-2">
         <button
           type="button"
-          onClick={onBack}
+          disabled={switchingWorkspace}
+          title={backToProjects ? copy.projects : copy.back}
+          onClick={() => {
+            actions.pause();
+            onBack();
+          }}
           className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -811,6 +829,18 @@ export function PerformingWorkspace({
         >
           {project.name}
         </span>
+        <button
+          type="button"
+          disabled={switchingWorkspace}
+          onClick={() => {
+            actions.pause();
+            onPractice();
+          }}
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover"
+        >
+          {switchingWorkspace ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Eye className="h-3.5 w-3.5" aria-hidden="true" />}
+          {copy.practice}
+        </button>
         <button
           type="button"
           onClick={() => {
@@ -825,6 +855,7 @@ export function PerformingWorkspace({
         </button>
         <LanguageButton />
       </header>
+      {workspaceError && <p role="alert" className="shrink-0 bg-dm-error/10 px-4 py-2 text-dm-body text-dm-error">{translateText(workspaceError)}</p>}
 
       <div className="dm-performing-body flex min-h-0 flex-1">
         <div className="relative flex min-w-0 flex-1 flex-col">

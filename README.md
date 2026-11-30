@@ -27,6 +27,74 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Preview updates
+
+After rebuilding the static preview, reload it on the same hostname and port to
+keep access to the existing local library. Online page loads use the latest build;
+cached pages remain available offline. Content-hashed assets stay cache-first.
+For a tab still controlled by the older cache-only worker, open a fresh query URL
+such as `http://127.0.0.1:5050/?preview=updated#projects` once. Do not clear site
+data to update the preview: doing so would also remove locally saved videos.
+
+`npm run build` also generates a content-versioned offline worker from the complete
+static export, including its runtime JavaScript, styles, fonts, and images. The
+new worker activates only after all required resources are cached; an interrupted
+installation leaves the previous cache intact. Activation retains the preceding
+build for existing tabs. Online navigation does not replace the installed build's
+offline HTML with an incompatible newer shell. User libraries in IndexedDB are
+not cleared or migrated by this update.
+
+### Homepage motion
+
+The homepage follows the Charlotte preview's 112 BPM four-beat glow envelope,
+orbit speed, card bobbing, hover/focus hold, and mouse parallax. A stable opaque
+canvas sits beneath the animated glow. Pause, tab visibility, and reduced-motion
+preferences control the animation without changing the application workflows.
+
+### Library view controls
+
+Card view uses the original 3D vertical stack, editorial covers, project details,
+side actions, and centered pagination. Navigation stops at the first and last
+projects; only actual neighboring projects appear in the stack. Landscape layouts
+use tighter stack spacing and maximize card size within the actual center region.
+Sizing keeps the main card fully visible and reserves a visible strip for each
+outer card. Perspective-compensated scaling keeps the center widest, followed by
+neighbors at 88% and outer cards at 76% of the center's projected width. Overflow
+is clipped at the gallery boundary from the header's bottom edge to the page
+bottom, not inside the center column. Cards remain opaque, with no shadows or
+edge feathering; their covers preserve editorial titles over crisp photographs.
+CD view places export and delete to the
+left of the practice and performance actions. CD view hides its
+footer gradient and metadata while the selected video is playing, then restores
+them when playback pauses or waits for data.
+
+Open **DevTools → CD view** on the homepage to adjust arc spacing,
+curvature, depth, disc angles, perspective, scale, and position. Sliders and
+numeric inputs update the scene live, persist on this device, and synchronize
+across same-origin tabs. **Reset** restores the default composition without
+changing project or media data. Saved custom settings remain in effect until
+Reset is selected. On narrow screens, the vertical position keeps
+an additional 11% offset to leave room for the project caption.
+
+### Workspace navigation
+
+Uploads started on the homepage return directly to the homepage from either
+workspace. Projects opened or uploaded from the library return to the library.
+The practice and performance headers link to the other workspace for the same
+source video, reusing an existing paired version when available. Switching keeps
+the original return destination and waits for pending media and project saves.
+Failed writes remain retryable instead of blocking later saves. Returning or
+switching temporarily prevents edits and editor shortcuts, drains any pending
+debounced writes, and retries unsaved writes once. If saving still fails, the
+workspace remains open with its current work and an error; navigation can be
+retried after storage recovers. Save debouncing and project identities are unchanged.
+Developer tools appear only on the homepage, not in the library, analysis, or
+editing screens.
+
+The homepage shows practice and performance side by side, followed by a full-width
+projects button. Its count uses the same paired-project list as the library, so
+linked practice and performance versions count as one project.
+
 ## Validation
 
 ```bash

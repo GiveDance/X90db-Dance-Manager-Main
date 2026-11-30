@@ -7,6 +7,9 @@ import { Player } from "@/components/Player";
 import { ExportDialog } from "@/components/ExportDialog";
 import { PerformingWorkspace } from "@/components/PerformingWorkspace";
 import { MotionAnalyzer } from "@/features/motion-analyzer/MotionAnalyzer";
+import { pairProjects } from "@/lib/projectLibrary";
+import { workspaceReturnHash, type WorkspaceOrigin } from "@/lib/workspaceNavigation";
+import { RecoverableSaveQueue } from "@/lib/recoverableSaveQueue";
 import {
   analyzeAudio,
   type AnalyzeStage,
@@ -67,6 +70,8 @@ export default function HomePage() {
   const [motionAnalyzerOrigin, setMotionAnalyzerOrigin] =
     useState<MotionAnalyzerOrigin>("home");
   const [homeTarget, setHomeTarget] = useState<HomeTarget>("landing");
+  const [workspaceOrigin, setWorkspaceOrigin] = useState<WorkspaceOrigin>("home");
+  const [switchingWorkspace, setSwitchingWorkspace] = useState(false);
   const [mode, setMode] = useState<WorkspaceMode>("learning");
   const [dances, setDances] = useState<SavedDanceMeta[]>([]);
   const [libLoading, setLibLoading] = useState(true);
@@ -88,12 +93,13 @@ export default function HomePage() {
   const [currentPerforming, setCurrentPerforming] =
     useState<CurrentPerformingProject | null>(null);
   const [exportTarget, setExportTarget] = useState<{ url: string; meta: SavedDanceMeta } | null>(null);
-  const pendingSavesRef = useRef(new Map<string, Promise<void>>());
-  const performingSaveQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const saveQueueRef = useRef(new RecoverableSaveQueue());
   const performingSaveTimerRef = useRef<number | null>(null);
   const latestPerformingProjectRef = useRef<PerformingProject | null>(null);
   const creatingPerformanceRef = useRef<string | null>(null);
   const creatingLearningRef = useRef<string | null>(null);
+  const switchingWorkspaceRef = useRef(false);
+  const latestLearningMetaRef = useRef<SavedDanceMeta | null>(null);
 
   const exportUrlRef = useRef<string | null>(null);
   const closeExport = useCallback(() => {
@@ -140,8 +146,10 @@ export default function HomePage() {
           performingSaveTimerRef.current = null;
         }
       }
-      await performingSaveQueueRef.current;
+      await saveQueueRef.current.waitForIdle();
       await deletePerformingProject(id);
+      saveQueueRef.current.discard(`performing:${id}`);
+      saveQueueRef.current.discard(`performing-media:${id}`);
       setPerformingProjects((currentProjects) =>
         currentProjects.filter((project) => project.id !== id),
       );
@@ -171,10 +179,10 @@ export default function HomePage() {
         performingSaveTimerRef.current = null;
         const latestProject = latestPerformingProjectRef.current;
         if (!latestProject) return;
-        const write = performingSaveQueueRef.current.then(() =>
+        const write = saveQueueRef.current.enqueue(`performing:${latestProject.id}`, () =>
           updatePerformingProject(latestProject),
         );
-        performingSaveQueueRef.current = write.catch((error) => {
+        void write.catch((error) => {
           console.error("Failed to update the Performing project.", error);
           setPerformingError("最近的演出项目修改未能保存。");
         });
@@ -194,13 +202,13 @@ export default function HomePage() {
         performanceStart: project.performanceStart ?? null,
         updatedAt: Date.now(),
       };
-      const pendingSave = pendingSavesRef.current.get(learningProjectId);
-      const save = (pendingSave ?? Promise.resolve())
-        .catch(() => {})
-        .then(async () => {
-          await updateDanceMeta(learningProjectId, patch);
-        });
-      pendingSavesRef.current.set(learningProjectId, save);
+      if (latestLearningMetaRef.current?.id === learningProjectId) {
+        latestLearningMetaRef.current = { ...latestLearningMetaRef.current, ...patch };
+      }
+      const save = saveQueueRef.current.enqueue(`learning:${learningProjectId}`, async () => {
+        const updated = await updateDanceMeta(learningProjectId, patch);
+        if (!updated) throw new Error("The linked practice project is not saved yet.");
+      });
       void save
         .catch((error) => {
           console.error(
@@ -208,11 +216,6 @@ export default function HomePage() {
             error,
           );
           setLibraryError("演出中的节奏校准未能同步到练习项目。");
-        })
-        .finally(() => {
-          if (pendingSavesRef.current.get(learningProjectId) === save) {
-            pendingSavesRef.current.delete(learningProjectId);
-          }
         });
       setDances((currentDances) =>
         currentDances.map((dance) =>
@@ -233,7 +236,9 @@ export default function HomePage() {
 
   const handleOpenPerformingProject = useCallback(
     async (id: string) => {
-      const project = performingProjects.find((item) => item.id === id);
+      const project = latestPerformingProjectRef.current?.id === id
+        ? latestPerformingProjectRef.current
+        : performingProjects.find((item) => item.id === id);
       if (!project) return;
       setPerformingOpeningId(id);
       setPerformingError(null);
@@ -312,7 +317,9 @@ export default function HomePage() {
         revoke();
         const url = URL.createObjectURL(media);
         urlRef.current = url;
+        latestPerformingProjectRef.current = resolvedProject;
         setCurrentPerforming({ project: resolvedProject, url });
+        setMode("performing");
         setPhase("performing");
       } catch (error) {
         console.error("Failed to open the Performing project.", error);
@@ -325,8 +332,13 @@ export default function HomePage() {
   );
 
   const handleFile = useCallback(
-    async (file: File) => {
+    async (file: File, origin: WorkspaceOrigin) => {
       const selectedMode = mode;
+      latestLearningMetaRef.current = null;
+      latestPerformingProjectRef.current = null;
+      setWorkspaceOrigin(origin);
+      setLibraryError(null);
+      setPerformingError(null);
       revoke();
       const url = URL.createObjectURL(file);
       urlRef.current = url;
@@ -384,16 +396,19 @@ export default function HomePage() {
           analysisEngine: analysisResult?.engine,
           analysisConfidence: analysisResult?.confidence,
         };
+        latestPerformingProjectRef.current = project;
         setCurrentPerforming({ project, url });
         setPhase("performing");
-        void savePerformingProjectWithMedia(project, file)
-          .then(() => {
+        const save = saveQueueRef.current.enqueue(`performing-media:${project.id}`, async () => {
+            const savedProject = latestPerformingProjectRef.current?.id === project.id ? latestPerformingProjectRef.current : project;
+            await savePerformingProjectWithMedia(savedProject, file);
+            const currentProject = latestPerformingProjectRef.current?.id === project.id ? latestPerformingProjectRef.current : savedProject;
             setPerformingProjects((projects) => [
-              project,
+              currentProject,
               ...projects.filter((item) => item.id !== project.id),
             ]);
-          })
-          .catch((error) => {
+          });
+        void save.catch((error) => {
             console.error("Failed to save the Performing project.", error);
             setPerformingError(
               "项目已打开，但未能保存。请检查浏览器存储空间。",
@@ -435,33 +450,32 @@ export default function HomePage() {
         formationAudiencePosition: "bottom",
       };
 
+      latestLearningMetaRef.current = meta;
       setCurrent({ id: meta.id, url, meta, openCalibrationOnEnter: true });
       setPhase("player");
 
       // Persist independently so a large IndexedDB write cannot hold the analysis screen open.
-      const pendingSave = saveDance(meta, file)
-        .then(() => {
-          setDances((prev) => [meta, ...prev.filter((d) => d.id !== meta.id)]);
-        })
-        .catch((error) => {
+      const pendingSave = saveQueueRef.current.enqueue(`learning-media:${meta.id}`, async () => {
+          const savedMeta = latestLearningMetaRef.current?.id === meta.id ? latestLearningMetaRef.current : meta;
+          await saveDance(savedMeta, file);
+          const currentMeta = latestLearningMetaRef.current?.id === meta.id ? latestLearningMetaRef.current : savedMeta;
+          setDances((previous) => [currentMeta, ...previous.filter((dance) => dance.id !== meta.id)]);
+        });
+      void pendingSave.catch((error) => {
           console.error("Failed to save the dance.", error);
           setLibraryError(
             `“${meta.name}”可以播放，但未能保存到本地舞蹈库。请检查浏览器存储空间。`,
           );
-          throw error;
-        })
-        .finally(() => {
-          pendingSavesRef.current.delete(meta.id);
         });
-      pendingSavesRef.current.set(meta.id, pendingSave);
-      void pendingSave.catch(() => {});
     },
     [mode, revoke],
   );
 
   const handleOpen = useCallback(
     async (id: string) => {
-      const meta = dances.find((d) => d.id === id);
+      const meta = latestLearningMetaRef.current?.id === id
+        ? latestLearningMetaRef.current
+        : dances.find((dance) => dance.id === id);
       if (!meta) {
         setLibraryError("找不到该舞蹈的记录，请刷新页面后重试。");
         return;
@@ -552,12 +566,14 @@ export default function HomePage() {
         revoke();
         const url = URL.createObjectURL(blob);
         urlRef.current = url;
+        latestLearningMetaRef.current = resolvedMeta;
         setCurrent({
           id,
           url,
           meta: resolvedMeta,
           openCalibrationOnEnter: false,
         });
+        setMode("learning");
         setPhase("player");
       } catch (error) {
         console.error("Failed to open the saved dance.", error);
@@ -574,8 +590,17 @@ export default function HomePage() {
   );
 
   const handleDelete = useCallback(async (id: string) => {
-    await deleteDance(id).catch(() => {});
-    setDances((prev) => prev.filter((d) => d.id !== id));
+    setLibraryError(null);
+    try {
+      await saveQueueRef.current.waitForIdle();
+      await deleteDance(id);
+      saveQueueRef.current.discard(`learning:${id}`);
+      saveQueueRef.current.discard(`learning-media:${id}`);
+      setDances((prev) => prev.filter((d) => d.id !== id));
+    } catch (error) {
+      setLibraryError("Unable to delete the project. Please try again.");
+      throw error;
+    }
   }, []);
 
   const handleExport = useCallback(
@@ -595,7 +620,9 @@ export default function HomePage() {
   const handleCreatePerformance = useCallback(
     async (id: string) => {
       if (creatingPerformanceRef.current != null) return;
-      const meta = dances.find((dance) => dance.id === id);
+      const meta = latestLearningMetaRef.current?.id === id
+        ? latestLearningMetaRef.current
+        : dances.find((dance) => dance.id === id);
       if (!meta) return;
 
       creatingPerformanceRef.current = id;
@@ -643,6 +670,7 @@ export default function HomePage() {
           project,
           ...projects.filter((item) => item.id !== project.id),
         ]);
+        latestPerformingProjectRef.current = project;
         setCurrentPerforming({ project, url });
         setMode("performing");
         setPhase("performing");
@@ -665,7 +693,9 @@ export default function HomePage() {
   const handleCreateLearning = useCallback(
     async (id: string) => {
       if (creatingLearningRef.current != null) return;
-      const project = performingProjects.find((item) => item.id === id);
+      const project = latestPerformingProjectRef.current?.id === id
+        ? latestPerformingProjectRef.current
+        : performingProjects.find((item) => item.id === id);
       if (!project) return;
 
       creatingLearningRef.current = id;
@@ -731,6 +761,8 @@ export default function HomePage() {
             item.id === linkedProject.id ? linkedProject : item,
           ),
         );
+        latestLearningMetaRef.current = meta;
+        latestPerformingProjectRef.current = linkedProject;
         setCurrent({
           id: meta.id,
           url,
@@ -772,8 +804,7 @@ export default function HomePage() {
       const learningProjectId = current?.id;
       if (learningProjectId && data.tempoChanged) {
         const syncedAt = Date.now();
-        setPerformingProjects((projects) =>
-          projects.map((project) => {
+        const syncedProjects = performingProjects.map((project) => {
             if (project.learningProjectId !== learningProjectId) return project;
             const syncedProject: PerformingProject = {
               ...project,
@@ -783,10 +814,13 @@ export default function HomePage() {
               performanceStart: data.performanceStart ?? null,
               updatedAt: syncedAt,
             };
-            const write = performingSaveQueueRef.current.then(() =>
+            if (!latestPerformingProjectRef.current || latestPerformingProjectRef.current.id === project.id) {
+              latestPerformingProjectRef.current = syncedProject;
+            }
+            const write = saveQueueRef.current.enqueue(`performing:${syncedProject.id}`, () =>
               updatePerformingProject(syncedProject),
             );
-            performingSaveQueueRef.current = write.catch((error) => {
+            void write.catch((error) => {
               console.error(
                 "Failed to sync Learning calibration to Performing.",
                 error,
@@ -796,55 +830,106 @@ export default function HomePage() {
               );
             });
             return syncedProject;
-          }),
-        );
-      }
-      setCurrent((cur) => {
-        if (!cur) return cur;
-        const { tempoChanged, beats, ...persistedData } = data;
-        const patch = {
-          ...persistedData,
-          ...(tempoChanged
-            ? {
-                analysisBeats: beats,
-              }
-            : {}),
-          updatedAt: Date.now(),
-        };
-        const pendingSave = pendingSavesRef.current.get(cur.id);
-        void (pendingSave ?? Promise.resolve())
-          .then(() => updateDanceMeta(cur.id, patch))
-          .catch((error) => {
-            console.error("Failed to update dance metadata.", error);
           });
-        const updated = { ...cur.meta, ...patch };
-        setDances((prev) => {
-          if (!prev.some((dance) => dance.id === cur.id)) return prev;
-          return [updated, ...prev.filter((dance) => dance.id !== cur.id)].sort(
-            (a, b) => b.updatedAt - a.updatedAt,
-          );
-        });
-        return { ...cur, meta: updated };
+        setPerformingProjects(syncedProjects);
+      }
+      const meta = latestLearningMetaRef.current;
+      if (!meta || meta.id !== learningProjectId) return;
+      const { tempoChanged, beats, ...persistedData } = data;
+      const patch = { ...persistedData, ...(tempoChanged ? { analysisBeats: beats } : {}), updatedAt: Date.now() };
+      const updated = { ...meta, ...patch };
+      latestLearningMetaRef.current = updated;
+      const save = saveQueueRef.current.enqueue(`learning:${meta.id}`, async () => {
+        const savedMeta = await updateDanceMeta(meta.id, patch);
+        if (!savedMeta) throw new Error("The practice project is not saved yet.");
       });
+      void save.catch((error) => {
+        console.error("Failed to update dance metadata.", error);
+        setLibraryError("The latest practice changes could not be saved. Please try again.");
+      });
+      setCurrent((currentDance) => currentDance?.id === meta.id ? { ...currentDance, meta: updated } : currentDance);
+      setDances((previous) => previous.some((dance) => dance.id === meta.id)
+        ? [updated, ...previous.filter((dance) => dance.id !== meta.id)].sort((first, second) => second.updatedAt - first.updatedAt)
+        : previous);
     },
-    [current?.id],
+    [current?.id, performingProjects],
   );
+
+  const flushWorkspaceSaves = useCallback(async () => {
+    while (true) {
+      if (performingSaveTimerRef.current != null) {
+        window.clearTimeout(performingSaveTimerRef.current);
+        performingSaveTimerRef.current = null;
+        const project = latestPerformingProjectRef.current;
+        if (project) void saveQueueRef.current.enqueue(`performing:${project.id}`, () => updatePerformingProject(project)).catch(() => {});
+      }
+      const revision = saveQueueRef.current.revision;
+      await saveQueueRef.current.flush();
+      if (performingSaveTimerRef.current == null && revision === saveQueueRef.current.revision) return;
+    }
+  }, []);
+
+  const switchWorkspace = useCallback(async (destination: WorkspaceMode) => {
+    if (switchingWorkspaceRef.current) return;
+    switchingWorkspaceRef.current = true;
+    setSwitchingWorkspace(true);
+    setLibraryError(null);
+    setPerformingError(null);
+    try {
+      await flushWorkspaceSaves();
+      const latestDance = latestLearningMetaRef.current;
+      const latestPerformance = latestPerformingProjectRef.current;
+      const pairs = pairProjects(
+        latestDance ? [latestDance, ...dances.filter((dance) => dance.id !== latestDance.id)] : dances,
+        latestPerformance ? [latestPerformance, ...performingProjects.filter((project) => project.id !== latestPerformance.id)] : performingProjects,
+      );
+      if (destination === "performing" && current) {
+        const counterpart = pairs.find((pair) => pair.learning?.id === current.id)?.performing;
+        if (counterpart) await handleOpenPerformingProject(counterpart.id);
+        else await handleCreatePerformance(current.id);
+      } else if (destination === "learning" && currentPerforming) {
+        const counterpart = pairs.find((pair) => pair.performing?.id === currentPerforming.project.id)?.learning;
+        if (counterpart) await handleOpen(counterpart.id);
+        else await handleCreateLearning(currentPerforming.project.id);
+      }
+    } catch (error) {
+      console.error("Failed to switch workspace.", error);
+      setLibraryError("Your current work could not be saved. Please try switching again.");
+    } finally {
+      switchingWorkspaceRef.current = false;
+      setSwitchingWorkspace(false);
+    }
+  }, [current, currentPerforming, dances, performingProjects, flushWorkspaceSaves, handleOpen, handleOpenPerformingProject, handleCreateLearning, handleCreatePerformance]);
 
   const returnHome = useCallback((target: HomeTarget) => {
     revoke();
     setCurrent(null);
     setCurrentPerforming(null);
+    latestLearningMetaRef.current = null;
+    latestPerformingProjectRef.current = null;
     setHomeTarget(target);
+    window.location.hash = workspaceReturnHash(target === "workspace" ? "projects" : "home");
     setPhase("home");
   }, [revoke]);
   const backToHome = useCallback(
     () => returnHome("landing"),
     [returnHome],
   );
-  const backToWorkspace = useCallback(
-    () => returnHome("workspace"),
-    [returnHome],
-  );
+  const backToOrigin = useCallback(async () => {
+    if (switchingWorkspaceRef.current) return;
+    switchingWorkspaceRef.current = true;
+    setSwitchingWorkspace(true);
+    try {
+      await flushWorkspaceSaves();
+      returnHome(workspaceOrigin === "projects" ? "workspace" : "landing");
+    } catch (error) {
+      console.error("Failed to save before leaving the workspace.", error);
+      setLibraryError("Your current work could not be saved. Please try again before leaving.");
+    } finally {
+      switchingWorkspaceRef.current = false;
+      setSwitchingWorkspace(false);
+    }
+  }, [flushWorkspaceSaves, returnHome, workspaceOrigin]);
 
   if (phase === "analyzing") {
     return <AnalyzingScreen stage={stage} fileName={pendingName} />;
@@ -899,7 +984,11 @@ export default function HomePage() {
         initialFormationAudiencePosition={
           current.meta.formationAudiencePosition
         }
-        onReset={backToWorkspace}
+        onReset={() => void backToOrigin()}
+        backToProjects={workspaceOrigin === "projects"}
+        onEditPerformance={() => void switchWorkspace("performing")}
+        switchingWorkspace={switchingWorkspace}
+        workspaceError={libraryError ?? performingError}
         onOpenMotionAnalyzer={() => {
           setMotionAnalyzerOrigin("player");
           setPhase("motion-analyzer");
@@ -914,7 +1003,11 @@ export default function HomePage() {
         key={currentPerforming.project.id}
         project={currentPerforming.project}
         src={currentPerforming.url}
-        onBack={backToWorkspace}
+        onBack={() => void backToOrigin()}
+        backToProjects={workspaceOrigin === "projects"}
+        onPractice={() => void switchWorkspace("learning")}
+        switchingWorkspace={switchingWorkspace}
+        workspaceError={libraryError ?? performingError}
         onProjectChange={handlePerformingProjectChange}
         onCalibrationChange={handlePerformingCalibrationChange}
       />
@@ -950,11 +1043,11 @@ export default function HomePage() {
         dances={dances}
         loading={libLoading}
         onFile={handleFile}
-        onOpen={handleOpen}
+        onOpen={(id) => { setWorkspaceOrigin("projects"); void handleOpen(id); }}
         onDelete={handleDelete}
         onExport={handleExport}
-        onCreatePerformance={handleCreatePerformance}
-        onCreateLearning={handleCreateLearning}
+        onCreatePerformance={(id) => { setWorkspaceOrigin("projects"); void handleCreatePerformance(id); }}
+        onCreateLearning={(id) => { setWorkspaceOrigin("projects"); void handleCreateLearning(id); }}
         openingId={openingId}
         creatingPerformanceId={creatingPerformanceId}
         creatingLearningId={creatingLearningId}
@@ -964,8 +1057,8 @@ export default function HomePage() {
         performingProjects={performingProjects}
         performingLoading={performingLoading}
         performingOpeningId={performingOpeningId}
-        onOpenPerformingProject={handleOpenPerformingProject}
-        onDeletePerformingProject={(id) => void handleDeletePerformingProject(id)}
+        onOpenPerformingProject={(id) => { setWorkspaceOrigin("projects"); void handleOpenPerformingProject(id); }}
+        onDeletePerformingProject={handleDeletePerformingProject}
         onOpenMotionAnalyzer={() => {
           setMotionAnalyzerOrigin("home");
           setPhase("motion-analyzer");
