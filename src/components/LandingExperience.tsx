@@ -7,6 +7,7 @@ interface LandingExperienceProps {
   onPractice: () => void;
   onPerformance: () => void;
   onProjects: () => void;
+  onMotion: () => void;
   projectCount: number;
   projectsLoading: boolean;
   active?: boolean;
@@ -14,7 +15,7 @@ interface LandingExperienceProps {
 
 /** Isolate the approved landing design so its CSS and animations cannot affect workspaces. */
 export function LandingExperience({
-  onPractice, onPerformance, onProjects, projectCount, projectsLoading, active = true,
+  onPractice, onPerformance, onProjects, onMotion, projectCount, projectsLoading, active = true,
 }: LandingExperienceProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const { setLanguage } = useLanguage();
@@ -28,7 +29,7 @@ export function LandingExperience({
       const data = event.data;
       if (!data || data.type !== "rhyvision-home") return;
       if (data.action === "ready") { sendState(); return; }
-      if (!["practice", "performance", "projects", "language"].includes(data.action)) return;
+      if (!["practice", "performance", "projects", "language", "motion"].includes(data.action)) return;
       if (!active) return;
       if (data.language === "en" || data.language === "zh") {
         setLanguage(data.language === "en" ? "en" : "zh-CN");
@@ -36,11 +37,12 @@ export function LandingExperience({
       if (data.action === "practice") onPractice();
       if (data.action === "performance") onPerformance();
       if (data.action === "projects") onProjects();
+      if (data.action === "motion") onMotion();
     };
     window.addEventListener("message", receive);
     sendState();
     return () => window.removeEventListener("message", receive);
-  }, [onPractice, onPerformance, onProjects, projectCount, projectsLoading, active, setLanguage]);
+  }, [onPractice, onPerformance, onProjects, onMotion, projectCount, projectsLoading, active, setLanguage]);
 
   return (
     <iframe
