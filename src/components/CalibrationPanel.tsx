@@ -77,18 +77,18 @@ export function CalibrationPanel({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: 0.18 }}
-      className="max-h-[calc(100dvh-7rem)] w-full max-w-[480px] overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900/95 p-4 shadow-2xl backdrop-blur"
+      className="max-h-[calc(100dvh-7rem)] w-full max-w-[480px] overflow-y-auto rounded-2xl border border-dm-border bg-dm-card p-4 shadow-2xl backdrop-blur"
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Crosshair className="h-4 w-4 text-blue-400" />
-          <h3 className="text-sm font-semibold text-white">{t("节奏校准")}</h3>
+          <Crosshair className="h-4 w-4 text-dm-accent" />
+          <h3 className="text-dm-title text-dm-primary">{t("节奏校准")}</h3>
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={onReset}
             title={t("恢复首次解析值")}
-            className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-neutral-400 hover:bg-white/10 hover:text-white"
+            className="flex items-center gap-1 rounded-md px-2 py-1 text-dm-body text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {t("重置")}
@@ -98,7 +98,7 @@ export function CalibrationPanel({
             onClick={onClose}
             data-tooltip={t("关闭")}
             aria-label={t("关闭节奏校准")}
-            className="rounded-md p-1 text-neutral-500 hover:text-white"
+            className="rounded-md p-1 text-dm-secondary hover:text-dm-primary"
           >
             <X className="h-4 w-4" />
           </button>
@@ -112,18 +112,18 @@ export function CalibrationPanel({
           language === "en" && "flex-wrap",
         )}
       >
-        <span className="text-xs text-neutral-500">{t("当前拍")}</span>
+        <span className="text-dm-body text-dm-secondary">{t("当前拍")}</span>
         <span
           className={cn(
             "flex h-9 w-9 items-center justify-center rounded-lg text-lg font-bold tabular-nums transition-colors",
-            currentCount > 0 ? "bg-blue-500 text-white" : "bg-neutral-800 text-neutral-600",
+            currentCount > 0 ? "bg-dm-accent text-dm-on-accent" : "bg-dm-control text-dm-secondary",
           )}
         >
           {currentCount > 0 ? currentCount : "–"}
         </span>
         <span
           className={cn(
-            "min-w-0 flex-1 text-xs leading-relaxed text-neutral-500",
+            "min-w-0 flex-1 text-dm-body leading-[22px] text-dm-secondary",
             language === "en" && "basis-full",
           )}
         >
@@ -132,15 +132,15 @@ export function CalibrationPanel({
       </div>
 
       <div className="flex flex-col">
-      <div className="order-2 rounded-xl border border-white/5 bg-black/20 p-3">
-        <h4 className="mb-2 text-xs font-medium text-neutral-300">BPM</h4>
+      <div className="order-2 rounded-xl border border-dm-border bg-black/20 p-3">
+        <h4 className="mb-2 text-dm-body font-medium text-dm-primary">BPM</h4>
         <div className="grid grid-cols-[2rem_minmax(0,1fr)_2rem] gap-2">
           <button
             type="button"
             onClick={() => onSetBpm(clampBpm(Math.round((bpm - 1) * 10) / 10))}
             data-tooltip={t("BPM 减 1")}
             aria-label={t("BPM 减 1")}
-            className="flex h-9 items-center justify-center rounded-lg border border-white/10 text-neutral-300 hover:bg-white/10"
+            className="flex h-9 items-center justify-center rounded-lg border border-dm-border text-dm-primary hover:bg-dm-hover"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -159,14 +159,14 @@ export function CalibrationPanel({
               if (e.key === "Enter") e.currentTarget.blur();
             }}
             aria-label="BPM"
-            className="h-9 min-w-0 w-full rounded-lg border border-white/10 bg-neutral-950 px-3 text-center text-base font-semibold tabular-nums text-white outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500"
+            className="h-9 min-w-0 w-full rounded-lg border border-dm-border bg-dm-panel px-3 text-center text-dm-item font-medium tabular-nums text-dm-primary outline-none focus:border-dm-accent/60 focus:ring-1 focus:ring-dm-accent"
           />
           <button
             type="button"
             onClick={() => onSetBpm(clampBpm(Math.round((bpm + 1) * 10) / 10))}
             data-tooltip={t("BPM 加 1")}
             aria-label={t("BPM 加 1")}
-            className="flex h-9 items-center justify-center rounded-lg border border-white/10 text-neutral-300 hover:bg-white/10"
+            className="flex h-9 items-center justify-center rounded-lg border border-dm-border text-dm-primary hover:bg-dm-hover"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -174,10 +174,10 @@ export function CalibrationPanel({
         <button
           type="button"
           onClick={tap}
-          className="mt-2 flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-lg bg-blue-500/15 px-4 py-2.5 text-blue-300 transition-colors hover:bg-blue-500/25 active:scale-[0.99]"
+          className="mt-2 flex min-h-14 w-full flex-col items-center justify-center gap-0.5 rounded-lg bg-dm-toggle px-4 py-2.5 text-dm-accent transition-colors hover:bg-dm-hover active:scale-[0.99]"
         >
-          <span className="text-sm font-medium">{t("Tap 测速")}</span>
-          <span className="text-xs font-normal text-blue-400/70">
+          <span className="text-dm-body font-medium">{t("Tap 测速")}</span>
+          <span className="text-dm-body font-normal text-dm-accent">
             {tapCount > 0
               ? language === "en"
                 ? `${tapCount} ${tapCount === 1 ? "tap" : "taps"}`
@@ -187,13 +187,13 @@ export function CalibrationPanel({
         </button>
       </div>
 
-      <div className="order-1 mb-3 rounded-xl border border-white/5 bg-black/20 p-3">
-        <h4 className="mb-2 text-xs font-medium text-neutral-300">{t("第1拍")}</h4>
+      <div className="order-1 mb-3 rounded-xl border border-dm-border bg-black/20 p-3">
+        <h4 className="mb-2 text-dm-body font-medium text-dm-primary">{t("第1拍")}</h4>
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-2">
           <button
             type="button"
             onClick={() => onShiftOffset(-spb)}
-            className="h-9 rounded-lg border border-white/10 px-3 text-xs text-neutral-300 hover:bg-white/10"
+            className="h-9 rounded-lg border border-dm-border px-3 text-dm-body text-dm-primary hover:bg-dm-hover"
           >
             {t("−1拍")}
           </button>
@@ -213,16 +213,16 @@ export function CalibrationPanel({
                 if (event.key === "Enter") event.currentTarget.blur();
               }}
               aria-label={t("第1拍时间点（秒）")}
-              className="h-9 min-w-0 w-full rounded-lg border border-white/10 bg-neutral-950 pl-3 pr-7 text-center text-sm font-semibold tabular-nums text-white outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500"
+              className="h-9 min-w-0 w-full rounded-lg border border-dm-border bg-dm-panel pl-3 pr-7 text-center text-dm-body font-medium tabular-nums text-dm-primary outline-none focus:border-dm-accent/60 focus:ring-1 focus:ring-dm-accent"
             />
-            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-neutral-500">
+            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-dm-body text-dm-secondary">
               s
             </span>
           </div>
           <button
             type="button"
             onClick={() => onShiftOffset(spb)}
-            className="h-9 rounded-lg border border-white/10 px-3 text-xs text-neutral-300 hover:bg-white/10"
+            className="h-9 rounded-lg border border-dm-border px-3 text-dm-body text-dm-primary hover:bg-dm-hover"
           >
             {t("+1拍")}
           </button>
@@ -230,14 +230,14 @@ export function CalibrationPanel({
         <button
           type="button"
           onClick={onSetDownbeat}
-          className="mt-2 h-9 w-full rounded-lg bg-white/5 px-3 text-xs font-medium text-neutral-200 hover:bg-white/10"
+          className="mt-2 h-9 w-full rounded-lg bg-dm-control px-3 text-dm-body font-medium text-dm-primary hover:bg-dm-hover"
         >
           {t("设为当前画面")}
         </button>
       </div>
       </div>
 
-      <p className="mt-3 text-[11px] leading-relaxed text-neutral-500">
+      <p className="mt-3 text-dm-body leading-[22px] text-dm-secondary">
         {t("建议流程：先暂停到动作「1」那一帧 →「设为当前画面」→ 再用 Tap 测速或 ± 调 BPM，让后面的拍跟上。")}
       </p>
     </motion.div>

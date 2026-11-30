@@ -41,6 +41,7 @@ export interface BeatVizConfig {
   countPointPosition: CountPointPosition;
   pulse: boolean;
   breath: boolean;
+  breathSize: number; // Percentage of the default glow size, 100..300.
 }
 
 export type MarkerColor = "yellow" | "white" | "pink" | "blue" | "green";

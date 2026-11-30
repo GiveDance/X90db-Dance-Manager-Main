@@ -139,7 +139,7 @@ export function PerformingExportDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
+      className="dm-workspace fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
       onClick={exporting ? undefined : onClose}
     >
       <div
@@ -147,17 +147,17 @@ export function PerformingExportDialog({
         aria-modal="true"
         aria-labelledby="performing-export-title"
         onClick={(event) => event.stopPropagation()}
-        className="max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl"
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-2xl border border-dm-border bg-dm-panel shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-dm-border px-5 py-4">
           <div className="min-w-0 pr-3">
             <h2
               id="performing-export-title"
-              className="text-sm font-semibold text-white"
+              className="text-dm-title text-dm-primary"
             >
               {t("导出 Performing 视频")}
             </h2>
-            <p className="mt-1 text-[11px] text-neutral-500">
+            <p className="mt-1 text-dm-body text-dm-secondary">
               {t("烧录当前编排、舞台模板和节拍信号")}
             </p>
           </div>
@@ -166,7 +166,7 @@ export function PerformingExportDialog({
             disabled={exporting}
             onClick={onClose}
             aria-label={t("关闭导出")}
-            className="rounded-lg p-1.5 text-neutral-500 transition-colors hover:bg-white/5 hover:text-white disabled:opacity-30"
+            className="rounded-lg p-1.5 text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary disabled:opacity-30"
           >
             <X className="h-4 w-4" />
           </button>
@@ -176,14 +176,14 @@ export function PerformingExportDialog({
           {!supported ? (
             <div
               role="alert"
-              className="rounded-xl border border-amber-400/20 bg-amber-400/10 px-4 py-3 text-xs leading-5 text-amber-200"
+              className="rounded-xl border border-amber-400/20 bg-amber-400/10 px-4 py-3 text-dm-body leading-[22px] text-amber-200"
             >
               {t("当前浏览器不支持本地视频录制，请使用最新版 Chrome 或 Edge。")}
             </div>
           ) : (
             <>
               <div>
-                <div className="mb-2 text-[11px] font-medium text-neutral-400">
+                <div className="mb-2 text-dm-body font-medium text-dm-secondary">
                   {t("导出清晰度")}
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -201,14 +201,14 @@ export function PerformingExportDialog({
                       onClick={() => setResolution(value)}
                       className={`rounded-xl border px-3 py-3 text-left transition-colors ${
                         resolution === value
-                          ? "border-violet-400/45 bg-violet-400/10"
-                          : "border-white/10 bg-white/[0.025] hover:bg-white/[0.045]"
+                          ? "border-dm-accent/45 bg-dm-toggle"
+                          : "border-dm-border bg-dm-control hover:bg-dm-hover"
                       } disabled:opacity-50`}
                     >
-                      <span className="block text-xs font-semibold text-white">
+                      <span className="block text-dm-body font-medium text-dm-primary">
                         {value}
                       </span>
-                      <span className="mt-1 block text-[10px] text-neutral-500">
+                      <span className="mt-1 block text-dm-body text-dm-secondary">
                         {translateText(description)}
                       </span>
                     </button>
@@ -217,31 +217,31 @@ export function PerformingExportDialog({
               </div>
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
-                  <Film className="h-4 w-4 text-violet-300" />
+                <div className="flex items-center gap-3 rounded-xl border border-dm-border bg-dm-control px-3 py-3">
+                  <Film className="h-4 w-4 text-dm-accent" />
                   <span>
-                    <span className="block text-[11px] text-neutral-300">
+                    <span className="block text-dm-body text-dm-primary">
                       {t("画面")}
                     </span>
-                    <span className="block text-[10px] text-neutral-600">
+                    <span className="block text-dm-body text-dm-secondary">
                       {t("素材、模板、节拍")}
                     </span>
                   </span>
                 </div>
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] px-3 py-3">
+                <div className="flex items-center gap-3 rounded-xl border border-dm-border bg-dm-control px-3 py-3">
                   <Music2 className="h-4 w-4 text-cyan-300" />
                   <span>
-                    <span className="block text-[11px] text-neutral-300">
+                    <span className="block text-dm-body text-dm-primary">
                       {t("音频")}
                     </span>
-                    <span className="block text-[10px] text-neutral-600">
+                    <span className="block text-dm-body text-dm-secondary">
                       {t("项目主音乐轨")}
                     </span>
                   </span>
                 </div>
               </div>
 
-              <p className="text-[10px] leading-4 text-neutral-600">
+              <p className="text-dm-body leading-[22px] text-dm-secondary">
                 {t("导出在本地完成，耗时约等于视频长度。优先输出 MP4，不支持时自动使用 WebM。")}
               </p>
 
@@ -249,20 +249,20 @@ export function PerformingExportDialog({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-xl border border-violet-400/20 bg-violet-400/[0.07] p-3"
+                  className="rounded-xl border border-dm-accent/20 bg-dm-toggle p-3"
                 >
-                  <div className="mb-2 flex items-center justify-between text-[11px]">
-                    <span className="flex items-center gap-2 text-violet-200">
+                  <div className="mb-2 flex items-center justify-between text-dm-body">
+                    <span className="flex items-center gap-2 text-dm-accent">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       {t("正在合成并编码")}
                     </span>
-                    <span className="tabular-nums text-neutral-400">
+                    <span className="tabular-nums text-dm-secondary">
                       {Math.round(progress * 100)}%
                     </span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-dm-control">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-[width] duration-200"
+                      className="h-full rounded-full bg-gradient-to-r from-dm-accent to-cyan-400 transition-[width] duration-200"
                       style={{ width: `${Math.round(progress * 100)}%` }}
                     />
                   </div>
@@ -272,7 +272,7 @@ export function PerformingExportDialog({
               {status === "done" && result && (
                 <div
                   role="status"
-                  className="flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-3 text-xs leading-5 text-emerald-200"
+                  className="flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-3 text-dm-body leading-[22px] text-emerald-200"
                 >
                   <Check className="h-4 w-4" />
                   <span className="min-w-0">
@@ -296,7 +296,7 @@ export function PerformingExportDialog({
               {status === "error" && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-red-400/20 bg-red-400/[0.08] px-3 py-3 text-xs leading-5 text-red-200"
+                  className="rounded-xl border border-red-400/20 bg-red-400/[0.08] px-3 py-3 text-dm-body leading-[22px] text-dm-error"
                 >
                   {translateText(error)}
                 </div>
@@ -305,12 +305,12 @@ export function PerformingExportDialog({
           )}
         </div>
 
-        <div className="flex flex-wrap justify-end gap-2 border-t border-white/10 px-5 py-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-dm-border px-5 py-4">
           {exporting ? (
             <button
               type="button"
               onClick={() => abortRef.current?.abort()}
-              className="rounded-lg border border-white/10 px-3 py-2 text-xs text-neutral-300 transition-colors hover:bg-white/5"
+              className="rounded-lg border border-dm-border px-3 py-2 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover"
             >
               {t("取消导出")}
             </button>
@@ -318,7 +318,7 @@ export function PerformingExportDialog({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-3 py-2 text-xs text-neutral-500 transition-colors hover:text-white"
+              className="rounded-lg px-3 py-2 text-dm-body text-dm-secondary transition-colors hover:text-dm-primary"
             >
               {t("关闭")}
             </button>
@@ -327,7 +327,7 @@ export function PerformingExportDialog({
             type="button"
             disabled={!supported || exporting}
             onClick={() => void startExport()}
-            className="flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-35"
+            className="flex items-center gap-2 rounded-lg bg-dm-accent px-4 py-2 text-dm-body font-medium text-dm-on-accent transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-35"
           >
             <Download className="h-3.5 w-3.5" />
             {status === "done" ? t("重新导出") : t("开始导出")}

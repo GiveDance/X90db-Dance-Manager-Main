@@ -43,10 +43,10 @@ function ColorField({
   const { translateText } = useLanguage();
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] text-neutral-500">
+      <span className="mb-1 block text-dm-body text-dm-secondary">
         {translateText(label)}
       </span>
-      <span className="flex h-8 items-center gap-1.5 rounded-md border border-white/[0.08] bg-black/30 px-1.5">
+      <span className="dm-field flex h-9 items-center gap-2 rounded-dm-input border border-dm-border bg-dm-card px-2">
         <input
           type="color"
           value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#ffffff"}
@@ -57,7 +57,7 @@ function ColorField({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent font-mono text-[10px] uppercase text-neutral-300 outline-none"
+          className="min-w-0 flex-1 bg-transparent font-mono text-dm-body uppercase text-dm-primary outline-none"
         />
       </span>
     </label>
@@ -88,7 +88,7 @@ function ThemePicker({
     `#${rgb.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
   return (
     <div>
-      <p className="mb-1.5 text-[11px] text-neutral-500">{t("配色")}</p>
+      <p className="mb-1.5 text-dm-body text-dm-secondary">{t("配色")}</p>
       <div className="grid grid-cols-2 gap-1">
         {PERFORMER_SIGNAL_THEMES.map((theme) => (
           (() => {
@@ -105,14 +105,14 @@ function ThemePicker({
                 onClick={() =>
                   onPresetChange(theme.id, themeBeat, themeAccent)
                 }
-                className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-dm-body transition-colors ${
                   selected
-                    ? "bg-neutral-700 text-white"
-                    : "text-neutral-500 hover:bg-white/5 hover:text-neutral-300"
+                    ? "bg-dm-accent text-dm-on-accent"
+                    : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
                 }`}
               >
                 <span
-                  className="h-3 w-3 shrink-0 rounded-full border border-white/20"
+                  className="h-3 w-3 shrink-0 rounded-full border border-dm-border"
                   style={{
                     background: `linear-gradient(135deg, rgb(${theme.beat.join(",")}) 50%, rgb(${theme.down.join(",")}) 50%)`,
                   }}
@@ -159,9 +159,9 @@ function RangeControl({
   const { translateText } = useLanguage();
   return (
     <label className="block">
-      <span className="flex justify-between text-[11px] text-neutral-500">
+      <span className="flex justify-between text-dm-body text-dm-secondary">
         {translateText(label)}
-        <span className="tabular-nums text-neutral-300">{display}</span>
+        <span className="tabular-nums text-dm-primary">{display}</span>
       </span>
       <input
         type="range"
@@ -170,7 +170,7 @@ function RangeControl({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-2 w-full accent-violet-400"
+        className="mt-2 w-full accent-dm-accent"
       />
     </label>
   );
@@ -186,7 +186,7 @@ function PositionPicker({
   const { t, translateText } = useLanguage();
   return (
     <div>
-      <p className="mb-1.5 text-[11px] text-neutral-500">{t("位置 · 可多选")}</p>
+      <p className="mb-1.5 text-dm-body text-dm-secondary">{t("位置 · 可多选")}</p>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-black/25 p-1">
         {POSITIONS.map((position) => {
           const active = value.includes(position.id);
@@ -202,10 +202,10 @@ function PositionPicker({
                     : [...value, position.id],
                 )
               }
-              className={`rounded-md px-1 py-1.5 text-[11px] font-medium transition-colors ${
+              className={`rounded-md px-1 py-1.5 text-dm-body font-medium transition-colors ${
                 active
-                  ? "bg-neutral-700 text-white"
-                  : "text-neutral-500 hover:bg-white/5 hover:text-neutral-300"
+                  ? "bg-dm-accent text-dm-on-accent"
+                  : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
               }`}
             >
               {translateText(position.label)}
@@ -242,13 +242,13 @@ function SignalCard({
   const localizedTitle = translateText(title);
   return (
     <section
-      className={`${order} overflow-hidden rounded-lg border transition-colors ${
-        enabled ? "border-violet-500/25" : "border-white/[0.06]"
+      className={`${order} overflow-hidden rounded-dm-card border transition-colors ${
+        enabled ? "border-dm-accent/25" : "border-dm-border"
       }`}
     >
       <div
         className={`flex items-center gap-3 px-3 py-2.5 ${
-          enabled ? "bg-violet-500/10" : "bg-white/[0.025]"
+          enabled ? "bg-dm-toggle" : "bg-dm-control"
         }`}
       >
         <button
@@ -257,14 +257,14 @@ function SignalCard({
           onClick={() => onExpandedChange(!expanded)}
           className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/5 text-violet-300">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dm-control text-dm-accent">
             {icon}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-medium text-neutral-200">
+            <span className="block text-dm-item text-dm-primary">
               {localizedTitle}
             </span>
-            <span className="block text-[11px] leading-4 text-neutral-500">
+            <span className="block text-dm-body leading-[22px] text-dm-secondary">
               {translateText(description)}
             </span>
           </span>
@@ -278,7 +278,7 @@ function SignalCard({
           }
           aria-expanded={expanded}
           onClick={() => onExpandedChange(!expanded)}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-white/5 hover:text-neutral-300"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
         >
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform ${
@@ -317,22 +317,22 @@ export function OverlayInspector({
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-0">
       <div className="pl-2">
-        <p className="text-sm font-semibold text-white">{t("节拍信号")}</p>
+        <p className="text-dm-item text-dm-primary">{t("节拍信号")}</p>
       </div>
 
       <section className="mt-3">
         <div className="pl-2">
-          <p className="text-xs font-medium text-neutral-300">{t("节拍设定")}</p>
+          <p className="text-dm-title text-dm-primary">{t("节拍设定")}</p>
         </div>
-        <div className="mt-2 rounded-lg border border-white/[0.06] bg-white/[0.025] p-3">
+        <div className="mt-2 rounded-dm-card border border-dm-border bg-dm-control p-3">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-neutral-300">{t("次重拍")}</p>
-              <p className="mt-0.5 text-[11px] text-neutral-500">
+              <p className="text-dm-body font-medium text-dm-primary">{t("次重拍")}</p>
+              <p className="mt-0.5 text-dm-body text-dm-secondary">
                 {t("选择使用重拍色的拍点")}
               </p>
             </div>
-            <span className="shrink-0 rounded bg-violet-400/10 px-1.5 py-0.5 text-[10px] tabular-nums text-violet-300">
+            <span className="shrink-0 rounded bg-dm-toggle px-1.5 py-0.5 text-dm-body tabular-nums text-dm-accent">
               {settings.secondaryAccentCount === 0
                 ? language === "en"
                   ? t("关")
@@ -340,16 +340,16 @@ export function OverlayInspector({
                 : `${settings.secondaryAccentCount}/8`}
             </span>
           </div>
-          <div className="mt-2.5 grid grid-cols-4 rounded-lg border border-white/[0.06] bg-black/40 p-1">
+          <div className="mt-2.5 grid grid-cols-4 rounded-lg border border-dm-border bg-black/40 p-1">
             {[0, 2, 3, 4, 5, 6, 7, 8].map((count) => (
               <button
                 type="button"
                 key={count}
                 onClick={() => onChange({ secondaryAccentCount: count })}
-                className={`rounded-md px-1 py-1.5 text-[11px] transition-colors ${
+                className={`rounded-md px-1 py-1.5 text-dm-body transition-colors ${
                   settings.secondaryAccentCount === count
-                    ? "bg-violet-400/20 text-violet-200"
-                    : "text-neutral-600 hover:text-neutral-300"
+                    ? "bg-dm-toggle text-dm-accent"
+                    : "text-dm-secondary hover:text-dm-primary"
                 }`}
               >
                 {count === 0 ? t("关") : count}
@@ -361,7 +361,7 @@ export function OverlayInspector({
 
       <section className="mt-4">
         <div className="pl-2">
-          <p className="text-xs font-medium text-neutral-300">{t("信号视觉")}</p>
+          <p className="text-dm-title text-dm-primary">{t("信号视觉")}</p>
         </div>
         <div className="mt-2 flex flex-col gap-2">
           <SignalCard
@@ -377,17 +377,17 @@ export function OverlayInspector({
           }
         >
           <div>
-            <p className="mb-1.5 text-[11px] text-neutral-500">{t("样式")}</p>
+            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("样式")}</p>
             <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
               {CORNER_SIGNAL_SHAPES.map((shape) => (
                 <button
                   type="button"
                   key={shape.id}
                   onClick={() => onChange({ cornerSignalShape: shape.id })}
-                  className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-2 py-1.5 text-dm-body font-medium transition-colors ${
                     settings.cornerSignalShape === shape.id
-                      ? "bg-neutral-700 text-white"
-                      : "text-neutral-500 hover:bg-white/5 hover:text-neutral-300"
+                      ? "bg-dm-accent text-dm-on-accent"
+                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
                   }`}
                 >
                   {translateText(shape.label)}
@@ -450,17 +450,17 @@ export function OverlayInspector({
           onEnabledChange={(showBeatCode) => onChange({ showBeatCode })}
         >
           <div>
-            <p className="mb-1.5 text-[11px] text-neutral-500">{t("样式")}</p>
+            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("样式")}</p>
             <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
               {BEAT_POINT_SHAPES.map((shape) => (
                 <button
                   type="button"
                   key={shape.id}
                   onClick={() => onChange({ beatPointShape: shape.id })}
-                  className={`rounded-md px-1 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-md px-1 py-1.5 text-dm-body font-medium transition-colors ${
                     settings.beatPointShape === shape.id
-                      ? "bg-neutral-700 text-white"
-                      : "text-neutral-500 hover:bg-white/5 hover:text-neutral-300"
+                      ? "bg-dm-accent text-dm-on-accent"
+                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
                   }`}
                 >
                   {translateText(shape.label)}
@@ -495,17 +495,17 @@ export function OverlayInspector({
             onChange={(beatCodePositions) => onChange({ beatCodePositions })}
           />
           <div>
-            <p className="mb-1.5 text-[11px] text-neutral-500">{t("排列")}</p>
+            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("排列")}</p>
             <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
               {([1, 2] as const).map((rows) => (
                 <button
                   type="button"
                   key={rows}
                   onClick={() => onChange({ beatPointRows: rows })}
-                  className={`rounded-md px-2 py-1.5 text-[11px] font-medium transition-colors ${
+                  className={`rounded-md px-2 py-1.5 text-dm-body font-medium transition-colors ${
                     settings.beatPointRows === rows
-                      ? "bg-neutral-700 text-white"
-                      : "text-neutral-500 hover:bg-white/5 hover:text-neutral-300"
+                      ? "bg-dm-accent text-dm-on-accent"
+                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
                   }`}
                 >
                   {rows === 1 ? t("单行") : t("双行")}
@@ -544,27 +544,27 @@ export function OverlayInspector({
 
           {(settings.showBeatCode || settings.cornerSignalEnabled) && (
             <section
-              className={`order-3 overflow-hidden rounded-lg border transition-colors ${
+              className={`order-3 overflow-hidden rounded-dm-card border transition-colors ${
                 settings.visualLeadEnabled
-                  ? "border-violet-500/25"
-                  : "border-white/[0.06]"
+                  ? "border-dm-accent/25"
+                  : "border-dm-border"
               }`}
             >
               <div
                 className={`flex items-center gap-4 px-3 py-2.5 ${
               settings.visualLeadEnabled
-                ? "bg-violet-500/10"
-                : "bg-white/[0.025]"
+                ? "bg-dm-toggle"
+                : "bg-dm-control"
                 }`}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/5 text-violet-300">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-dm-control text-dm-accent">
                   <Eye className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium text-neutral-200">
+                  <span className="block text-dm-body font-medium text-dm-primary">
                     {t("视觉预告")}
                   </span>
-                  <span className="block text-[11px] leading-4 text-neutral-500">
+                  <span className="block text-dm-body leading-[22px] text-dm-secondary">
                     {t("显示开头预数拍")}
                   </span>
                 </span>

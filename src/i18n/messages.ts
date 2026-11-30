@@ -10,6 +10,10 @@ export const englishMessages = {
   "恢复首次解析值": "Restore detected timing",
   "重置": "Reset",
   "关闭": "Close",
+  "调整侧栏宽度": "Resize side pane",
+  "调整视频与走位区域高度": "Resize video and formation areas",
+  "展开侧栏": "Expand side pane",
+  "收起侧栏": "Collapse side pane",
   "关闭节奏校准": "Close beat calibration",
   "当前拍": "Current count",
   "播放并观察顶部节拍点 / 此数字是否与音乐、动作对齐":
@@ -47,6 +51,7 @@ export const englishMessages = {
   "边缘脉冲": "Edge pulse",
   "四边闪光，第1拍紫色更强": "Flashes along the screen edges.",
   "呼吸灯": "Breathing glow",
+  "呼吸灯大小": "Breathing glow size",
   "边缘呼吸扩散，第1拍更重": "Glows softly around the screen edges.",
   "节拍视觉设置": "Beat visual settings",
   "节拍视觉": "Beat visuals",
@@ -213,6 +218,7 @@ export const englishMessages = {
   "正在加载素材预览…": "Loading clip preview…",
   "合成时间线": "Composition timeline",
   "素材设置": "Inspector",
+  "拖拽素材到合成时间线": "Drag an asset onto the composition timeline",
   "请在时间线中选择一个素材": "Select an item on the timeline",
   "素材的时间、速度与播放设置会显示在这里":
     "Its settings appear here.",

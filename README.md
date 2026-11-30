@@ -36,6 +36,14 @@ npm run build
 
 See [CHANGELOG.md](./CHANGELOG.md) for the complete list of changes made since the DancePlayer baseline.
 
+## Workspace design
+
+[Design.md](./Design.md) records the approved practice/performance visual baseline
+and distinguishes reference evidence from implementation choices. Shared workspace
+tokens live in `src/app/globals.css` under the `dm-` namespace; they do not retheme
+the homepage or change rhythm analysis. Panel headings and item names use 16/24,
+ordinary copy uses 14/22, and dense ruler/index exceptions use 12/18.
+
 ## Technology
 
 - Next.js 16

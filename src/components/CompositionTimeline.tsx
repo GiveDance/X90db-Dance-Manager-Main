@@ -49,10 +49,10 @@ function TrackHeader({
   const localizedLabel = translateText(label);
   return (
     <div
-      className="flex h-full items-center gap-2 border-r border-white/[0.07] px-2.5"
+      className="flex h-full items-center gap-2 border-r border-dm-border px-2.5"
       onClick={onClearSelection}
     >
-      <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-neutral-400">
+      <span className="min-w-0 flex-1 truncate text-dm-body font-medium text-dm-secondary">
         {localizedLabel}
       </span>
       <button
@@ -67,8 +67,8 @@ function TrackHeader({
           event.stopPropagation();
           onToggle();
         }}
-        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-white/5 ${
-          hidden ? "text-neutral-600" : "text-neutral-400 hover:text-white"
+        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-dm-hover ${
+          hidden ? "text-dm-secondary" : "text-dm-secondary hover:text-dm-primary"
         }`}
       >
         {hidden ? (
@@ -291,12 +291,12 @@ export function CompositionTimeline({
         key={`${prefix}-beat-${beat.time}-${beat.index}`}
         className={`pointer-events-none absolute inset-y-0 w-px ${
           beat.primary
-            ? "bg-[#5b4a82a6]"
+            ? "bg-dm-accent/40"
             : beat.secondary
               ? condensedBeats
-                ? "bg-white/[0.04]"
-                : "bg-white/[0.10]"
-              : "bg-white/[0.04]"
+                ? "bg-dm-border"
+                : "bg-dm-accent/20"
+              : "bg-dm-border"
         }`}
         style={{ left: `${percentage(beat.time)}%` }}
       />
@@ -306,14 +306,14 @@ export function CompositionTimeline({
     .map((beat) => (
       <span
         key={`timeline-beat-dot-${beat.time}-${beat.index}`}
-        className="pointer-events-none absolute bottom-0 h-[3px] w-[6px] -translate-x-1/2 rounded-t-full bg-violet-200"
+        className="pointer-events-none absolute bottom-0 h-[3px] w-[6px] -translate-x-1/2 rounded-t-full bg-dm-accent"
         style={{ left: `${percentage(beat.time)}%` }}
       />
     ));
 
   const playhead = (
     <span
-      className="pointer-events-none absolute inset-y-0 z-30 w-px bg-white shadow-[0_0_8px_rgba(255,255,255,.7)]"
+      className="pointer-events-none absolute inset-y-0 z-30 w-px bg-dm-accent shadow-[0_0_8px_rgba(255,255,255,.7)]"
       style={{ left: `${percentage(currentTime)}%` }}
     />
   );
@@ -334,14 +334,14 @@ export function CompositionTimeline({
         className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div
-          className={`grid min-w-full overflow-hidden rounded-lg border border-white/[0.07] bg-neutral-950 ${
+          className={`grid min-w-full overflow-hidden rounded-lg border border-dm-border bg-dm-panel ${
             language === "en"
               ? "grid-cols-[clamp(124px,18%,160px)_minmax(0,1fr)]"
               : "grid-cols-[112px_minmax(0,1fr)]"
           }`}
           style={{ width: `${zoom * 100}%` }}
         >
-          <div className="h-12 border-b border-white/[0.07]">
+          <div className="h-12 border-b border-dm-border">
             <TrackHeader
               label="节拍信号"
               hidden={!trackVisibility.overlay}
@@ -350,7 +350,7 @@ export function CompositionTimeline({
             />
           </div>
           <div
-            className="relative h-12 overflow-hidden bg-neutral-950"
+            className="relative h-12 overflow-hidden bg-dm-panel"
             onClick={(event) => {
               onSeek(timeAtX(event.clientX));
               onSelect(null);
@@ -365,12 +365,12 @@ export function CompositionTimeline({
                 event.stopPropagation();
                 onSelectOverlay();
               }}
-              className={`absolute inset-y-2 left-0 flex min-w-16 items-center rounded-md border px-2 text-left text-[11px] font-medium transition-colors ${
+              className={`absolute inset-y-2 left-0 flex min-w-16 items-center rounded-md border px-2 text-left text-dm-body font-medium transition-colors ${
                 !trackVisibility.overlay
-                  ? "border-[#262626] bg-[#141414db] text-neutral-600"
+                  ? "border-dm-border bg-dm-control text-dm-secondary"
                   : overlaySelected
-                    ? "border-[#9f86ca] bg-[#594777db] text-white shadow-[0_0_12px_rgba(139,92,246,0.2)]"
-                    : "border-[#5b4a82] bg-[#2a233cdb] text-violet-100/85 hover:border-[#7561a0] hover:bg-[#3a3052db]"
+                    ? "dm-clip-selected border-dm-accent text-dm-primary"
+                    : "border-dm-border bg-dm-toggle text-dm-accent"
               }`}
               style={{ width: `${percentage(duration)}%` }}
             >
@@ -379,7 +379,7 @@ export function CompositionTimeline({
             {playhead}
           </div>
 
-          <div className="h-12 border-b border-white/[0.07]">
+          <div className="h-12 border-b border-dm-border">
             <TrackHeader
               label="合成素材"
               hidden={!trackVisibility.composition}
@@ -389,7 +389,7 @@ export function CompositionTimeline({
           </div>
           <div
             ref={laneRef}
-            className="relative h-12 overflow-hidden bg-neutral-950"
+            className="relative h-12 overflow-hidden bg-dm-panel"
             onClick={(event) => {
               onSeek(timeAtX(event.clientX));
               onSelect(null);
@@ -456,11 +456,11 @@ export function CompositionTimeline({
           >
             <span
               ref={dragReadyIndicatorRef}
-              className="pointer-events-none absolute inset-0 bg-white/[0.10] opacity-0 transition-opacity duration-75"
+              className="pointer-events-none absolute inset-0 bg-dm-control opacity-0 transition-opacity duration-75"
             />
             <span
               ref={dropIndicatorRef}
-              className="pointer-events-none absolute inset-0 bg-violet-500/25 opacity-0 transition-opacity duration-75"
+              className="pointer-events-none absolute inset-0 bg-dm-toggle opacity-0 transition-opacity duration-75"
             />
             <div
               className={`pointer-events-none absolute inset-0 ${trackContentClass("composition")}`}
@@ -484,13 +484,9 @@ export function CompositionTimeline({
                     onSelect(clip.id);
                   }}
                   className={`absolute inset-y-0 flex min-w-8 cursor-grab items-center overflow-hidden rounded-md border py-0 pl-4 pr-3 transition-colors active:cursor-grabbing ${trackContentClass("composition")} ${
-                    generated
-                      ? selected
-                        ? "z-10 border-[#9f86ca] bg-[#594777db] shadow-[0_0_12px_rgba(139,92,246,0.2)]"
-                        : "border-[#5b4a82] bg-[#2a233cdb] hover:border-[#7561a0] hover:bg-[#3a3052db]"
-                      : selected
-                        ? "z-10 border-[#55b9c2] bg-[#1d6871db] shadow-[0_0_12px_rgba(48,230,255,0.18)]"
-                        : "border-[#246b75] bg-[#102f35db] hover:border-[#33929e] hover:bg-[#17434bdb]"
+                    selected
+                      ? "dm-clip-selected z-10 border-dm-accent"
+                      : "border-dm-border bg-dm-toggle"
                   } ${dragging ? "z-20 opacity-80 shadow-xl" : ""}`}
                   style={{
                     left: `${percentage(clip.timelineStart)}%`,
@@ -509,15 +505,11 @@ export function CompositionTimeline({
                         : `调整 ${displayName} 的开始位置`
                     }
                     onPointerDown={(event) => startStartResize(event, clip)}
-                    className={`absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize ${
-                      generated
-                        ? "bg-[#41365bdb] hover:bg-[#594a78db]"
-                        : "bg-[#16434adb] hover:bg-[#205d66db]"
-                    }`}
+                    className="absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize bg-dm-control hover:bg-dm-hover"
                   />
                   <p
-                    className={`w-full truncate text-[11px] font-medium ${
-                      generated ? "text-violet-100" : "text-[#30E6FF]"
+                    className={`w-full truncate text-dm-body font-medium ${
+                      selected ? "text-dm-primary" : "text-dm-accent"
                     }`}
                   >
                     {translateText(displayName)}
@@ -530,11 +522,7 @@ export function CompositionTimeline({
                         : `调整 ${displayName} 的结束位置`
                     }
                     onPointerDown={(event) => startEndResize(event, clip)}
-                    className={`absolute inset-y-0 right-0 w-2 cursor-ew-resize ${
-                      generated
-                        ? "bg-[#41365bdb] hover:bg-[#594a78db]"
-                        : "bg-[#16434adb] hover:bg-[#205d66db]"
-                    }`}
+                    className="absolute inset-y-0 right-0 w-2 cursor-ew-resize bg-dm-control hover:bg-dm-hover"
                   />
                 </div>
               );
@@ -551,7 +539,7 @@ export function CompositionTimeline({
             />
           </div>
           <div
-            className="relative h-12 overflow-hidden bg-neutral-950"
+            className="relative h-12 overflow-hidden bg-dm-panel"
             onClick={(event) => {
               onSeek(timeAtX(event.clientX));
               onSelect(null);
@@ -564,8 +552,8 @@ export function CompositionTimeline({
             <div
               className={`absolute inset-y-2 left-0 flex min-w-20 items-center overflow-hidden rounded-md border px-1.5 ${
                 trackVisibility.source
-                  ? "border-[#333333] bg-[#202020db]"
-                  : "border-[#262626] bg-[#141414db]"
+                  ? "border-dm-border bg-dm-control"
+                  : "border-dm-border bg-dm-card"
               }`}
               style={{ width: `${percentage(duration)}%` }}
             >
@@ -578,11 +566,7 @@ export function CompositionTimeline({
                   />
                 )}
                 <span
-                  className={`truncate text-[10px] ${
-                    trackVisibility.source
-                      ? "text-neutral-400"
-                      : "text-neutral-600"
-                  }`}
+                  className="truncate text-dm-body text-dm-secondary"
                 >
                   {sourceName}
                 </span>

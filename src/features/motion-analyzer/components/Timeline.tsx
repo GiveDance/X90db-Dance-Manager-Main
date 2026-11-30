@@ -23,18 +23,18 @@ interface TimelineProps {
 const SPEED_OPTIONS = [0.25, 0.5, 0.75, 1] as const;
 
 const issueColors: Record<string, string> = {
-  timing: "bg-purple-400",
-  pose: "bg-blue-400",
+  timing: "bg-dm-accent",
+  pose: "bg-dm-repeat",
   range: "bg-amber-400",
-  missing: "bg-red-400",
+  missing: "bg-dm-error",
   highlight: "bg-emerald-400",
 };
 
 const issueDotBorder: Record<string, string> = {
-  timing: "ring-purple-400/30",
-  pose: "ring-blue-400/30",
+  timing: "ring-dm-accent/30",
+  pose: "ring-dm-repeat/30",
   range: "ring-amber-400/30",
-  missing: "ring-red-400/30",
+  missing: "ring-dm-error/30",
   highlight: "ring-emerald-400/30",
 };
 
@@ -65,10 +65,10 @@ export function Timeline({
   );
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-white/12 bg-[#1c1c1c] p-5">
+    <div className="flex flex-col gap-3 rounded-dm-card border border-dm-border bg-dm-card p-4">
       {/* Similarity heatmap */}
       {similarities && similarities.length > 0 && (
-        <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/5">
+        <div className="flex h-2 w-full overflow-hidden rounded-full bg-dm-track">
           {similarities.map((score, i) => {
             const hue = (score / 100) * 120;
             return (
@@ -93,6 +93,8 @@ export function Timeline({
                 onClick={() => onFrameChange(issue.frame)}
                 onMouseEnter={() => setHoveredIssue(issue)}
                 onMouseLeave={() => setHoveredIssue(null)}
+                onFocus={() => setHoveredIssue(issue)}
+                onBlur={() => setHoveredIssue(null)}
                 title={translateText(issue.title)}
               />
             );
@@ -100,11 +102,10 @@ export function Timeline({
           {/* Tooltip */}
           {hoveredIssue && (
             <div
-              className="pointer-events-none absolute -top-16 z-20 max-w-[min(28rem,calc(100vw-3rem))] -translate-x-1/2 rounded-lg border border-white/12 bg-[#2e2e2e] px-3 py-1.5 text-[11px] leading-relaxed text-white/80 shadow-lg"
-              style={{ left: `${(hoveredIssue.frame / (totalFrames - 1)) * 100}%` }}
+              className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 max-w-full rounded-lg border border-dm-border bg-dm-control px-3 py-2 text-dm-body text-dm-primary shadow-lg"
             >
               <span className="font-medium">{translateText(hoveredIssue.title)}</span>
-              <span className="text-white/40 ml-1.5">
+              <span className="text-dm-secondary ml-1.5">
                 {translateText(hoveredIssue.description)}
               </span>
             </div>
@@ -118,7 +119,7 @@ export function Timeline({
           type="button"
           onClick={onPlayPause}
           aria-label={t("播放 / 暂停对比")}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors shrink-0"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-dm-border bg-dm-control text-dm-primary hover:bg-dm-hover transition-colors shrink-0"
         >
           {isPlaying ? (
             <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -145,10 +146,10 @@ export function Timeline({
                     : `播放速度 ${speed}倍`
                 }
                 aria-pressed={playbackSpeed === speed}
-                className={`px-2 py-1 rounded-md text-[11px] font-medium tabular-nums transition-all ${
+                className={`px-2 py-1 rounded-md text-dm-body font-medium tabular-nums transition-colors ${
                   playbackSpeed === speed
-                    ? "bg-[#fe2c55] text-white shadow-sm shadow-[#fe2c55]/30"
-                    : "text-white/40 hover:text-white/70 hover:bg-white/5"
+                    ? "bg-dm-accent text-dm-on-accent"
+                    : "text-dm-secondary hover:text-dm-primary hover:bg-dm-hover"
                 }`}
               >
                 {speed}×
@@ -169,39 +170,41 @@ export function Timeline({
               ? `Frame ${currentFrame + 1} of ${totalFrames}`
               : `第 ${currentFrame + 1} 帧，共 ${totalFrames} 帧`
           }
-          className="flex-1 h-1.5 appearance-none rounded-full bg-white/10 cursor-pointer
+          className="min-w-20 flex-1 h-1.5 appearance-none rounded-full bg-dm-track cursor-pointer
             [&::-webkit-slider-thumb]:appearance-none
             [&::-webkit-slider-thumb]:h-4
             [&::-webkit-slider-thumb]:w-4
             [&::-webkit-slider-thumb]:rounded-full
-            [&::-webkit-slider-thumb]:bg-[#fe2c55]
-            [&::-webkit-slider-thumb]:shadow-[0_0_8px_rgba(254,44,85,0.5)]
+            [&::-webkit-slider-thumb]:bg-dm-accent
+            [&::-moz-range-thumb]:rounded-full
+            [&::-moz-range-thumb]:border-0
+            [&::-moz-range-thumb]:bg-dm-accent
           "
         />
 
-        <span className="text-xs tabular-nums text-white/30 min-w-[60px] text-right">
+        <span className="text-dm-body tabular-nums text-dm-secondary min-w-[60px] text-right">
           {currentFrame + 1} / {totalFrames}
         </span>
       </div>
 
       {/* Progress bar */}
-      <div className="h-0.5 w-full rounded-full bg-white/5 overflow-hidden">
+      <div className="h-0.5 w-full rounded-full bg-dm-track overflow-hidden">
         <div
-          className="h-full bg-[#fe2c55] transition-all duration-75"
+          className="h-full bg-dm-accent transition-[width] duration-75"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {/* Manual alignment offset */}
       {onAlignmentOffsetChange && (
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-white/5 pt-2">
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-dm-border pt-3">
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11px] text-white/40">{t("对齐微调")}</span>
+            <span className="text-dm-body text-dm-secondary">{t("对齐微调")}</span>
             {syncMethod && (
-              <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-medium ${
+              <span className={`text-dm-body px-1.5 py-0.5 rounded-full font-medium ${
                 syncMethod === "audio"
                   ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/20"
-                  : "bg-blue-500/15 text-blue-400 border border-blue-500/20"
+                  : "bg-dm-toggle text-dm-accent border border-dm-accent/20"
               }`}>
                 {syncMethod === "audio" ? t("♪ 音乐对齐") : t("◎ 动作对齐")}
               </span>
@@ -211,7 +214,7 @@ export function Timeline({
             type="button"
             onClick={() => onAlignmentOffsetChange(alignmentOffset - 5)}
             aria-label={t("向前调5帧")}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/50 hover:bg-white/10 hover:text-white text-xs transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-dm-border bg-dm-control text-dm-primary hover:bg-dm-hover text-dm-body transition-colors"
             title={t("向前调5帧")}
           >
             ⟪
@@ -220,12 +223,12 @@ export function Timeline({
             type="button"
             onClick={() => onAlignmentOffsetChange(alignmentOffset - 1)}
             aria-label={t("向前调1帧")}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/50 hover:bg-white/10 hover:text-white text-xs transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-dm-border bg-dm-control text-dm-primary hover:bg-dm-hover text-dm-body transition-colors"
             title={t("向前调1帧")}
           >
             ◀
           </button>
-          <span className="text-[11px] tabular-nums text-white/60 min-w-[80px] text-center">
+          <span className="text-dm-body tabular-nums text-dm-primary min-w-[80px] text-center">
             {alignmentOffset >= 0 ? "+" : ""}
             {alignmentOffset}{" "}
             {language === "en"
@@ -233,7 +236,7 @@ export function Timeline({
                 ? "frame"
                 : "frames"
               : t("帧")}
-            <span className="text-white/30 ml-1">
+            <span className="text-dm-secondary ml-1">
               ({alignmentOffset >= 0 ? "+" : ""}{(alignmentOffset / fps).toFixed(1)}s)
             </span>
           </span>
@@ -241,7 +244,7 @@ export function Timeline({
             type="button"
             onClick={() => onAlignmentOffsetChange(alignmentOffset + 1)}
             aria-label={t("向后调1帧")}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/50 hover:bg-white/10 hover:text-white text-xs transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-dm-border bg-dm-control text-dm-primary hover:bg-dm-hover text-dm-body transition-colors"
             title={t("向后调1帧")}
           >
             ▶
@@ -250,7 +253,7 @@ export function Timeline({
             type="button"
             onClick={() => onAlignmentOffsetChange(alignmentOffset + 5)}
             aria-label={t("向后调5帧")}
-            className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white/50 hover:bg-white/10 hover:text-white text-xs transition-colors"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-dm-border bg-dm-control text-dm-primary hover:bg-dm-hover text-dm-body transition-colors"
             title={t("向后调5帧")}
           >
             ⟫
@@ -259,7 +262,7 @@ export function Timeline({
             <button
               type="button"
               onClick={() => onAlignmentOffsetChange(0)}
-              className="text-[10px] text-[#fe2c55]/70 hover:text-[#fe2c55] transition-colors ml-1"
+              className="rounded-md px-2 py-1 text-dm-body text-dm-accent hover:bg-dm-hover hover:text-dm-primary transition-colors ml-1"
             >
               {t("重置")}
             </button>
@@ -281,7 +284,7 @@ export function Timeline({
             return (
               <div key={type} className="flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${issueColors[type]}`} />
-                <span className="text-[10px] text-white/30">
+                <span className="text-dm-body text-dm-secondary">
                   {language === "en" && type === "highlight"
                     ? "Highlights"
                     : translateText(label)}{" "}

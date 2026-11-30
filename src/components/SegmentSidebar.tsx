@@ -1,19 +1,14 @@
 "use client";
 
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef } from "react";
 import {
   Repeat,
   Plus,
-  Crosshair,
   BarChart3,
   Pencil,
   Loader2,
   Check,
-  List,
-  LayoutGrid,
 } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
-import { CalibrationPanel } from "./CalibrationPanel";
 import { SegmentThumbnail } from "./SegmentThumbnail";
 import type { ThumbnailGenerator } from "@/lib/thumbnailGenerator";
 import { MARKER_COLORS, type DanceSection, type Marker, type Segment } from "@/lib/types";
@@ -22,24 +17,13 @@ import { formatTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { localizeSectionName } from "@/i18n/sectionNames";
+import { ResizableSidePane } from "./ResizableSidePane";
 
 export type SidebarTab = "beat" | "section";
-type BeatView = "list" | "tile";
 
 interface SegmentSidebarProps {
   tab: SidebarTab;
   onTabChange: (t: SidebarTab) => void;
-  calibrating: boolean;
-  onToggleCalibration: () => void;
-  bpm: number;
-  offset: number;
-  currentCount: number;
-  onSetBpm: (bpm: number) => void;
-  onSetOffset: (offset: number) => void;
-  onShiftOffset: (deltaSeconds: number) => void;
-  onSetDownbeat: () => void;
-  onResetCalibration: () => void;
-
   segments: Segment[];
   markers: Marker[];
   generator: ThumbnailGenerator | null;
@@ -69,16 +53,6 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
   const {
     tab,
     onTabChange,
-    calibrating,
-    onToggleCalibration,
-    bpm,
-    offset,
-    currentCount,
-    onSetBpm,
-    onSetOffset,
-    onShiftOffset,
-    onSetDownbeat,
-    onResetCalibration,
     segments,
     markers,
     generator,
@@ -101,8 +75,6 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
 
   const activeRef = useRef<HTMLButtonElement>(null);
   const lastActive = useRef(-1);
-  const lastView = useRef<BeatView>("list");
-  const [beatView, setBeatView] = useState<BeatView>("list");
   const sortedSelection = [...selectedBeatIndices].sort((a, b) => a - b);
   const selectionIsContinuous = sortedSelection.every(
     (index, position) => index === sortedSelection[0] + position,
@@ -113,42 +85,24 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
     if (tab !== "beat") return;
     if (
       activeRef.current &&
-      (activeIndex !== lastActive.current || beatView !== lastView.current)
+      activeIndex !== lastActive.current
     ) {
       lastActive.current = activeIndex;
-      lastView.current = beatView;
       activeRef.current.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
-  }, [activeIndex, tab, beatView]);
+  }, [activeIndex, tab]);
 
   return (
-    <aside
-      className={cn(
-        "flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950",
-        language === "en"
-          ? "w-[clamp(340px,30vw,420px)]"
-          : "w-[clamp(300px,28vw,380px)]",
-      )}
-    >
-      <div className="relative flex items-center justify-between gap-2 pb-2 pl-5 pr-3 pt-4">
-        <h2 className="min-w-0 text-base font-semibold text-white">{t("舞蹈分段")}</h2>
+    <ResizableSidePane>
+      {(toggleButton) => (
+      <>
+      <div className="relative flex min-h-16 flex-wrap items-center justify-between gap-2 px-3 py-4">
+        <div className="flex min-w-0 items-center gap-2">
+          {toggleButton}
+          <h2 className="min-w-0 text-dm-title text-dm-primary">{t("舞蹈分段")}</h2>
+        </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            data-tooltip={t("节奏校准")}
-            aria-label={t("节奏校准")}
-            aria-expanded={calibrating}
-            onClick={onToggleCalibration}
-            className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
-              calibrating
-                ? "bg-blue-500/20 text-blue-300"
-                : "text-neutral-500 hover:bg-white/10 hover:text-white",
-            )}
-          >
-            <Crosshair className="h-4 w-4" />
-          </button>
-          <div className="flex rounded-lg bg-neutral-900 p-0.5 text-sm">
+          <div className="dm-segmented">
             {(
               [
                 ["beat", "八拍"],
@@ -160,7 +114,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                 onClick={() => onTabChange(key)}
                 className={cn(
                   "rounded-md px-3 py-1 transition-colors",
-                  tab === key ? "bg-blue-500 text-white" : "text-neutral-400 hover:text-white",
+                  tab === key ? "bg-dm-accent text-dm-on-accent" : "text-dm-secondary hover:text-dm-primary",
                 )}
               >
                 {translateText(label)}
@@ -168,68 +122,11 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
             ))}
           </div>
         </div>
-        <AnimatePresence>
-          {calibrating && (
-            <div className="absolute left-2 right-2 top-full z-30 mt-2">
-              <CalibrationPanel
-                bpm={bpm}
-                offset={offset}
-                currentCount={currentCount}
-                onSetBpm={onSetBpm}
-                onSetOffset={onSetOffset}
-                onShiftOffset={onShiftOffset}
-                onSetDownbeat={onSetDownbeat}
-                onReset={onResetCalibration}
-                onClose={onToggleCalibration}
-              />
-            </div>
-          )}
-        </AnimatePresence>
       </div>
 
       {tab === "beat" ? (
         <>
-          <div className="flex items-center justify-between py-1.5 pl-5 pr-3">
-            <span className="text-xs font-medium text-neutral-500">{t("八拍视图")}</span>
-            <div
-              role="group"
-              aria-label={t("八拍视图")}
-              className="flex rounded-lg bg-neutral-900 p-0.5"
-            >
-              <button
-                type="button"
-                data-tooltip={t("列表视图")}
-                aria-label={t("列表视图")}
-                aria-pressed={beatView === "list"}
-                onClick={() => setBeatView("list")}
-                className={cn(
-                  "flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
-                  beatView === "list"
-                    ? "bg-blue-500 text-white"
-                    : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200",
-                )}
-              >
-                <List className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                data-tooltip={t("方格视图")}
-                aria-label={t("方格视图")}
-                aria-pressed={beatView === "tile"}
-                onClick={() => setBeatView("tile")}
-                className={cn(
-                  "flex h-7 w-8 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
-                  beatView === "tile"
-                    ? "bg-blue-500 text-white"
-                    : "text-neutral-500 hover:bg-white/5 hover:text-neutral-200",
-                )}
-              >
-                <LayoutGrid className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
           <div data-seg-scroll className="scrollbar-thin flex-1 overflow-y-auto px-3 pb-3 pt-2">
-            {beatView === "list" ? (
               <div className="space-y-2">
                 {segments.map((seg, i) => {
               const isActive = i === activeIndex;
@@ -242,18 +139,18 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                   ref={isActive ? activeRef : undefined}
                   onClick={() => onJump(seg)}
                   className={cn(
-                    "group/beat flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors",
+                    "group/beat flex w-full items-center gap-3 rounded-dm-card border p-4 text-left transition-colors",
                     isActive
-                      ? "border-blue-500 bg-blue-500/10"
+                      ? "dm-segment-selected border-dm-accent"
                       : isSelected
-                        ? "border-blue-500/40 bg-blue-500/5"
-                      : "border-transparent bg-neutral-900/60 hover:bg-neutral-900",
+                        ? "border-dm-accent/40 bg-dm-toggle"
+                      : "border-dm-border bg-dm-card",
                   )}
                 >
                   <span
                     className={cn(
-                      "flex h-5 w-5 shrink-0 items-center justify-center rounded text-[11px] font-semibold",
-                      isActive ? "bg-blue-500 text-white" : "bg-neutral-800 text-neutral-400",
+                      "flex h-6 w-6 shrink-0 items-center justify-center rounded text-dm-micro font-medium",
+                      isActive ? "bg-dm-accent text-dm-on-accent" : "bg-dm-control text-dm-secondary",
                     )}
                   >
                     {seg.num}
@@ -261,18 +158,18 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                   <SegmentThumbnail generator={generator} time={seg.start} num={seg.num} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-white">
+                      <span className="truncate text-dm-item text-dm-primary">
                         {language === "en" ? `8-count ${seg.num}` : `8拍 ${seg.num}`}
                       </span>
-                      {isActive && <BarChart3 className="h-3.5 w-3.5 text-blue-400" />}
+                      {isActive && <BarChart3 className="h-3.5 w-3.5 text-dm-accent" />}
                     </div>
-                    <div className="truncate text-xs tabular-nums text-neutral-500">
+                    <div className={cn("truncate text-dm-body tabular-nums", isActive ? "text-dm-accent" : "text-dm-secondary")}>
                       {formatTime(seg.start)} - {formatTime(seg.end)}
                     </div>
                     {segMarkers.length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5">
                         {segMarkers.map((m) => (
-                          <span key={m.id} className="flex items-center gap-1 text-[11px] text-neutral-400">
+                          <span key={m.id} className="flex items-center gap-1 text-dm-body text-dm-secondary">
                             <span className={cn("h-1.5 w-1.5 rounded-full", MARKER_COLORS[m.color].dot)} />
                             {m.label || m.text}
                           </span>
@@ -305,10 +202,10 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                         }
                       }}
                       className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent",
                         isSelected
-                          ? "bg-blue-500/20 text-blue-300 hover:bg-blue-500/25 hover:text-blue-200"
-                          : "text-neutral-500 opacity-0 hover:bg-white/10 hover:text-white group-hover/beat:opacity-100 focus-visible:opacity-100",
+                          ? "bg-dm-toggle text-dm-accent hover:bg-dm-control"
+                          : "text-dm-secondary opacity-0 hover:bg-dm-hover hover:text-dm-primary group-hover/beat:opacity-100 focus-visible:opacity-100",
                       )}
                     >
                       {isSelected ? (
@@ -320,6 +217,8 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                     <span
                       role="button"
                       tabIndex={0}
+                      aria-label={isLooping ? t("关闭单段循环") : t("循环当前 8 拍")}
+                      aria-pressed={isLooping}
                       data-tooltip={isLooping ? t("关闭单段循环") : t("循环当前 8 拍")}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -333,10 +232,10 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                         }
                       }}
                       className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent",
                         isLooping
-                          ? "bg-blue-500/20 text-blue-300 hover:bg-blue-500/25 hover:text-blue-200"
-                          : "text-neutral-400 hover:bg-white/10 hover:text-white",
+                          ? "bg-dm-toggle text-dm-repeat hover:bg-dm-control"
+                          : "text-dm-secondary opacity-0 hover:bg-dm-hover hover:text-dm-primary group-hover/beat:opacity-100 focus-visible:opacity-100",
                       )}
                     >
                       <Repeat className="h-4 w-4" />
@@ -346,125 +245,6 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
               );
                 })}
               </div>
-            ) : (
-              <div className="space-y-3">
-                {Array.from(
-                  { length: Math.ceil(segments.length / 4) },
-                  (_, groupIndex) => {
-                    const group = segments.slice(
-                      groupIndex * 4,
-                      groupIndex * 4 + 4,
-                    );
-                    return (
-                      <div
-                        key={groupIndex}
-                        className="grid grid-cols-4 overflow-hidden rounded-xl border border-white/10 bg-neutral-900/60"
-                      >
-                        {group.map((seg, groupOffset) => {
-                          const index = groupIndex * 4 + groupOffset;
-                          const isActive = index === activeIndex;
-                          const isLooping = beatLoopKey === index;
-                          const isSelected = selectedBeatIndices.includes(index);
-                          return (
-                            <div
-                              key={seg.num}
-                              className={cn(
-                                "group/tile relative h-[72px] border-l border-white/10 first:border-l-0",
-                                groupOffset === 0 && "rounded-l-[11px]",
-                                groupOffset === group.length - 1 && "rounded-r-[11px]",
-                                isActive
-                                  ? "bg-blue-500/10 ring-1 ring-inset ring-blue-500"
-                                  : isSelected
-                                    ? "bg-blue-500/15"
-                                    : "bg-neutral-900/40 hover:bg-neutral-800",
-                              )}
-                            >
-                              <button
-                                type="button"
-                                ref={isActive ? activeRef : undefined}
-                                onClick={() => onJump(seg)}
-                                aria-label={
-                                  language === "en"
-                                    ? `Play 8-count ${seg.num}`
-                                    : `播放第 ${seg.num} 个八拍`
-                                }
-                                className={cn(
-                                  "flex h-full w-full flex-col items-center justify-center gap-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-300",
-                                  isActive
-                                    ? "text-white"
-                                    : isSelected
-                                      ? "text-blue-200"
-                                      : "text-neutral-400 group-hover/tile:text-white",
-                                )}
-                              >
-                                <span className="text-lg font-semibold leading-none tabular-nums">
-                                  {seg.num}
-                                </span>
-                                <span
-                                  className={cn(
-                                    "text-[9px] tabular-nums",
-                                    isActive ? "text-blue-300" : "text-neutral-600",
-                                  )}
-                                >
-                                  {formatTime(seg.start)}
-                                </span>
-                              </button>
-
-                              <button
-                                type="button"
-                                aria-label={
-                                  language === "en"
-                                    ? `${isSelected ? "Deselect" : "Select"} 8-count ${seg.num}`
-                                    : isSelected
-                                      ? `取消选择第 ${seg.num} 个八拍`
-                                      : `选择第 ${seg.num} 个八拍`
-                                }
-                                aria-pressed={isSelected}
-                                data-tooltip={isSelected ? t("取消选择") : t("选择该八拍")}
-                                onClick={() => onToggleBeatSelection(index)}
-                                className={cn(
-                                  "absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200",
-                                  isSelected
-                                    ? "bg-blue-500/20 text-blue-300"
-                                    : "text-neutral-500 opacity-0 hover:bg-white/10 hover:text-white group-hover/tile:opacity-100 focus-visible:opacity-100",
-                                )}
-                              >
-                                {isSelected ? (
-                                  <Check className="h-3 w-3" />
-                                ) : (
-                                  <span className="h-3 w-3 rounded-[3px] border border-current" />
-                                )}
-                              </button>
-
-                              <button
-                                type="button"
-                                aria-label={
-                                  language === "en"
-                                    ? `${isLooping ? "Stop looping" : "Loop"} 8-count ${seg.num}`
-                                    : isLooping
-                                      ? `关闭第 ${seg.num} 个八拍循环`
-                                      : `循环第 ${seg.num} 个八拍`
-                                }
-                                data-tooltip={isLooping ? t("关闭单段循环") : t("循环当前 8 拍")}
-                                onClick={() => onToggleBeatLoop(index, seg)}
-                                className={cn(
-                                  "absolute bottom-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-200",
-                                  isLooping
-                                    ? "bg-white text-blue-600"
-                                    : "bg-black/40 text-neutral-400 opacity-0 hover:text-white group-hover/tile:opacity-100 focus:opacity-100",
-                                )}
-                              >
-                                <Repeat className="h-3 w-3" />
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    );
-                  },
-                )}
-              </div>
-            )}
           </div>
           {selectedBeatIndices.length > 0 ? (
             <div className="p-3">
@@ -480,10 +260,10 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                 }
                 onClick={onCreateSectionFromSelection}
                 className={cn(
-                  "flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950",
+                  "flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-dm-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dm-panel",
                   selectionIsContinuous
-                    ? "border-blue-500 bg-blue-500 text-white hover:border-blue-600 hover:bg-blue-600"
-                    : "cursor-not-allowed border-neutral-500 bg-neutral-600 text-white",
+                    ? "border-dm-accent bg-dm-accent text-dm-on-accent hover:border-dm-accent hover:bg-dm-hover"
+                    : "cursor-not-allowed border-dm-border bg-dm-control text-dm-primary",
                 )}
               >
                 <Plus className="h-4 w-4" />
@@ -493,7 +273,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2 px-5 py-3 text-xs text-neutral-500">
+            <div className="flex items-center gap-2 px-5 py-3 text-dm-body text-dm-secondary">
               <Repeat className="h-3.5 w-3.5" />
               {t("点击循环图标可开启当前 8 拍的单段循环")}
             </div>
@@ -503,12 +283,12 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
         <>
           <div className="scrollbar-thin flex-1 space-y-2 overflow-y-auto px-3 py-1">
             {detectingSections ? (
-              <div className="flex items-center justify-center gap-2 py-10 text-sm text-neutral-500">
+              <div className="flex items-center justify-center gap-2 py-10 text-dm-body text-dm-secondary">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 {t("正在识别段落…")}
               </div>
             ) : sections.length === 0 ? (
-              <p className="px-2 py-8 text-center text-sm text-neutral-600">
+              <p className="px-2 py-8 text-center text-dm-body text-dm-secondary">
                 {t("还没有段落。点下方「手动添加段落」自己划分。")}
               </p>
             ) : (
@@ -527,19 +307,19 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                     key={sec.id}
                     onClick={() => onJumpSection(i)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors",
+                      "group/section flex w-full items-center gap-3 rounded-dm-card border p-4 text-left transition-colors",
                       isActive
-                        ? "border-blue-500 bg-blue-500/10"
-                        : "border-transparent bg-neutral-900/60 hover:bg-neutral-900",
+                        ? "dm-segment-selected border-dm-accent"
+                        : "border-dm-border bg-dm-card",
                     )}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-base font-semibold text-white">
+                      <div className="truncate text-dm-item font-medium text-dm-primary">
                         {displayName}
                       </div>
-                      <div className="text-xs tabular-nums text-neutral-500">
+                      <div className="text-dm-body tabular-nums text-dm-secondary">
                         {r ? `${formatTime(r.start)} - ${formatTime(r.end)}` : "—"}
-                        <span className="ml-2 text-neutral-600">
+                        <span className="ml-2 text-dm-secondary">
                           ·{" "}
                           {language === "en"
                             ? `${beats} ${beats === 1 ? "8-count" : "8-counts"}`
@@ -552,6 +332,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                         role="button"
                         tabIndex={0}
                         title={t("编辑段落")}
+                        aria-label={t("编辑段落")}
                         onClick={(e) => {
                           e.stopPropagation();
                           onEditSection(i);
@@ -563,7 +344,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                             onEditSection(i);
                           }
                         }}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-dm-secondary opacity-0 transition-colors hover:bg-dm-hover hover:text-dm-primary group-hover/section:opacity-100 group-focus-visible/section:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent"
                       >
                         <Pencil className="h-4 w-4" />
                       </span>
@@ -571,6 +352,8 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                         role="button"
                         tabIndex={0}
                         title={isLooping ? t("关闭段落循环") : t("循环该段落")}
+                        aria-label={isLooping ? t("关闭段落循环") : t("循环该段落")}
+                        aria-pressed={isLooping}
                         onClick={(e) => {
                           e.stopPropagation();
                           onToggleSectionLoop(i);
@@ -583,10 +366,10 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                           }
                         }}
                         className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent",
                           isLooping
-                            ? "bg-blue-500/20 text-blue-300 hover:bg-blue-500/25 hover:text-blue-200"
-                            : "text-neutral-400 hover:bg-white/10 hover:text-white",
+                            ? "bg-dm-toggle text-dm-repeat hover:bg-dm-control"
+                            : "text-dm-secondary opacity-0 hover:bg-dm-hover hover:text-dm-primary group-hover/section:opacity-100 group-focus-visible/section:opacity-100 focus-visible:opacity-100",
                         )}
                       >
                         <Repeat className="h-4 w-4" />
@@ -600,7 +383,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
           <div className="p-3">
             <button
               onClick={onAddSection}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 py-3 text-sm font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dm-border py-3 text-dm-body font-medium text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
             >
               <Plus className="h-4 w-4" />
               {t("手动添加段落")}
@@ -608,7 +391,9 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
           </div>
         </>
       )}
-    </aside>
+      </>
+      )}
+    </ResizableSidePane>
   );
 }
 

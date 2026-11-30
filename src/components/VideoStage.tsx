@@ -104,7 +104,7 @@ export function VideoStage({
     >
       {dockBeforeVideo && countPointDock}
 
-      <div className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden bg-black">
+      <div data-video-viewport className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden bg-black">
         <video
           {...videoProps}
           ref={videoRef}
@@ -120,7 +120,7 @@ export function VideoStage({
           }}
           onClick={onTogglePlay}
           className={cn(
-            "max-h-full max-w-full cursor-pointer object-contain",
+            "absolute inset-0 h-full w-full cursor-pointer object-contain",
             mirrored && "-scale-x-100",
           )}
         />
@@ -142,6 +142,7 @@ export function VideoStage({
         {vizConfig.breath && (
           <BeatVisualizer
             mode="breath"
+            size={vizConfig.breathSize}
             phase={beatPhase}
             isDownbeat={isDownbeat}
             active={beatActive}
@@ -199,7 +200,7 @@ export function VideoStage({
               >
                 {countdown}
               </motion.span>
-              <span className="relative mt-4 text-lg text-white/75 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
+              <span className="relative mt-4 text-dm-body text-dm-primary [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
                 {t("准备开始…")}
               </span>
             </motion.div>

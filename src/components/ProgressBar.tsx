@@ -55,19 +55,17 @@ export function ProgressBar({ currentTime, duration, onSeek }: ProgressBarProps)
     >
       {/* 轨道 */}
       <div
-        className={`relative w-full overflow-hidden rounded-full bg-white/20 transition-[height] ${
-          dragging ? "h-1.5" : "h-1 group-hover:h-1.5"
-        }`}
+        className="relative h-1 w-full overflow-hidden rounded-full bg-dm-track"
       >
         {/* 已播放：渐变 */}
         <div
-          className="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-blue-500 to-sky-400"
+          className="absolute left-0 top-0 h-full rounded-full bg-dm-accent"
           style={{ width: `${pct}%` }}
         />
       </div>
       {/* 圆形拖拽点 */}
       <div
-        className={`pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-md transition-transform ${
+        className={`pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-dm-accent shadow-md transition-transform ${
           dragging ? "scale-110" : "scale-0 group-hover:scale-100"
         }`}
         style={{ left: `${pct}%` }}

@@ -11,13 +11,13 @@ interface ScoreCardProps {
 function getScoreColor(score: number): string {
   if (score >= 80) return "text-emerald-400";
   if (score >= 60) return "text-amber-400";
-  return "text-red-400";
+  return "text-dm-error";
 }
 
-function getScoreGradient(score: number): [string, string] {
-  if (score >= 80) return ["#34d399", "#10b981"];
-  if (score >= 60) return ["#fbbf24", "#f59e0b"];
-  return ["#fe2c55", "#ef4444"];
+function getScoreStroke(score: number): string {
+  if (score >= 80) return "#34d399";
+  if (score >= 60) return "#fbbf24";
+  return "#ff9eab";
 }
 
 function getScoreLabel(score: number): string {
@@ -29,9 +29,9 @@ function getScoreLabel(score: number): string {
 }
 
 function getBarColor(score: number): string {
-  if (score >= 80) return "from-emerald-500 to-emerald-400";
-  if (score >= 60) return "from-amber-500 to-amber-400";
-  return "from-red-500 to-[#fe2c55]";
+  if (score >= 80) return "bg-emerald-400";
+  if (score >= 60) return "bg-amber-400";
+  return "bg-dm-error";
 }
 
 function getDimIcon(label: string): string {
@@ -46,33 +46,26 @@ export function ScoreCard({ analysis }: ScoreCardProps) {
   const { overallScore, dimensions } = analysis;
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (overallScore / 100) * circumference;
-  const [gradStart, gradEnd] = getScoreGradient(overallScore);
 
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="rounded-2xl border border-white/12 bg-[#1c1c1c] p-5 sm:p-8"
+      className="rounded-dm-card border border-dm-border bg-dm-card p-4 sm:p-6"
     >
       <div className="flex flex-col md:flex-row items-center gap-8">
         {/* Overall score ring */}
         <div className="flex flex-col items-center gap-3 shrink-0">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-white/30">
+          <h3 className="text-dm-title text-dm-primary">
             {t("综合得分")}
           </h3>
           <div className="relative flex items-center justify-center">
             <svg width="140" height="140" className="-rotate-90">
-              <defs>
-                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor={gradStart} />
-                  <stop offset="100%" stopColor={gradEnd} />
-                </linearGradient>
-              </defs>
-              <circle cx="70" cy="70" r="54" fill="none" stroke="#2e2e2e" strokeWidth="8" />
+              <circle cx="70" cy="70" r="54" fill="none" stroke="var(--color-dm-track)" strokeWidth="8" />
               <motion.circle
                 cx="70" cy="70" r="54" fill="none"
-                stroke="url(#scoreGrad)"
+                stroke={getScoreStroke(overallScore)}
                 strokeWidth="8" strokeLinecap="round"
                 strokeDasharray={circumference}
                 initial={{ strokeDashoffset: circumference }}
@@ -82,26 +75,26 @@ export function ScoreCard({ analysis }: ScoreCardProps) {
             </svg>
             <div className="absolute flex flex-col items-center">
               <motion.span
-                className={`text-4xl font-bold tabular-nums ${getScoreColor(overallScore)}`}
+                className={`text-4xl font-medium tabular-nums ${getScoreColor(overallScore)}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
               >
                 {overallScore}
               </motion.span>
-              <span className="text-[10px] text-white/30 uppercase tracking-wider mt-0.5">
+              <span className="text-dm-body text-dm-secondary mt-0.5">
                 / 100
               </span>
             </div>
           </div>
-          <p className="text-sm font-medium text-white/50">
+          <p className="text-dm-body font-medium text-dm-secondary">
             {translateText(getScoreLabel(overallScore))}
           </p>
         </div>
 
         {/* Dimension breakdown */}
         <div className="flex-1 w-full space-y-4">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-white/30">
+          <h3 className="text-dm-title text-dm-primary">
             {t("分项评分")}
           </h3>
           {dimensions.map((dim, i) => (
@@ -114,22 +107,22 @@ export function ScoreCard({ analysis }: ScoreCardProps) {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm">{getDimIcon(dim.label)}</span>
-                  <span className="text-sm text-white/70">{translateText(dim.label)}</span>
+                  <span className="text-dm-body text-dm-accent">{getDimIcon(dim.label)}</span>
+                  <span className="text-dm-item text-dm-primary">{translateText(dim.label)}</span>
                 </div>
-                <span className={`text-sm font-bold tabular-nums ${getScoreColor(dim.score)}`}>
+                <span className={`text-dm-body font-medium tabular-nums ${getScoreColor(dim.score)}`}>
                   {dim.score}
                 </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-white/5 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-dm-track overflow-hidden">
                 <motion.div
-                  className={`h-full rounded-full bg-gradient-to-r ${getBarColor(dim.score)}`}
+                  className={`h-full rounded-full ${getBarColor(dim.score)}`}
                   initial={{ width: 0 }}
                   animate={{ width: `${dim.score}%` }}
                   transition={{ duration: 0.8, delay: 0.6 + i * 0.1, ease: "easeOut" }}
                 />
               </div>
-              <p className="text-[11px] text-white/25">{translateText(dim.description)}</p>
+              <p className="text-dm-body text-dm-secondary">{translateText(dim.description)}</p>
             </motion.div>
           ))}
         </div>

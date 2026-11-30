@@ -1,5 +1,7 @@
 "use client";
 
+import { ResizableSidePane } from "./ResizableSidePane";
+
 import { useState } from "react";
 import {
   ArrowDown,
@@ -77,13 +79,13 @@ function BeatTimeInput({
   };
 
   return (
-    <div className="flex h-9 overflow-hidden rounded-lg border border-white/10 bg-black/30 focus-within:border-blue-500/60 focus-within:ring-1 focus-within:ring-blue-500/40">
+    <div className="dm-field flex h-9 overflow-hidden rounded-dm-input border border-dm-border bg-dm-card">
       <button
         type="button"
         aria-label={`${localizedLabel} — ${t("提前一拍")}`}
         data-tooltip={t("提前一拍")}
         onClick={() => step(-1)}
-        className="flex w-8 shrink-0 items-center justify-center text-neutral-500 transition-colors hover:text-white"
+        className="flex w-8 shrink-0 items-center justify-center text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
       </button>
@@ -98,14 +100,14 @@ function BeatTimeInput({
         }}
         aria-label={localizedLabel}
         placeholder="1-1"
-        className="min-w-0 flex-1 cursor-text appearance-none border-x border-white/10 bg-transparent px-1 text-center text-sm tabular-nums text-white outline-none hover:bg-transparent"
+        className="min-w-0 flex-1 cursor-text appearance-none border-x border-dm-border bg-transparent px-1 text-center text-dm-body tabular-nums text-dm-accent outline-none hover:bg-transparent"
       />
       <button
         type="button"
         aria-label={`${localizedLabel} — ${t("延后一拍")}`}
         data-tooltip={t("延后一拍")}
         onClick={() => step(1)}
-        className="flex w-8 shrink-0 items-center justify-center text-neutral-500 transition-colors hover:text-white"
+        className="flex w-8 shrink-0 items-center justify-center text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
       >
         <ChevronRight className="h-3.5 w-3.5" />
       </button>
@@ -142,10 +144,10 @@ function FormationKeyframeThumbnail({
       aria-label={editLabel}
       data-formation-thumbnail={label}
       className={cn(
-        "relative z-10 h-14 w-24 shrink-0 overflow-hidden rounded-lg border bg-neutral-900 transition-colors",
+        "relative z-10 h-14 w-24 shrink-0 overflow-hidden rounded-lg border bg-dm-stage transition-colors",
         selected
-          ? "border-blue-400 ring-1 ring-blue-400/40"
-          : "border-white/10 hover:border-white/25",
+          ? "border-dm-accent ring-1 ring-dm-accent/40"
+          : "border-dm-border hover:border-dm-accent",
       )}
     >
       <FormationStageEditor
@@ -155,7 +157,7 @@ function FormationKeyframeThumbnail({
         framed={false}
         onChange={() => undefined}
       />
-      <span className="absolute bottom-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] text-white">
+      <span className="absolute bottom-0 left-0 rounded bg-dm-toolbar px-1 text-dm-body text-dm-primary">
         {localizedLabel}
       </span>
     </button>
@@ -193,17 +195,18 @@ export function FormationSidebar({
 }) {
   const { language, t } = useLanguage();
   return (
-    <aside
-      className={cn(
-        "flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950",
-        language === "en"
-          ? "w-[clamp(350px,30vw,420px)]"
-          : "w-[clamp(310px,28vw,380px)]",
-      )}
+    <ResizableSidePane
+      collapsible={false}
+      minWidth={310}
+      defaultWidth={language === "en"
+          ? "clamp(350px,30vw,420px)"
+          : "clamp(310px,28vw,380px)"}
     >
+      {() => (
+      <>
       <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-4">
-        <h2 className="text-base font-semibold text-white">{t("走位变化")}</h2>
-        <span className="text-xs tabular-nums text-neutral-600">
+        <h2 className="text-dm-title text-dm-primary">{t("走位变化")}</h2>
+        <span className="text-dm-body tabular-nums text-dm-secondary">
           {changes.length}
         </span>
       </div>
@@ -211,8 +214,8 @@ export function FormationSidebar({
       <div className="scrollbar-thin flex-1 space-y-3 overflow-y-auto px-3 pb-3 pt-1">
         {changes.length === 0 && (
           <div className="flex h-full min-h-48 flex-col items-center justify-center px-6 text-center">
-            <p className="text-sm font-medium text-neutral-400">{t("暂无走位变化")}</p>
-            <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+            <p className="text-dm-body font-medium text-dm-primary">{t("暂无走位变化")}</p>
+            <p className="mt-1 text-dm-body text-dm-secondary">
               {t("添加后设置目标走位与变化的开始、结束拍子。")}
             </p>
           </div>
@@ -233,10 +236,10 @@ export function FormationSidebar({
             <div
               key={change.id}
               className={cn(
-                "relative rounded-xl border bg-neutral-900/60 p-3 transition-colors",
+                "relative rounded-dm-card border bg-dm-card p-3 transition-colors",
                 sourceSelected || targetSelected
-                  ? "border-[#60a5fa8c]"
-                  : "border-white/[0.05] hover:border-white/[0.12] active:border-white/20",
+                  ? "border-dm-accent"
+                  : "border-dm-border hover:border-dm-accent/50",
               )}
             >
               {index > 0 && (
@@ -245,23 +248,23 @@ export function FormationSidebar({
                   className={cn(
                     "pointer-events-none absolute -top-6 left-[60px] h-[76px] border-l border-dashed",
                     sourceSelected
-                      ? "border-blue-400"
-                      : "border-neutral-600/70",
+                      ? "border-dm-accent"
+                      : "border-dm-secondary/50",
                   )}
                 />
               )}
               <span
                 data-transition-connector
-                className="pointer-events-none absolute left-[60px] top-[108px] z-20 h-5"
+                className="pointer-events-none absolute left-[60px] top-[114px] z-20 h-5"
               >
                 <ArrowDown
                   strokeWidth={2.5}
-                  className="absolute left-0 top-0 h-5 w-4 -translate-x-1/2 text-blue-400"
+                  className="absolute left-0 top-0 h-5 w-4 -translate-x-1/2 text-dm-accent"
                 />
               </span>
 
               <div className="mb-3 flex h-7 items-center justify-between gap-2 pl-[108px]">
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-200">
+                <span className="min-w-0 flex-1 truncate text-dm-item text-dm-primary">
                   {language === "en"
                     ? `Transition ${index + 1}`
                     : `走位变化 ${index + 1}`}
@@ -275,7 +278,7 @@ export function FormationSidebar({
                       : `删除走位变化 ${index + 1}`
                   }
                   onClick={() => onDelete(change.id)}
-                  className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-red-500/15 hover:text-red-300"
+                  className="flex h-7 w-7 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -300,7 +303,7 @@ export function FormationSidebar({
                   }
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="mb-1 block text-[10px] text-neutral-500">
+                  <span className="mb-1 block text-dm-body text-dm-secondary">
                     {t("开始")}
                   </span>
                   <BeatTimeInput
@@ -330,7 +333,7 @@ export function FormationSidebar({
                   }
                 />
                 <div className="min-w-0 flex-1">
-                  <span className="mb-1 block text-[10px] text-neutral-500">
+                  <span className="mb-1 block text-dm-body text-dm-secondary">
                     {t("结束")}
                   </span>
                   <BeatTimeInput
@@ -373,12 +376,14 @@ export function FormationSidebar({
           type="button"
           onClick={onAdd}
           data-tooltip={t("添加走位变化")}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 py-3 text-sm font-medium text-neutral-200 transition-colors hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-dm-border py-3 text-dm-body font-medium text-dm-primary transition-colors hover:bg-dm-hover"
         >
           <Plus className="h-4 w-4" />
           {t("添加走位变化")}
         </button>
       </div>
-    </aside>
+      </>
+      )}
+    </ResizableSidePane>
   );
 }

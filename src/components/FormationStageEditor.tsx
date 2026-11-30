@@ -288,7 +288,7 @@ export function FormationStageEditor({
       className={cn(
         "aspect-video h-full max-h-full w-full touch-none",
         transparentBackground ? "bg-transparent" : "bg-black",
-        framed && "rounded-xl",
+        framed && "rounded-dm-card",
       )}
       aria-label={t("走位舞台")}
     >
@@ -312,8 +312,8 @@ export function FormationStageEditor({
             y2={STAGE_HEIGHT}
             stroke={
               index % 4 === 0
-                ? "rgba(255,255,255,0.1)"
-                : "rgba(255,255,255,0.055)"
+                ? "rgba(211,181,241,0.1)"
+                : "rgba(211,181,241,0.055)"
             }
             strokeWidth="1"
           />
@@ -329,8 +329,8 @@ export function FormationStageEditor({
               y2={index * GRID_STEP_Y * STAGE_HEIGHT}
               stroke={
                 index % 4 === 0
-                  ? "rgba(255,255,255,0.1)"
-                  : "rgba(255,255,255,0.055)"
+                  ? "rgba(211,181,241,0.1)"
+                  : "rgba(211,181,241,0.055)"
               }
               strokeWidth="1"
             />
@@ -341,7 +341,7 @@ export function FormationStageEditor({
         y1="0"
         x2={STAGE_WIDTH / 2}
         y2={STAGE_HEIGHT}
-        stroke="rgba(255,255,255,0.16)"
+        stroke="rgba(211,181,241,0.16)"
         strokeDasharray="10 10"
       />
       <line
@@ -349,7 +349,7 @@ export function FormationStageEditor({
         y1={STAGE_HEIGHT / 2}
         x2={STAGE_WIDTH}
         y2={STAGE_HEIGHT / 2}
-        stroke="rgba(255,255,255,0.16)"
+        stroke="rgba(211,181,241,0.16)"
         strokeDasharray="10 10"
       />
       <g
@@ -367,7 +367,7 @@ export function FormationStageEditor({
         <text
           textAnchor="middle"
           dominantBaseline="central"
-          fill="rgba(255,255,255,0.52)"
+          fill="#AA9DB9"
           fontSize="22"
           fontWeight="500"
         >
@@ -418,7 +418,7 @@ export function FormationStageEditor({
             <circle
               r={MARKER_RADIUS + 8}
               fill="none"
-              stroke="#60a5fa"
+              stroke="#D3B5F1"
               strokeWidth="4"
               strokeDasharray="7 5"
               className="pointer-events-none"
@@ -456,8 +456,8 @@ export function FormationStageEditor({
           height={
             Math.abs(selectionBox.end.y - selectionBox.start.y) * STAGE_HEIGHT
           }
-          fill="rgba(96,165,250,0.12)"
-          stroke="#60a5fa"
+          fill="rgba(211,181,241,0.12)"
+          stroke="#D3B5F1"
           strokeWidth="2"
           strokeDasharray="8 6"
           className="pointer-events-none"

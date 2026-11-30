@@ -992,6 +992,7 @@ export default function HomePage() {
             countPointPosition: "left",
             pulse: false,
             breath: false,
+            breathSize: 100,
           }}
           onClose={closeExport}
         />

@@ -11,7 +11,7 @@ import { ProjectLibrary } from "./ProjectLibrary";
 import { LandingExperience } from "./LandingExperience";
 import { SharedHomeHeadline } from "./SharedHomeHeadline";
 import { SharedModeSelector } from "./SharedModeSelector";
-import { DevToolsButton } from "./DevToolsButton";
+import { LanguageButton } from "./LanguageButton";
 import type { PerformingProject, SavedDanceMeta } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -228,7 +228,7 @@ export function Home({
         onSelect={selectMode}
       />
       <div className="absolute right-6 top-6 z-10">
-        <DevToolsButton />
+        <LanguageButton />
       </div>
       <LandingExperience />
       <section

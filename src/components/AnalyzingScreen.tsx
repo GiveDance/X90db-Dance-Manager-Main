@@ -4,7 +4,7 @@ import { Loader2, Check } from "lucide-react";
 import type { AnalyzeStage } from "@/lib/beatDetection";
 import { cn } from "@/lib/cn";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { DevToolsButton } from "./DevToolsButton";
+import { LanguageButton } from "./LanguageButton";
 
 const STAGES: { key: AnalyzeStage; label: string }[] = [
   { key: "decode", label: "解码音频" },
@@ -26,7 +26,7 @@ export function AnalyzingScreen({ stage, fileName }: AnalyzingScreenProps) {
   return (
     <div className="relative flex h-full w-full items-center justify-center bg-black px-6">
       <div className="absolute right-4 top-4">
-        <DevToolsButton />
+        <LanguageButton />
       </div>
       <div className="w-full max-w-md" role="status" aria-live="polite">
         <div className="mb-8 text-center">

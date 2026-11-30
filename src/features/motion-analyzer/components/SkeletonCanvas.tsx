@@ -22,7 +22,7 @@ interface SkeletonCanvasProps {
 export function SkeletonCanvas({
   landmarks,
   label,
-  color = "#3b82f6",
+  color = "#D3B5F1",
   videoUrl,
   currentTime = 0,
 }: SkeletonCanvasProps) {
@@ -106,12 +106,12 @@ export function SkeletonCanvas({
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <span className="text-xs font-semibold uppercase tracking-wider text-white/30">
+      <span className="text-dm-item text-dm-primary">
         {translateText(label)}
       </span>
       <div
         ref={containerRef}
-        className="relative w-full overflow-hidden rounded-xl border border-white/12 bg-black"
+        className="relative w-full overflow-hidden rounded-dm-card border border-dm-border bg-black"
         style={{ aspectRatio: `${videoDimensions.width} / ${videoDimensions.height * 0.8}` }}
       >
         {videoUrl ? (
@@ -125,8 +125,8 @@ export function SkeletonCanvas({
             className="absolute inset-0 h-full w-full object-contain opacity-65"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#1c1c1c]">
-            <span className="text-sm text-white/20">{t("暂无视频")}</span>
+          <div className="absolute inset-0 flex items-center justify-center bg-dm-stage">
+            <span className="text-dm-body text-dm-secondary">{t("暂无视频")}</span>
           </div>
         )}
         <canvas

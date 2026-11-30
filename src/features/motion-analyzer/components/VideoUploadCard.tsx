@@ -50,7 +50,7 @@ export function VideoUploadCard({
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative flex flex-col rounded-2xl border border-white/12 bg-[#1c1c1c] overflow-hidden"
+        className="relative flex flex-col rounded-dm-card border border-dm-border bg-dm-card overflow-hidden"
       >
         <div className="relative bg-black" style={{ aspectRatio: '16 / 7.2' }}>
           <video
@@ -64,13 +64,13 @@ export function VideoUploadCard({
             }}
           />
           <div className="absolute top-3 left-3">
-            <span className="text-xs font-semibold text-white bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+            <span className="text-dm-body font-medium text-dm-primary bg-dm-toolbar px-3 py-1 rounded-full border border-dm-border">
               {t(label)}
             </span>
           </div>
         </div>
         <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <p className="min-w-0 flex-1 truncate text-sm text-white/60">
+          <p className="min-w-0 flex-1 truncate text-dm-item text-dm-primary" title={video.name}>
             {video.name}
           </p>
           <button
@@ -78,7 +78,7 @@ export function VideoUploadCard({
             aria-label={
               language === "en" ? `Remove ${t(label).toLowerCase()}` : `移除${label}`
             }
-            className="shrink-0 text-xs text-white/30 transition-colors hover:text-red-400"
+            className="shrink-0 rounded-lg px-2 py-1 text-dm-body text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
           >
             {t("移除")}
           </button>
@@ -107,24 +107,24 @@ export function VideoUploadCard({
       aria-label={t(sublabel)}
       className={`
         relative flex flex-col items-center justify-center gap-3
-        rounded-2xl border-2 border-dashed cursor-pointer
-        transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fe2c55]
+        rounded-dm-card border-2 border-dashed cursor-pointer
+        transition-colors duration-200
         ${isDragging
-          ? "border-[#fe2c55]/50 bg-[#fe2c55]/5"
-          : "border-white/15 bg-[#1c1c1c] hover:border-white/25 hover:bg-[#252525]"
+          ? "border-dm-accent bg-dm-selected"
+          : "border-dm-border bg-dm-card hover:border-dm-accent hover:bg-dm-hover"
         }
       `}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10">
-        <svg className="h-6 w-6 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-dm-control">
+        <svg className="h-6 w-6 text-dm-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
         </svg>
       </div>
       <div className="text-center">
-        <p className="text-sm font-medium text-white/90">{t(label)}</p>
-        <p className="text-xs text-white/45 mt-0.5">{t(sublabel)}</p>
+        <p className="text-dm-item text-dm-primary">{t(label)}</p>
+        <p className="text-dm-body text-dm-secondary mt-0.5">{t(sublabel)}</p>
       </div>
-      <p className="text-[11px] text-white/35">{t("拖放文件或点击浏览")}</p>
+      <p className="text-dm-body text-dm-secondary">{t("拖放文件或点击浏览")}</p>
       <input
         ref={inputRef}
         type="file"
