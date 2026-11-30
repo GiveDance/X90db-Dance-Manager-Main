@@ -314,3 +314,13 @@ area and formation toolbar/stage adjusts their height allocation, with a
 adjust the focused horizontal divider. Keep the timeline and transport outside
 this split, and preserve the chosen allocation across viewport changes without
 changing formation data, editing history, playback, or rhythm analysis.
+
+## 14. Integration boundary
+
+Integrate the approved workspace UI with `b0c3ac7` as the functional baseline.
+Retain its landing page, upload dialog, project library, and their visual
+dependencies unchanged. Workspace styling must remain scoped and must not
+restyle these protected screens. Preserve save-before-navigation, recoverable
+save retries, paired practice/performance projects, workspace switching, and
+the approved rhythm-analysis chain. Investigate integration regressions
+against this baseline rather than restoring older application behavior.
