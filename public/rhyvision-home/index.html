@@ -901,7 +901,7 @@
       .story-page .research-journey .journey-grid { padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; gap: 20px; }
     .story-page .research-journey .journey-list-item { padding: 26px; border: 1px solid #dcc6ef20; border-radius: 28px; background: linear-gradient(135deg, #ead7fa0e, #b890d507); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: inset 0 1px 0 #ffffff0a, 0 16px 45px #07030d18; }
     @media (max-width:650px) { .story-page .research-journey .journey-grid { padding: 0; border-radius: 0; } .story-page .research-journey .journey-list-item { padding: 22px; border-radius: 24px; } }
-  
+
     .design-response { margin-top: 36px; }
     .presentation-story .design-response h4 { margin: 0 0 14px; font-size: 22px; line-height: 1.55; font-weight: 500; letter-spacing: -.025em; color: #e5d9ed; }
     @media(max-width:760px) { .design-response { margin-top: 28px; } .presentation-story .design-response h4 { font-size: 20px; } }
@@ -1416,7 +1416,7 @@
     }
     $("#story-sound-on").addEventListener("click", () => setStorySound(false));
     $("#story-sound-off").addEventListener("click", () => setStorySound(true));
-  
+
     // Only these explicit actions cross into the application. Workspaces stay in React.
     const send = (action) => parent.postMessage({type: "rhyvision-home", action, language: homeLanguage}, location.origin);
     $$('[data-go]').forEach(button => button.addEventListener('click', () => send(button.dataset.go)));
