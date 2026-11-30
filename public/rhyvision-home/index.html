@@ -918,7 +918,7 @@
     .hardware-gallery .design-figure figcaption { font-size: 11px; }
     @media(max-width:480px) { .hardware-gallery { gap: 10px; } .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { border-radius: 16px; } }
 </style>
-<style>.projects-entry { pointer-events: auto; margin: 14px auto 0; padding: 9px 18px; border-radius: 999px; border: 1px solid #cab6e537; background: #ffffff04; color: #ded4e9; font-size: 12px; } .projects-entry #projects-count { margin-left: 8px; opacity: .65; }</style></head>
+<style>.projects-entry { box-sizing: border-box; min-height: 0; font-weight: 550; pointer-events: auto; margin: 14px auto 0; padding: 9px 18px; border-radius: 999px; border: 1px solid #cab6e537; background: #ffffff04; color: #ded4e9; font-size: 12px; } .projects-entry #projects-count { margin-left: 8px; opacity: .65; }</style></head>
 <body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h15"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
@@ -1437,7 +1437,18 @@
       syncHomeMotion(); syncBackgroundMusic(); updateProjectsEntry();
     });
     document.addEventListener('visibilitychange', syncHomeMotion);
+    const syncProjectsWidth = () => {
+      const buttons = $$('.hero-actions button');
+      const first = buttons[0].getBoundingClientRect();
+      const last = buttons[buttons.length - 1].getBoundingClientRect();
+      $('#projects-entry').style.width = `${last.right - first.left}px`;
+      $('#projects-entry').style.height = `${first.height}px`;
+    };
+    const actionSizeObserver = new ResizeObserver(syncProjectsWidth);
+    actionSizeObserver.observe($('.hero-actions'));
+    $$('.hero-actions button').forEach(button => actionSizeObserver.observe(button));
     updateProjectsEntry();
+    syncProjectsWidth();
     send('ready');
 </script><script>
     // Original ring-and-dot cursor with spring-based target morphing.
