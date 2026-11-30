@@ -18,6 +18,7 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { ProjectGallery } from "./ProjectGallery";
 import type { LibraryView, ProjectDeletionTarget } from "./visual/libraryNavigation";
 import { pairProjects } from "@/lib/projectLibrary";
+import { isExampleProject } from "@/lib/exampleProject";
 export type { ProjectPair } from "@/lib/projectLibrary";
 
 export interface ProjectLibraryProps {
@@ -124,6 +125,7 @@ export function ProjectLibrary({
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {projects.map(({ id, learning, performing, updatedAt }) => {
+            const example = isExampleProject(learning?.id);
             const preferred =
               mode === "learning"
                 ? learning
@@ -154,6 +156,7 @@ export function ProjectLibrary({
               }
             };
             const deletePreferred = () => {
+              if (example) return;
               if (confirm(language === "en" ? `Delete “${name}” and its saved practice and performance data?` : `删除「${name}」及其已保存的练习和演出数据？`)) {
                 void onDeleteProject({ learningId: learning?.id, performingId: performing?.id });
               }
@@ -199,6 +202,7 @@ export function ProjectLibrary({
                   <p className="truncate text-sm font-medium text-white" title={name}>
                     {name}
                   </p>
+                  {example && <p className="mt-1 text-dm-body text-dm-secondary">{t("内置示例。打开时创建可编辑副本，原版始终保留。")}</p>}
                   <div className="text-ui-secondary mt-1 flex items-center gap-1.5 text-xs">
                     <Clock className="h-3 w-3" />
                     <span>{projectDate(updatedAt, language)}</span>
@@ -226,7 +230,7 @@ export function ProjectLibrary({
                       }
                     >
                       <GraduationCap className="h-3.5 w-3.5" />
-                      {creatingLearningId === performing?.id ? t("创建中…") : t("练习")}
+                      {creatingLearningId === performing?.id ? t("创建中…") : example ? t("复制并练习") : t("练习")}
                     </button>
                     <button
                       type="button"
@@ -250,9 +254,11 @@ export function ProjectLibrary({
                       <Sparkles className="h-3.5 w-3.5" />
                       {creatingPerformanceId === learning?.id
                         ? t("创建中…")
-                        : language === "en"
-                          ? t("演出操作")
-                          : t("演出")}
+                        : example
+                          ? t("复制并创作演出")
+                          : language === "en"
+                            ? t("演出操作")
+                            : t("演出")}
                     </button>
                   </div>
                 </div>
@@ -268,14 +274,14 @@ export function ProjectLibrary({
                       <Download className="h-3.5 w-3.5" />
                     </button>
                   )}
-                  <button
+                  {!example && <button
                     type="button"
                     onClick={deletePreferred}
                     aria-label={language === "en" ? `Delete ${name}` : `删除 ${name}`}
                     className="text-ui-secondary flex h-7 w-7 items-center justify-center rounded-lg bg-black/60 hover:bg-red-500/80 hover:text-white"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  </button>}
                 </div>
               </article>
             );

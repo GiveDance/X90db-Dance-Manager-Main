@@ -14,6 +14,7 @@ import { EditorialProjectCover } from "./visual/EditorialProjectCover";
 import { useCDViewSettings } from "./visual/useCDViewSettings";
 import { CARD_STACK_SPACING, cardStackScale, cardStackTilt } from "./visual/cardStackLayout";
 import { useCardStackWidth } from "./visual/useCardStackWidth";
+import { isExampleProject } from "@/lib/exampleProject";
 
 type ProjectGalleryProps = Omit<ProjectLibraryProps, "dances" | "performingProjects" | "mode" | "view"> & { projects: ProjectPair[] };
 
@@ -23,7 +24,7 @@ function projectName(project: ProjectPair, fallback: string) {
 
 export function ProjectGallery({ projects, loading, onNewProject, previewEnabled = true, libraryView = "cards", onLibraryViewChange, onDeleteProject, ...actions }: ProjectGalleryProps) {
   const copy = useHomeCopy();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
@@ -58,12 +59,13 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
   }
 
   const { learning, performing, updatedAt } = selected;
+  const example = isExampleProject(learning?.id);
   const name = projectName(selected, copy.untitled);
   const duration = learning?.duration ?? performing?.duration ?? 0;
   const bpm = learning?.bpm ?? performing?.bpm;
   const number = String(selectedIndex + 1).padStart(2, "0");
   const deleteProject = async () => {
-    if (busy || !window.confirm(language === "en" ? `Delete “${name}” and its saved practice and performance data? This cannot be undone.` : `删除「${name}」及其已保存的练习和演出数据？此操作无法撤销。`)) return;
+    if (example || busy || !window.confirm(language === "en" ? `Delete “${name}” and its saved practice and performance data? This cannot be undone.` : `删除「${name}」及其已保存的练习和演出数据？此操作无法撤销。`)) return;
     const nextId = projects[selectedIndex + 1]?.id ?? projects[selectedIndex - 1]?.id ?? null;
     setDeleting(true);
     setDeleteFailed(false);
@@ -80,7 +82,7 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
   const utilities = (
     <div className="dm-project-utilities">
       {learning && <button type="button" className="dm-icon-button" disabled={busy} aria-label={copy.export} data-tooltip={copy.export} onClick={() => actions.onExportLearning(learning.id)}><Download aria-hidden="true" /></button>}
-      <button type="button" className="dm-icon-button" disabled={busy} aria-label={deleting ? copy.deleting : copy.deleteProject} data-tooltip={copy.deleteProject} onClick={() => void deleteProject()}>{deleting ? <Loader2 className="dm-spinner" aria-hidden="true" /> : <Trash2 aria-hidden="true" />}</button>
+      {!example && <button type="button" className="dm-icon-button" disabled={busy} aria-label={deleting ? copy.deleting : copy.deleteProject} data-tooltip={copy.deleteProject} onClick={() => void deleteProject()}>{deleting ? <Loader2 className="dm-spinner" aria-hidden="true" /> : <Trash2 aria-hidden="true" />}</button>}
     </div>
   );
 
@@ -92,6 +94,7 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
           <span className="dm-project-number">{number}<small>/ {String(projects.length).padStart(2, "0")}</small></span>
           <span className="dm-caption-rule" />
           <h2 title={name}>{name.replace(/\.(mp4|mov|m4v|webm|avi|mkv)$/i, "")}</h2>
+          {example && <p className="text-dm-body text-dm-secondary">{t("内置示例。打开时创建可编辑副本，原版始终保留。")}</p>}
           <p className="dm-project-metadata">{bpm != null && <span>{Math.round(bpm)} BPM</span>}{duration > 0 && <span>{formatTime(duration)}</span>}</p>
           <p className="dm-project-date">{copy.updated} {new Date(updatedAt).toLocaleDateString(language, { year: "numeric", month: "short", day: "numeric" })}</p>
         </div>
@@ -174,11 +177,11 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
           {libraryView === "cd" && utilities}
           <BrandButton variant="primary" disabled={busy} onClick={() => learning ? actions.onOpenLearning(learning.id) : performing && actions.onCreateLearning(performing.id)}>
             {actions.openingLearningId || actions.creatingLearningId ? <Loader2 className="dm-spinner" aria-hidden="true" /> : <Eye aria-hidden="true" />}
-            {actions.creatingLearningId ? copy.creating : actions.openingLearningId ? copy.opening : copy.practice}
+            {actions.creatingLearningId ? copy.creating : actions.openingLearningId ? copy.opening : example ? t("复制并练习") : copy.practice}
           </BrandButton>
           <BrandButton disabled={busy} onClick={() => performing ? actions.onOpenPerforming(performing.id) : learning && actions.onCreatePerformance(learning.id)}>
             {actions.openingPerformingId || actions.creatingPerformanceId ? <Loader2 className="dm-spinner" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
-            {actions.creatingPerformanceId ? copy.creating : actions.openingPerformingId ? copy.opening : copy.editPerformance}
+            {actions.creatingPerformanceId ? copy.creating : actions.openingPerformingId ? copy.opening : example ? t("复制并创作演出") : copy.editPerformance}
           </BrandButton>
           {libraryView === "cards" && utilities}
         </div>

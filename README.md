@@ -27,6 +27,28 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Built-in example
+
+My Projects always includes **Pink Venom · Example**, independent of browser
+storage and hostname/port. It contains Charlotte's supplied original video,
+seven formation changes, four sections, one movement cue, and the saved rhythm
+analysis. The source metadata is preserved in `src/data/examples/pink-venom.json`;
+the matching 20.8 MB video is in `public/examples/pink-venom.mp4`.
+These assets are included in the static export and its offline cache.
+
+**Copy and practice** saves a new editable practice project before opening it.
+**Copy and create performance** first saves an editable practice copy, then links
+the new performance project to that copy. Each copy has a new identity and is
+saved normally; the example cannot be edited, deleted, or paired with a user's
+performance project. Clearing site data removes user projects but not the bundled
+example. Existing projects, media, and parsed rhythm data are not overwritten or
+reanalyzed when copying. Offline access requires a completed offline installation;
+the example remains recoverable from the repository if browser caches are cleared.
+
+The supplied source media and formation data are distributed with this repository,
+not uploaded by the app. Repository access and the source media's existing usage
+rights still apply.
+
 ### Preview updates
 
 After rebuilding the static preview, reload it on the same hostname and port to

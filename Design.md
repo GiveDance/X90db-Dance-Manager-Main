@@ -177,6 +177,17 @@ Do not claim all existing media/display colors have passed from the token table
 alone. Validation must cover real workflows, states, overflow, and responsive
 fit, as well as lint, types, and build; never claim unperformed checks.
 
+### Audio analysis screen
+
+The analysis screen uses the shared workspace font, app surface, title/body roles,
+and lavender active-step treatment. Completed steps retain the existing green
+checkmark semantics; loading and completion colors are implementation choices,
+not newly verified Figma states. Pending steps use secondary ink and numbered
+badges. The language control inherits workspace styling and keyboard focus.
+Long filenames wrap, short viewports scroll, and reduced motion disables spinner
+rotation while retaining the current-step cue. Stage order, messages, and analyzer
+behavior remain unchanged; no estimated percentage or synthetic progress is added.
+
 ## 8. User-directed practice refinements (2026-11-29)
 
 - Remove the eight-count list/grid switching row; retain the eight-count list.

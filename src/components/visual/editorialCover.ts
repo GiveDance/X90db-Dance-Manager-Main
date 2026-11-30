@@ -1,4 +1,4 @@
-import { getDanceBlob } from "@/lib/danceStore";
+import { getProjectVideo } from "@/lib/projectMedia";
 import { getPerformingProjectMedia } from "@/lib/performingStore";
 
 export const COVER_SIZE = 768;
@@ -225,7 +225,7 @@ export function composeEditorialCover(image: CanvasImageSource, imageWidth: numb
 
 async function buildEditorialCover(source: EditorialCoverSource): Promise<EditorialCoverResult | null> {
   let media: Blob | null = null;
-  if (source.learningId) media = await getDanceBlob(source.learningId).catch(() => null);
+  if (source.learningId) media = await getProjectVideo(source.learningId).catch(() => null);
   if (!media && source.performingId) media = await getPerformingProjectMedia(source.performingId).catch(() => null);
   if (!media) return null;
   const video = document.createElement("video");
