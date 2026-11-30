@@ -180,7 +180,7 @@ export function TimelineNavigationControls({
     <div
       data-timeline-navigation
       className={cn(
-        "mt-2 flex h-8 items-center overflow-hidden rounded-lg bg-white/[0.045]",
+        "mt-2 flex h-8 items-center overflow-hidden rounded-lg bg-dm-control",
         className,
       )}
     >
@@ -191,11 +191,11 @@ export function TimelineNavigationControls({
           aria-label={t("缩小时间线")}
           data-tooltip={t("缩小时间线")}
           onClick={() => changeZoom(-1)}
-          className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15 disabled:cursor-not-allowed disabled:opacity-25"
+          className="flex h-7 w-7 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary active:bg-dm-control disabled:cursor-not-allowed disabled:opacity-25"
         >
           <ZoomOut className="h-3.5 w-3.5" strokeWidth={1.75} />
         </button>
-        <span className="w-11 text-center text-[11px] font-medium tabular-nums text-neutral-300">
+        <span className="w-11 text-center text-dm-body font-medium tabular-nums text-dm-primary">
           {Math.round(zoom * 100)}%
         </span>
         <button
@@ -204,12 +204,12 @@ export function TimelineNavigationControls({
           aria-label={t("放大时间线")}
           data-tooltip={t("放大时间线")}
           onClick={() => changeZoom(1)}
-          className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-white/10 hover:text-white active:bg-white/15 disabled:cursor-not-allowed disabled:opacity-25"
+          className="flex h-7 w-7 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary active:bg-dm-control disabled:cursor-not-allowed disabled:opacity-25"
         >
           <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.75} />
         </button>
       </div>
-      <span className="h-4 w-px shrink-0 bg-white/10" />
+      <span className="h-4 w-px shrink-0 bg-dm-control" />
       <div className="flex h-full min-w-0 flex-1 items-center px-3">
         <div
           ref={scrollbarRef}
@@ -231,13 +231,13 @@ export function TimelineNavigationControls({
               : "cursor-default",
           )}
         >
-          <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/[0.08]" />
+          <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-dm-control" />
           <span
             className={cn(
               "absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full transition-colors",
               scrollMetrics.visibleRatio < 1
-                ? "bg-neutral-600 hover:bg-neutral-500"
-                : "bg-neutral-800",
+                ? "bg-dm-control hover:bg-neutral-500"
+                : "bg-dm-control",
             )}
             style={{
               left: `${scrollMetrics.position * (1 - scrollMetrics.visibleRatio) * 100}%`,

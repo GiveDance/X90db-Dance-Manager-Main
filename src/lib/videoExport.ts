@@ -7,6 +7,8 @@ import type {
   MarkerColor,
 } from "./types";
 import { formatTime } from "./format";
+import { beatPulseAppearance } from "./beatPulse";
+import { drawBeatBreathGlow } from "./beatBreath";
 import { FORMATION_COLORS, formationAtTime } from "./formations";
 import {
   hasMusicStarted,
@@ -471,7 +473,7 @@ function drawCountTiles(
   ctx.restore();
 }
 
-/** 边缘脉冲：四边发光，第 1 拍紫色更强，其余蓝色。 */
+/** 边缘脉冲：四边紫色发光，第 1 拍颜色更重、扩散更大。 */
 function drawBeatPulse(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -485,18 +487,12 @@ function drawBeatPulse(
   const b = beatInfo(t, bpm, offset, beats);
   if (!b) return;
   const musicStarted = hasMusicStarted(t, musicStart);
-  const i = Math.max(0, 1 - b.phase);
-  const intensity = i * i;
-  const alpha = musicStarted
-    ? (b.isDownbeat ? 0.9 : 0.55) * intensity
-    : (b.isDownbeat ? 0.65 : 0.42) * intensity;
+  const { color, alpha, edgeFraction } = beatPulseAppearance(
+    b.phase, b.isDownbeat, musicStarted,
+  );
   if (alpha <= 0.01) return;
-  const c = musicStarted
-    ? b.isDownbeat
-      ? "168,85,247"
-      : "59,130,246"
-    : "82,82,91";
-  const th = (b?.isDownbeat ? 0.18 : 0.12) * Math.min(w, h);
+  const c = musicStarted ? color : "82,82,91";
+  const th = edgeFraction * Math.min(w, h);
   const mk = (x0: number, y0: number, x1: number, y1: number) => {
     const g = ctx.createLinearGradient(x0, y0, x1, y1);
     g.addColorStop(0, `rgba(${c},${alpha})`);
@@ -515,7 +511,7 @@ function drawBeatPulse(
   ctx.restore();
 }
 
-/** 呼吸灯：顶部居中蓝色光球 + 四角星，第 1 拍扩散更大。 */
+/** 呼吸灯：顶部居中渐变光球，与播放器共用呼吸和首拍扩散参数。 */
 function drawBeatBreath(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -525,56 +521,15 @@ function drawBeatBreath(
   offset: number,
   musicStart: number | null,
   beats?: number[],
+  sizePercent = 100,
 ) {
   const b = beatInfo(t, bpm, offset, beats);
   if (!b) return;
-  const musicStarted = hasMusicStarted(t, musicStart);
-  const intensity = Math.max(0, 1 - b.phase);
-  const base = b.isDownbeat ? 0.72 : 0.46;
-  const amp = b.isDownbeat ? 1.05 : 0.3;
-  const scale = base + amp * intensity;
-  const opacity = (b.isDownbeat ? 0.5 : 0.4) + 0.5 * intensity;
-  const R0 = h * 0.15;
-  const R = R0 * scale;
-  const cx = w / 2;
-  const cy = h * 0.05 + R0;
-
-  ctx.save();
-  ctx.globalAlpha = opacity;
-  const bloom = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-  bloom.addColorStop(0, musicStarted ? "rgba(255,255,255,0.95)" : "rgba(229,229,229,0.7)");
-  bloom.addColorStop(0.25, musicStarted ? "rgba(186,230,253,0.8)" : "rgba(163,163,163,0.55)");
-  bloom.addColorStop(0.55, musicStarted ? "rgba(96,165,250,0.45)" : "rgba(115,115,115,0.35)");
-  bloom.addColorStop(1, musicStarted ? "rgba(59,130,246,0)" : "rgba(82,82,82,0)");
-  ctx.fillStyle = bloom;
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.fill();
-
-  const pts: [number, number][] = [
-    [0, -0.92], [0.06, -0.06], [0.92, 0], [0.06, 0.06],
-    [0, 0.92], [-0.06, 0.06], [-0.92, 0], [-0.06, -0.06],
-  ];
-  const star = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-  star.addColorStop(0, musicStarted ? "rgba(255,255,255,1)" : "rgba(229,229,229,0.8)");
-  star.addColorStop(0.45, musicStarted ? "rgba(147,197,253,1)" : "rgba(163,163,163,0.65)");
-  star.addColorStop(1, musicStarted ? "rgba(59,130,246,0.15)" : "rgba(82,82,82,0.15)");
-  ctx.fillStyle = star;
-  ctx.beginPath();
-  pts.forEach(([ox, oy], idx) => {
-    const x = cx + ox * R;
-    const y = cy + oy * R;
-    if (idx === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.arc(cx, cy, R * 0.13, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+  drawBeatBreathGlow(
+    ctx, w, h, b.phase, b.isDownbeat, hasMusicStarted(t, musicStart),
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    sizePercent,
+  );
 }
 
 /** 5-6-7-8 count-in anchored to the same detected music-start transition as the player. */
@@ -1128,6 +1083,7 @@ export async function exportVideoWithOverlays(params: ExportParams): Promise<Exp
         offset,
         musicStart,
         beats,
+        vizConfig.breathSize,
       );
       ctx.restore();
     }

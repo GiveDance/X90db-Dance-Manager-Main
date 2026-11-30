@@ -66,7 +66,7 @@ export function StageInspector() {
                 template.id,
               );
             }}
-            className="cursor-grab overflow-hidden rounded-lg border border-white/[0.07] bg-white/[0.025] text-left transition-colors hover:border-dm-accent/40 active:cursor-grabbing active:border-dm-accent/55"
+            className="cursor-grab overflow-hidden rounded-dm-card border border-dm-border bg-dm-card text-left transition-colors active:cursor-grabbing"
           >
             <span
               className={`relative flex aspect-video items-center justify-center overflow-hidden ${template.preview}`}
@@ -82,14 +82,14 @@ export function StageInspector() {
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               ) : (
-                <Sparkles className="h-5 w-5 text-white/35" />
+                <Sparkles className="h-5 w-5 text-dm-primary" />
               )}
             </span>
-            <span className="block px-2.5 py-2.5">
-              <strong className="block truncate text-[11px] font-medium text-neutral-200">
+            <span className="block p-4">
+              <strong className="block text-dm-item text-dm-primary">
                 {translateText(template.name)}
               </strong>
-              <span className="mt-0.5 block text-[9px] leading-3 text-neutral-500">
+              <span className="mt-1 block text-dm-body text-dm-accent">
                 {translateText(template.description)}
               </span>
             </span>

@@ -53,12 +53,14 @@ import {
   type TimelineTrack,
 } from "./CompositionTimeline";
 import { FormationControls } from "./Controls";
+import { LanguageButton } from "./LanguageButton";
 import { useHomeCopy } from "./visual/useHomeCopy";
 import { OverlayInspector } from "./OverlayInspector";
 import { PerformingExportDialog } from "./PerformingExportDialog";
 import { PerformerSignalRenderer } from "./PerformerSignalRenderer";
 import { PerformanceStageRenderer } from "./PerformanceStageRenderer";
 import { StageInspector } from "./StageInspector";
+import { ResizableSidePane } from "./ResizableSidePane";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 type LibraryTab = "clips" | "generated";
@@ -303,7 +305,6 @@ export function PerformingWorkspace({
       ),
     [clips],
   );
-  const selectedClip = layout.find((clip) => clip.id === selectedId) ?? null;
   const activeClip = clipAtTimelineTime(layout, state.currentTime);
   const activeGeneratedClip =
     activeClip?.kind === "generated" ? activeClip : null;
@@ -807,8 +808,8 @@ export function PerformingWorkspace({
   }, [mediaAspectRatio]);
 
   return (
-    <div className="dm-editor-shell dm-performance-editor flex h-full w-full flex-col bg-black" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
-      <header className="dm-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
+    <div className="dm-workspace dm-performing flex h-full w-full flex-col bg-dm-app" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
+      <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-2 border-b border-dm-border bg-dm-toolbar px-4 py-2">
         <button
           type="button"
           disabled={switchingWorkspace}
@@ -817,13 +818,13 @@ export function PerformingWorkspace({
             actions.pause();
             onBack();
           }}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("返回")}
         </button>
         <span
-          className="min-w-24 flex-1 truncate text-xs text-neutral-500"
+          className="min-w-24 flex-1 truncate text-dm-body text-dm-secondary"
           title={project.name}
         >
           {project.name}
@@ -835,7 +836,7 @@ export function PerformingWorkspace({
             actions.pause();
             onPractice();
           }}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover"
         >
           {switchingWorkspace ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Eye className="h-3.5 w-3.5" aria-hidden="true" />}
           {copy.practice}
@@ -847,15 +848,16 @@ export function PerformingWorkspace({
             setExportOpen(true);
           }}
           title={t("导出视频")}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
         >
           <Download className="h-3.5 w-3.5" />
           {t("导出")}
         </button>
+        <LanguageButton />
       </header>
-      {workspaceError && <p role="alert" className="shrink-0 bg-red-950/40 px-4 py-2 text-xs text-red-200">{translateText(workspaceError)}</p>}
+      {workspaceError && <p role="alert" className="shrink-0 bg-dm-error/10 px-4 py-2 text-dm-body text-dm-error">{translateText(workspaceError)}</p>}
 
-      <div className="flex min-h-0 flex-1">
+      <div className="dm-performing-body flex min-h-0 flex-1">
         <div className="relative flex min-w-0 flex-1 flex-col">
         <div
           ref={stageAreaRef}
@@ -902,7 +904,7 @@ export function PerformingWorkspace({
           )}
           {displayedVideoClip && !activeClipUrl && (
             <div
-              className="relative z-[1] text-sm text-neutral-600"
+              className="relative z-[1] text-dm-body text-dm-secondary"
               role="status"
               aria-live="polite"
             >
@@ -950,17 +952,17 @@ export function PerformingWorkspace({
           </div>
         </div>
 
-        <div className="shrink-0 bg-neutral-950 px-3 pb-0">
+        <div className="shrink-0 bg-dm-panel px-3 pb-0">
           <div className="flex items-center justify-between py-4 pl-2 pr-3">
-            <span className="text-xs font-medium text-neutral-300">
+            <span className="text-dm-title text-dm-primary">
               {t("合成时间线")}
             </span>
             <div className="relative flex items-center gap-2">
               <span className="flex items-baseline gap-1.5">
-                <span className="text-[10px] text-neutral-600">
+                <span className="text-dm-body text-dm-secondary">
                   {t("当前拍")}
                 </span>
-                <span className="text-xs font-medium tabular-nums text-neutral-300">
+                <span className="text-dm-body font-medium tabular-nums text-dm-primary">
                   {currentBeatLabel}
                 </span>
               </span>
@@ -972,8 +974,8 @@ export function PerformingWorkspace({
                 onClick={() => setCalibrationOpen((open) => !open)}
                 className={`flex h-6 w-6 items-center justify-center rounded-md transition-colors ${
                   calibrationOpen
-                    ? "bg-dm-accent/20 text-dm-accent"
-                    : "bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-neutral-200"
+                    ? "bg-dm-toggle text-dm-accent"
+                    : "bg-dm-control text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
                 }`}
               >
                 <Crosshair className="h-3.5 w-3.5" />
@@ -1033,7 +1035,7 @@ export function PerformingWorkspace({
         </div>
 
         <FormationControls
-          className="bg-neutral-950"
+          className="bg-dm-panel"
           isPlaying={state.isPlaying}
           currentTime={state.currentTime}
           duration={state.duration}
@@ -1054,16 +1056,13 @@ export function PerformingWorkspace({
         />
       </div>
 
-      <aside
-        className={`dm-panel flex h-full shrink-0 flex-col border-l border-white/5 bg-neutral-950 ${
-          language === "en"
-            ? "w-[clamp(340px,30vw,420px)]"
-            : "w-[clamp(300px,28vw,380px)]"
-        }`}
-      >
-        <section className="flex min-h-0 flex-[3] flex-col border-b border-white/5">
-          <div className="shrink-0 p-5">
-            <p className="text-xs font-medium text-neutral-300">
+      <ResizableSidePane>
+        {(toggleButton) => (
+        <>
+        <section className="flex min-h-0 flex-[3] flex-col border-b border-dm-border">
+          <div className="flex shrink-0 items-center gap-2 px-3 py-4">
+            {toggleButton}
+            <p className="text-dm-title text-dm-primary">
               {t("素材设置")}
             </p>
           </div>
@@ -1073,37 +1072,41 @@ export function PerformingWorkspace({
                 settings={stageSettings}
                 onChange={updateStage}
               />
-            ) : selectedClip ? (
-              <div className="px-3 pb-3 pt-0">
-                <ClipInspector
-                  clip={selectedClip}
-                  onChange={updateClip}
-                  onDelete={removeClip}
-                />
+            ) : null}
+            {layout.length > 0 ? (
+              <div className="space-y-3 px-3 pb-3 pt-0">
+                {layout.map((clip, index) => (
+                  <ClipInspector
+                    key={clip.id}
+                    clip={clip}
+                    previousEnd={layout[index - 1]?.timelineEnd ?? 0}
+                    nextStart={layout[index + 1]?.timelineStart ?? state.duration}
+                    onChange={updateClip}
+                    onChangeRange={changeClipRange}
+                    onDelete={removeClip}
+                  />
+                ))}
               </div>
-            ) : (
+            ) : selectedId !== OVERLAY_MATERIAL_ID ? (
               <div className="flex h-full min-h-32 flex-col items-center justify-center px-5 text-center">
-                <p className="text-xs text-neutral-500">
-                  {t("请在时间线中选择一个素材")}
-                </p>
-                <p className="mt-2 max-w-64 text-[11px] leading-5 text-neutral-600">
-                  {t("素材的时间、速度与播放设置会显示在这里")}
+                <p className="text-dm-body text-dm-secondary">
+                  {t("拖拽素材到合成时间线")}
                 </p>
               </div>
-            )}
+            ) : null}
           </div>
         </section>
 
         <section className="flex min-h-0 flex-[2] flex-col">
-          <div className="shrink-0 p-5">
-            <p className="text-xs font-medium text-neutral-300">
+          <div className="shrink-0 p-4">
+            <p className="text-dm-title text-dm-primary">
               {t("素材库")}
             </p>
           </div>
           <div
             role="tablist"
             aria-label={t("素材库")}
-            className="dm-segmented mx-3 grid shrink-0 grid-cols-2 rounded-lg bg-neutral-900 p-0.5 text-sm"
+            className="dm-segmented mx-3 shrink-0 [&>button]:flex-1"
           >
             {([
               ["generated", "生成素材", Sparkles],
@@ -1134,12 +1137,10 @@ export function PerformingWorkspace({
                   setClipDropActive(false);
                   void addClipFiles(event.dataTransfer.files);
                 }}
-                className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-xs transition-colors ${
+                className={`flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-dm-body transition-colors ${
                   libraryTab === id
-                    ? id === "clips"
-                      ? "bg-dm-accent text-dm-on-accent"
-                      : "bg-dm-accent text-dm-on-accent"
-                    : "text-neutral-400 hover:text-white"
+                    ? "bg-dm-accent text-dm-on-accent"
+                    : "text-dm-secondary hover:text-dm-primary"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -1156,7 +1157,7 @@ export function PerformingWorkspace({
             {libraryTab === "clips" ? (
               <div
                 className={`min-h-full px-3 pb-3 transition-colors ${
-                  clipDropActive ? "bg-dm-accent/[0.04]" : ""
+                  clipDropActive ? "bg-dm-toggle" : ""
                 }`}
                 onDragEnter={(event) => {
                   if (!event.dataTransfer.types.includes("Files")) return;
@@ -1196,10 +1197,10 @@ export function PerformingWorkspace({
               type="button"
               onClick={() => clipInputRef.current?.click()}
               disabled={addingClips}
-              className={`flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-[11px] text-dm-accent transition-colors disabled:opacity-40 ${
+              className={`flex w-full items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-dm-body text-dm-accent transition-colors disabled:opacity-40 ${
                 clipDropActive
-                  ? "border-dm-accent/70 bg-dm-accent/15"
-                  : "border-dm-accent/25 bg-dm-accent/5 hover:border-dm-accent/50 hover:bg-dm-accent/10"
+                  ? "border-dm-accent bg-dm-toggle"
+                  : "border-dm-accent/50 bg-dm-card hover:border-dm-accent hover:bg-dm-hover"
               }`}
             >
               {clipDropActive ? (
@@ -1216,7 +1217,7 @@ export function PerformingWorkspace({
             {clipError && (
               <p
                 role="alert"
-                className="mt-2 text-[11px] leading-5 text-red-300/80"
+                className="mt-2 text-dm-body leading-[22px] text-dm-error"
               >
                 {translateText(clipError)}
               </p>
@@ -1252,10 +1253,10 @@ export function PerformingWorkspace({
                       setSelectedId(clip.id);
                       actions.seek(placed.timelineStart);
                     }}
-                    className={`flex w-full cursor-grab items-center gap-3 rounded-lg border p-2 text-left transition-colors active:cursor-grabbing ${
+                    className={`flex w-full cursor-grab items-center gap-3 rounded-dm-card border p-4 text-left transition-colors active:cursor-grabbing ${
                       selectedId === clip.id && placed
-                        ? "border-dm-accent/40 bg-dm-accent/10"
-                        : "border-white/[0.07] bg-black/30 hover:border-white/15 hover:bg-white/[0.035] active:border-white/25"
+                        ? "border-dm-accent bg-dm-selected"
+                        : "border-dm-border bg-dm-card"
                     }`}
                   >
                     <span className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-md bg-black">
@@ -1281,21 +1282,21 @@ export function PerformingWorkspace({
                         />
                       ) : (
                         <span className="flex h-full w-full items-center justify-center">
-                          <Clapperboard className="h-4 w-4 text-neutral-700" />
+                          <Clapperboard className="h-4 w-4 text-dm-secondary" />
                         </span>
                       )}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span
-                        className="block truncate text-[11px] font-medium text-neutral-300"
+                        className="block truncate text-dm-item text-dm-primary"
                         title={clip.name}
                       >
                         {clip.name}
                       </span>
-                      <span className="mt-1 flex items-center gap-2 text-[10px] tabular-nums text-neutral-600">
+                      <span className="mt-1 flex items-center gap-2 text-dm-body tabular-nums text-dm-secondary">
                         <span>{formatTime(clip.sourceDuration)}</span>
                         {instanceCount > 0 && (
-                          <span className="rounded bg-dm-accent/10 px-1.5 py-0.5 text-dm-accent">
+                          <span className="rounded bg-dm-toggle px-1.5 py-0.5 text-dm-accent">
                             {t("时间线 ×")}{instanceCount}
                           </span>
                         )}
@@ -1313,7 +1314,9 @@ export function PerformingWorkspace({
             ) : null}
           </div>
         </section>
-      </aside>
+        </>
+        )}
+      </ResizableSidePane>
       </div>
       {exportOpen && (
         <PerformingExportDialog

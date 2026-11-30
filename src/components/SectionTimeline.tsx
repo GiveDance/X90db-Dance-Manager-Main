@@ -226,11 +226,11 @@ export function SectionTimeline({
     );
 
   return (
-    <div className="select-none bg-neutral-950 px-5 pb-0 pt-3">
+    <div className="select-none bg-dm-panel px-5 pb-0 pt-3">
       {loopName && (
         <div className="mb-1.5 flex items-center">
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1 rounded-md bg-dm-accent/20 px-2 py-0.5 text-xs text-dm-accent">
+            <span className="flex items-center gap-1 rounded-md bg-dm-toggle px-2 py-0.5 text-dm-body text-dm-accent">
               <Repeat className="h-3 w-3" />
               {t("循环:")} {loopName}
               <button
@@ -238,7 +238,7 @@ export function SectionTimeline({
                 onClick={onStopLoop}
                 data-tooltip={t("取消循环")}
                 aria-label={t("取消循环")}
-                className="ml-0.5 hover:text-white"
+                className="ml-0.5 hover:text-dm-primary"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -258,7 +258,7 @@ export function SectionTimeline({
           style={{ width: `${zoom * 100}%` }}
         >
           {/* 刻度 */}
-          <div className="relative h-4 text-[10px] text-neutral-500">
+          <div className="relative h-[18px] text-dm-micro text-dm-secondary">
         {ticks.map((t, index) => (
           <span
             key={t}
@@ -290,7 +290,7 @@ export function SectionTimeline({
               createRef.current = null;
               setCreating(null);
             }}
-            className="relative h-12 w-full cursor-pointer overflow-hidden rounded-lg border border-white/[0.07] bg-neutral-950"
+            className="relative h-12 w-full cursor-pointer overflow-hidden rounded-lg border border-dm-border bg-dm-panel"
           >
         <div className="pointer-events-none absolute inset-0">
           {beatGuides.map((beat, index) => (
@@ -299,12 +299,12 @@ export function SectionTimeline({
               className={cn(
                 "absolute bottom-0 top-0 w-px",
                 beat.primary
-                  ? "bg-dm-accent/20"
+                  ? "bg-dm-accent/40"
                   : beat.secondary
                     ? shouldCondenseTimelineBeats(beat.beatCount, zoom)
-                      ? "bg-white/[0.04]"
-                      : "bg-white/[0.10]"
-                    : "bg-white/[0.04]",
+                      ? "bg-dm-control"
+                      : "bg-dm-control"
+                    : "bg-dm-control",
               )}
               style={{ left: `${pct(beat.time)}%` }}
             />
@@ -312,7 +312,7 @@ export function SectionTimeline({
           {beatGuides.filter((beat) => beat.primary).map((beat, index) => (
             <span
               key={`dot-${beat.time}-${index}`}
-              className="absolute bottom-0 h-[3px] w-1.5 -translate-x-1/2 rounded-t-full bg-dm-accent/55"
+              className="absolute bottom-0 h-[3px] w-1.5 -translate-x-1/2 rounded-t-full bg-dm-toggle"
               style={{ left: `${pct(beat.time)}%` }}
             />
           ))}
@@ -348,10 +348,10 @@ export function SectionTimeline({
               className={cn(
                 "group absolute bottom-1 top-1 flex min-w-8 cursor-grab items-center overflow-hidden rounded-md border py-0 pl-4 pr-3 transition-colors active:cursor-grabbing",
                 looping
-                  ? "dm-timeline-selected"
+                  ? "dm-clip-selected border-dm-accent text-dm-primary"
                   : active
-                    ? "dm-timeline-active"
-                    : "dm-timeline-clip",
+                    ? "border-dm-accent bg-dm-toggle text-dm-accent"
+                    : "border-dm-border bg-dm-toggle text-dm-accent",
                 draggingIndex === i && "z-20 opacity-80 shadow-xl",
               )}
               style={{
@@ -372,9 +372,9 @@ export function SectionTimeline({
                 }
                 onPointerDown={(event) => startResize(event, i, "left")}
                 onClick={(e) => e.stopPropagation()}
-                className="absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize dm-timeline-handle"
+                className="absolute inset-y-0 left-0 z-10 w-2 cursor-ew-resize bg-dm-control hover:bg-dm-hover"
               />
-              <p className="w-full truncate text-left text-[11px] font-medium">
+              <p className="w-full truncate text-left text-dm-body font-medium">
                 {displayName}
               </p>
               <button
@@ -386,7 +386,7 @@ export function SectionTimeline({
                 }
                 onPointerDown={(event) => startResize(event, i, "right")}
                 onClick={(e) => e.stopPropagation()}
-                className="absolute inset-y-0 right-0 w-2 cursor-ew-resize dm-timeline-handle"
+                className="absolute inset-y-0 right-0 w-2 cursor-ew-resize bg-dm-control hover:bg-dm-hover"
               />
             </div>
           );
@@ -395,7 +395,7 @@ export function SectionTimeline({
         {/* 框选预览 */}
         {creating && Math.abs(creating.curT - creating.startT) > 0.4 && (
           <div
-            className="pointer-events-none absolute bottom-1 top-1 rounded-md border dm-timeline-preview"
+            className="pointer-events-none absolute bottom-1 top-1 rounded-md border border-dm-accent bg-dm-toggle"
             style={{
               left: `${pct(Math.min(creating.startT, creating.curT))}%`,
               width: `${Math.abs(pct(creating.curT) - pct(creating.startT))}%`,
@@ -420,7 +420,7 @@ export function SectionTimeline({
               className="absolute bottom-0 top-0 z-10 w-4 -translate-x-1/2 cursor-ew-resize touch-none"
               style={{ left: `${pct(currentTime)}%` }}
             >
-              <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(255,255,255,.7)]" />
+              <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-dm-accent shadow-[0_0_8px_rgba(255,255,255,.7)]" />
             </div>
           </div>
         </div>

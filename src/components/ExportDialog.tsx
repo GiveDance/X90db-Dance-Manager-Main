@@ -80,7 +80,7 @@ function FormationPlacementPreview({
 }) {
   const { t, translateText } = useLanguage();
   const videoClass = cn(
-    "absolute flex items-center justify-center border border-white/15 bg-neutral-800 text-[9px] text-neutral-500",
+    "absolute flex items-center justify-center border border-dm-border bg-dm-control text-dm-body text-dm-secondary",
     placement === "top" &&
       "bottom-0 left-0 h-3/4 w-full",
     placement === "bottom" &&
@@ -108,7 +108,7 @@ function FormationPlacementPreview({
             : "inset-y-0 left-0 w-4/5",
   );
   const countPointClass = cn(
-    "absolute z-10 flex border-white/15 bg-neutral-950 p-1.5",
+    "absolute z-10 flex border-dm-border bg-dm-panel p-1.5",
     verticalCountPoints
       ? "inset-y-0 w-1/5 flex-col"
       : "inset-x-0 h-1/4 flex-row px-5",
@@ -124,7 +124,7 @@ function FormationPlacementPreview({
       ? [1, 2, 3, 4]
       : [1, 2, 3, 4, 5, 6, 7, 8];
   const formationClass = cn(
-    "absolute flex items-center justify-center overflow-hidden border border-blue-400/60 bg-neutral-950",
+    "absolute flex items-center justify-center overflow-hidden border border-dm-accent/60 bg-dm-panel",
     placement === "top" &&
       "left-0 top-0 h-1/4 w-full",
     placement === "bottom" &&
@@ -134,23 +134,23 @@ function FormationPlacementPreview({
     placement === "right" &&
       "right-0 top-0 h-full w-1/4",
     placement === "overlay" &&
-      "bottom-[8%] right-[4%] h-[30%] w-[32%] rounded-md bg-neutral-950/80",
+      "bottom-[8%] right-[4%] h-[30%] w-[32%] rounded-md bg-dm-panel",
   );
 
   return (
-    <div className="border-t border-white/10 bg-black px-3 pb-3 pt-2.5">
+    <div className="border-t border-dm-border bg-black px-3 pb-3 pt-2.5">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-medium text-neutral-300">{t("走位位置")}</span>
-        <span className="text-[10px] text-neutral-600">{t("布局示意")}</span>
+        <span className="text-dm-body font-medium text-dm-primary">{t("走位位置")}</span>
+        <span className="text-dm-body text-dm-secondary">{t("布局示意")}</span>
       </div>
-      <div className="relative mx-auto h-32 w-full max-w-72 overflow-hidden rounded-lg border border-white/10 bg-black">
+      <div className="relative mx-auto h-32 w-full max-w-72 overflow-hidden rounded-lg border border-dm-border bg-black">
         <div className={contentClass}>
           <div className={videoClass}>{t("视频")}</div>
           <div className={formationClass}>
             <span className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:20%_25%]" />
-            <span className="relative h-2.5 w-2.5 rounded-full border border-white bg-teal-700" />
-            <span className="relative ml-2 h-2.5 w-2.5 rounded-full border border-white bg-orange-700" />
-            <span className="relative ml-2 h-2.5 w-2.5 rounded-full border border-white bg-violet-700" />
+            <span className="relative h-2.5 w-2.5 rounded-full border border-dm-border bg-teal-700" />
+            <span className="relative ml-2 h-2.5 w-2.5 rounded-full border border-dm-border bg-orange-700" />
+            <span className="relative ml-2 h-2.5 w-2.5 rounded-full border border-dm-border bg-dm-accent" />
           </div>
         </div>
         {showCountPoints && (
@@ -164,17 +164,17 @@ function FormationPlacementPreview({
               <span
                 key={count}
                 className={cn(
-                  "flex min-h-0 flex-1 items-center justify-center text-[7px] font-semibold",
+                  "flex min-h-0 flex-1 items-center justify-center text-[7px] font-medium",
                   vizConfig.countPointStyle === "tiles"
                     ? "min-w-0 rounded border"
                     : "gap-1",
                   vizConfig.countPointStyle === "tiles" && count === 1
                     ? "border-pink-500/50 bg-pink-500/20 text-pink-200"
                     : vizConfig.countPointStyle === "tiles"
-                      ? "border-blue-500/30 bg-blue-500/10 text-blue-200/60"
+                      ? "border-dm-accent/30 bg-dm-toggle text-dm-accent"
                       : count === 1
                         ? "text-pink-200"
-                        : "text-blue-200/60",
+                        : "text-dm-accent",
                 )}
               >
                 {vizConfig.countPointStyle === "dots" && (
@@ -183,7 +183,7 @@ function FormationPlacementPreview({
                       "h-1.5 w-1.5 shrink-0 rounded-full border",
                       count === 1
                         ? "border-pink-400 bg-pink-500/30"
-                        : "border-blue-400/60 bg-blue-500/20",
+                        : "border-dm-accent/60 bg-dm-toggle",
                     )}
                   />
                 )}
@@ -201,10 +201,10 @@ function FormationPlacementPreview({
             disabled={disabled}
             onClick={() => onChange(item.value)}
             className={cn(
-              "rounded-md border px-1.5 py-1.5 text-[11px] transition-colors disabled:opacity-50",
+              "rounded-md border px-1.5 py-1.5 text-dm-body transition-colors disabled:opacity-50",
               placement === item.value
-                ? "border-blue-500/60 bg-blue-500/15 text-blue-300"
-                : "border-white/10 text-neutral-500 hover:bg-white/5 hover:text-neutral-300",
+                ? "border-dm-accent/60 bg-dm-toggle text-dm-accent"
+                : "border-dm-border text-dm-secondary hover:bg-dm-hover hover:text-dm-primary",
             )}
           >
             {translateText(item.label)}
@@ -365,29 +365,29 @@ export function ExportDialog({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
+    <div className="dm-workspace fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.15 }}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[calc(100dvh-2rem)] w-[min(520px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900 p-4 shadow-2xl sm:p-5"
+        className="max-h-[calc(100dvh-2rem)] w-[min(520px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-dm-border bg-dm-card p-4 shadow-2xl sm:p-5"
       >
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-base font-semibold text-white">{t("导出视频")}</h3>
+          <h3 className="text-dm-title text-dm-primary">{t("导出视频")}</h3>
           <button
             type="button"
             onClick={onClose}
             data-tooltip={t("关闭")}
             aria-label={t("关闭导出")}
-            className="text-neutral-500 hover:text-white"
+            className="text-dm-secondary hover:text-dm-primary"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {!supported ? (
-          <p className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-300">
+          <p className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-4 py-3 text-dm-body text-yellow-300">
             {t("当前浏览器不支持视频录制导出。请使用最新版 Chrome 或 Edge。")}
           </p>
         ) : (
@@ -403,8 +403,8 @@ export function ExportDialog({
                       isFormation && "overflow-hidden rounded-xl border",
                       isFormation &&
                         (checked
-                          ? "border-blue-500/50 bg-blue-500/10"
-                          : "border-white/10 bg-neutral-800/40"),
+                          ? "border-dm-accent/50 bg-dm-toggle"
+                          : "border-dm-border bg-dm-control"),
                     )}
                   >
                     <button
@@ -419,12 +419,12 @@ export function ExportDialog({
                       className={cn(
                         "flex w-full items-center gap-4 px-3 py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                         isFormation
-                          ? "bg-transparent hover:bg-white/5"
+                          ? "bg-transparent hover:bg-dm-hover"
                           : cn(
                               "rounded-xl border",
                               checked
-                                ? "border-blue-500/50 bg-blue-500/10"
-                                : "border-white/10 bg-neutral-800/40 hover:bg-neutral-800",
+                                ? "border-dm-accent/50 bg-dm-toggle"
+                                : "border-dm-border bg-dm-control hover:bg-dm-hover",
                             ),
                       )}
                     >
@@ -432,17 +432,17 @@ export function ExportDialog({
                         className={cn(
                           "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
                           checked
-                            ? "bg-blue-500/20 text-blue-400"
-                            : "bg-neutral-800 text-neutral-400",
+                            ? "bg-dm-toggle text-dm-accent"
+                            : "bg-dm-control text-dm-secondary",
                         )}
                       >
                         {row.icon}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-medium text-white">
+                        <span className="block text-dm-body font-medium text-dm-primary">
                           {translateText(row.label)}
                         </span>
-                        <span className="block text-xs text-neutral-500">
+                        <span className="block text-dm-body text-dm-secondary">
                           {translateText(row.desc)}
                         </span>
                       </span>
@@ -450,8 +450,8 @@ export function ExportDialog({
                         className={cn(
                           "flex h-5 w-5 shrink-0 items-center justify-center rounded-md border",
                           checked
-                            ? "border-blue-500 bg-blue-500 text-white"
-                            : "border-white/20",
+                            ? "border-dm-accent bg-dm-accent text-dm-on-accent"
+                            : "border-dm-border",
                         )}
                       >
                         {checked && <Check className="h-3.5 w-3.5" />}
@@ -478,16 +478,16 @@ export function ExportDialog({
 
             {status === "exporting" && (
               <div className="mt-4">
-                <div className="mb-1.5 flex items-center justify-between text-xs text-neutral-400">
+                <div className="mb-1.5 flex items-center justify-between text-dm-body text-dm-secondary">
                   <span className="flex items-center gap-1.5">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     {t("导出中…（耗时约等于视频时长）")}
                   </span>
                   <span className="tabular-nums">{Math.round(progress * 100)}%</span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-dm-control">
                   <div
-                    className="h-full rounded-full bg-blue-500 transition-[width] duration-200"
+                    className="h-full rounded-full bg-dm-accent transition-[width] duration-200"
                     style={{ width: `${Math.round(progress * 100)}%` }}
                   />
                 </div>
@@ -495,7 +495,7 @@ export function ExportDialog({
             )}
 
             {status === "done" && (
-              <p className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5 text-sm text-emerald-300">
+              <p className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5 text-dm-body text-emerald-300">
                 <Check className="h-4 w-4" />
                 {t("导出完成，{format} 下载已开始。", {
                   format: resultExt.toUpperCase(),
@@ -504,7 +504,7 @@ export function ExportDialog({
             )}
 
             {status === "error" && (
-              <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-sm text-red-300">
+              <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-dm-body text-dm-error">
                 {translateText(errorMsg)}
               </p>
             )}
@@ -513,14 +513,14 @@ export function ExportDialog({
               {status === "exporting" ? (
                 <button
                   onClick={cancel}
-                  className="rounded-lg px-3 py-2 text-sm text-neutral-300 hover:bg-white/10"
+                  className="rounded-lg px-3 py-2 text-dm-body text-dm-primary hover:bg-dm-hover"
                 >
                   {t("取消")}
                 </button>
               ) : (
                 <button
                   onClick={onClose}
-                  className="rounded-lg px-3 py-2 text-sm text-neutral-400 hover:text-white"
+                  className="rounded-lg px-3 py-2 text-dm-body text-dm-secondary hover:text-dm-primary"
                 >
                   {status === "done" ? t("关闭") : t("取消")}
                 </button>
@@ -528,7 +528,7 @@ export function ExportDialog({
               <button
                 onClick={startExport}
                 disabled={status === "exporting"}
-                className="flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600 disabled:opacity-50"
+                className="flex items-center gap-2 rounded-lg bg-dm-accent px-4 py-2 text-dm-body font-medium text-dm-on-accent hover:bg-dm-hover disabled:opacity-50"
               >
                 <Download className="h-4 w-4" />
                 {status === "done" ? t("重新导出") : t("导出 MP4")}

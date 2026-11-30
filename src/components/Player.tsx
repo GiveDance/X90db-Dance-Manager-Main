@@ -2,16 +2,19 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { ArrowLeft, Download, Loader2, Sparkles, Upload } from "lucide-react";
+import { ArrowLeft, Crosshair, Download, Loader2, Sparkles, Upload } from "lucide-react";
 import { VideoStage } from "./VideoStage";
 import { Controls } from "./Controls";
 import { SegmentSidebar, type SidebarTab } from "./SegmentSidebar";
 import { SectionTimeline } from "./SectionTimeline";
 import { SectionDialog } from "./SectionDialog";
 import { ExportDialog } from "./ExportDialog";
+import { CalibrationPanel } from "./CalibrationPanel";
+import { LanguageButton } from "./LanguageButton";
 import { useHomeCopy } from "./visual/useHomeCopy";
 import { FormationEditorPage } from "./FormationEditorPage";
 import { usePlayer } from "@/hooks/usePlayer";
+import { useWorkspacePopoverAlignment } from "@/hooks/useWorkspacePopoverAlignment";
 import { ThumbnailGenerator } from "@/lib/thumbnailGenerator";
 import { detectSectionsFromUrl } from "@/lib/sectionDetection";
 import { hasMusicStarted, musicStartPreRoll } from "@/lib/countIn";
@@ -48,6 +51,7 @@ const DEFAULT_BEAT_VIZ_CONFIG: BeatVizConfig = {
   countPointPosition: "top",
   pulse: false,
   breath: false,
+  breathSize: 100,
 };
 
 function isBeatVizConfig(value: unknown): value is BeatVizConfig {
@@ -55,14 +59,16 @@ function isBeatVizConfig(value: unknown): value is BeatVizConfig {
   const config = value as Partial<BeatVizConfig>;
   return (
     typeof config.countPoints === "boolean" &&
-    (config.countPointStyle === "dots" ||
-      config.countPointStyle === "tiles") &&
+    config.countPointStyle === "tiles" &&
     (config.countPointPosition === "top" ||
       config.countPointPosition === "bottom" ||
       config.countPointPosition === "left" ||
       config.countPointPosition === "right") &&
     typeof config.pulse === "boolean" &&
-    typeof config.breath === "boolean"
+    typeof config.breath === "boolean" &&
+    typeof config.breathSize === "number" &&
+    Number.isFinite(config.breathSize) &&
+    config.breathSize >= 100 && config.breathSize <= 300
   );
 }
 
@@ -144,6 +150,9 @@ export function Player({
     ? vizConfig
     : DEFAULT_BEAT_VIZ_CONFIG;
   const [calibOpen, setCalibOpen] = useState(false);
+  const calibrationAnchorRef = useRef<HTMLDivElement>(null);
+  const calibrationPanelRef = useRef<HTMLDivElement>(null);
+  useWorkspacePopoverAlignment(calibOpen, calibrationAnchorRef, calibrationPanelRef);
   const calibrationTimerRef = useRef<number | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [detecting, setDetecting] = useState(false);
@@ -688,9 +697,9 @@ export function Player({
   }
 
   return (
-    <div className="dm-editor-shell flex h-full w-full bg-black" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
+    <div className="dm-workspace dm-practice flex h-full w-full bg-dm-app" inert={switchingWorkspace} aria-busy={switchingWorkspace}>
       <div className="relative flex min-w-0 flex-1 flex-col">
-        <header className="dm-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
+        <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-2 border-b border-dm-border bg-dm-toolbar px-4 py-2">
           <button
             type="button"
             disabled={switchingWorkspace}
@@ -700,13 +709,13 @@ export function Player({
               onReset();
             }}
             title={backToProjects ? copy.projects : copy.back}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("返回")}
           </button>
           <span
-            className="min-w-24 flex-1 truncate text-xs text-neutral-500"
+            className="min-w-24 flex-1 truncate text-dm-body text-dm-secondary"
             title={fileName}
           >
             {fileName}
@@ -719,7 +728,7 @@ export function Player({
               persistCurrentState();
               onEditPerformance();
             }}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover"
           >
             {switchingWorkspace ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />}
             {copy.editPerformance}
@@ -733,7 +742,7 @@ export function Player({
               onOpenMotionAnalyzer();
             }}
             data-tooltip={t("上传自己的练舞视频，与当前原视频进行动作对比")}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
           >
             <Upload className="h-3.5 w-3.5" />
             {t("跟练复盘")}
@@ -745,13 +754,43 @@ export function Player({
               setExportOpen(true);
             }}
             title={t("导出视频")}
-            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover hover:text-dm-primary"
           >
             <Download className="h-3.5 w-3.5" />
             {t("导出")}
           </button>
+          <div ref={calibrationAnchorRef} className="relative">
+            <button
+              type="button"
+              onClick={toggleCalibration}
+              aria-label={t("节奏校准")}
+              aria-expanded={calibOpen}
+              className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover"
+            >
+              <Crosshair className="h-3.5 w-3.5" />
+              {t("校准")}
+            </button>
+            <AnimatePresence>
+              {calibOpen && (
+                <div ref={calibrationPanelRef} className="absolute right-0 top-full z-40 mt-2 w-[min(480px,calc(100vw-2rem))]">
+                  <CalibrationPanel
+                    bpm={bpm}
+                    offset={performanceStart ?? offset}
+                    currentCount={activeBeat >= 0 ? activeBeat + 1 : 0}
+                    onSetBpm={setBpmClamped}
+                    onSetOffset={setOffsetValue}
+                    onShiftOffset={shiftOffset}
+                    onSetDownbeat={setDownbeatToNow}
+                    onReset={resetCalibration}
+                    onClose={toggleCalibration}
+                  />
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
+          <LanguageButton />
         </header>
-        {workspaceError && <p role="alert" className="shrink-0 bg-red-950/40 px-4 py-2 text-xs text-red-200">{translateText(workspaceError)}</p>}
+        {workspaceError && <p role="alert" className="shrink-0 bg-dm-error/10 px-4 py-2 text-dm-body text-dm-error">{translateText(workspaceError)}</p>}
 
         <VideoStage
           src={src}
@@ -872,16 +911,6 @@ export function Player({
       <SegmentSidebar
         tab={tab}
         onTabChange={setTab}
-        calibrating={calibOpen}
-        onToggleCalibration={toggleCalibration}
-        bpm={bpm}
-        offset={performanceStart ?? offset}
-        currentCount={activeBeat >= 0 ? activeBeat + 1 : 0}
-        onSetBpm={setBpmClamped}
-        onSetOffset={setOffsetValue}
-        onShiftOffset={shiftOffset}
-        onSetDownbeat={setDownbeatToNow}
-        onResetCalibration={resetCalibration}
         segments={segments}
         markers={markers}
         generator={generator}

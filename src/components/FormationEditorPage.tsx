@@ -37,6 +37,8 @@ import { FormationControls } from "./Controls";
 import { cn } from "@/lib/cn";
 import { PausedVideoFrame } from "./PausedVideoFrame";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { LanguageButton } from "./LanguageButton";
+import { ResizableVerticalSplit } from "./ResizableVerticalSplit";
 
 type Endpoint = "start" | "end";
 const HISTORY_LIMIT = 5;
@@ -514,23 +516,26 @@ export function FormationEditorPage({
   };
 
   return (
-    <div className="dm-editor-shell dm-formation-editor flex h-full w-full flex-col bg-black">
-      <header className="dm-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
+    <div className="dm-workspace dm-formation flex h-full w-full flex-col bg-dm-app">
+      <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-2 border-b border-dm-border bg-dm-toolbar px-4 py-2">
         <button
           type="button"
           onClick={onBack}
           data-tooltip={t("返回播放器")}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+          className="flex shrink-0 items-center gap-1.5 rounded-lg bg-dm-control px-3 py-1.5 text-dm-body text-dm-primary transition-colors hover:bg-dm-hover"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("返回")}
         </button>
-        <span className="flex-1 text-sm font-semibold text-white">{t("编辑走位")}</span>
+        <span className="min-w-0 flex-1 text-dm-title text-dm-primary">{t("编辑走位")}</span>
+        <LanguageButton />
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <main className="flex min-w-0 flex-1 flex-col bg-neutral-950">
-          <div className="relative flex min-h-44 flex-[3] items-center justify-center overflow-hidden bg-black">
+      <div className="dm-formation-body flex min-h-0 flex-1">
+        <main className="flex min-w-0 flex-1 flex-col bg-dm-panel">
+          <ResizableVerticalSplit
+            top={<>
+          <div className="relative flex min-h-44 flex-1 items-center justify-center overflow-hidden bg-black">
             <video
               {...videoProps}
               ref={videoRef}
@@ -554,23 +559,19 @@ export function FormationEditorPage({
               mirrored={mirrored}
             />
           </div>
-          <div className="flex h-10 shrink-0 items-center justify-center border-b border-white/5 bg-black px-5">
-            <span className="text-base font-semibold text-white">
+          <div className="flex h-10 shrink-0 items-center justify-center border-b border-dm-border bg-dm-stage px-5">
+            <span className="text-dm-item text-dm-primary">
               {displayedBeat
                 ? `${displayedBeat.segment}-${displayedBeat.beat}`
                 : "–"}
             </span>
           </div>
-
-          <div className="flex min-h-[240px] flex-[2] flex-col bg-neutral-950">
-            <div
-              className={cn(
-                "flex shrink-0 items-center gap-2 px-4 py-2",
-                language === "en" && "flex-wrap",
-              )}
-            >
+            </>}
+            bottom={
+          <div className="flex min-h-[240px] flex-1 flex-col bg-dm-panel">
+            <div className="dm-formation-toolbar flex shrink-0 flex-wrap items-center gap-2 px-4 py-2">
               {selectedChange ? (
-                <span className="ml-1 min-w-0 flex-1 truncate text-xs font-medium text-neutral-300">
+                <span className="ml-1 min-w-0 flex-1 truncate text-dm-item text-dm-primary">
                   {selected?.endpoint === "start"
                     ? t("初始走位")
                     : language === "en"
@@ -578,11 +579,11 @@ export function FormationEditorPage({
                       : `走位 ${selectedIndex + 1}`}
                 </span>
               ) : (
-                <span className="ml-1 min-w-0 flex-1 text-xs font-medium text-neutral-500">
+                <span className="ml-1 min-w-0 flex-1 text-dm-body text-dm-secondary">
                   {t("选中走位变化进行编辑")}
                 </span>
               )}
-              <label className="flex shrink-0 items-center gap-2 text-xs text-neutral-500">
+              <label className="flex shrink-0 items-center gap-2 text-dm-body text-dm-secondary">
                 {t("人数")}
                 <span className="relative">
                   <select
@@ -590,7 +591,7 @@ export function FormationEditorPage({
                     onChange={(event) =>
                       setDancerCount(Number(event.target.value))
                     }
-                    className="h-9 appearance-none rounded-lg border border-white/10 bg-neutral-900 pl-3 pr-8 text-xs text-neutral-200 outline-none"
+                    className="h-9 appearance-none rounded-dm-input border border-dm-border bg-dm-control pl-3 pr-8 text-dm-body text-dm-primary"
                   >
                     {Array.from({ length: 12 }, (_, index) => index + 1).map(
                       (count) => (
@@ -602,10 +603,10 @@ export function FormationEditorPage({
                       ),
                     )}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
+                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-dm-secondary" />
                 </span>
               </label>
-              <label className="flex shrink-0 items-center gap-2 text-xs text-neutral-500">
+              <label className="flex shrink-0 items-center gap-2 text-dm-body text-dm-secondary">
                 {t("观众")}
                 <span className="relative">
                   <select
@@ -616,14 +617,14 @@ export function FormationEditorPage({
                       )
                     }
                     aria-label={t("观众位置")}
-                    className="h-9 appearance-none rounded-lg border border-white/10 bg-neutral-900 pl-3 pr-8 text-xs text-neutral-200 outline-none"
+                    className="h-9 appearance-none rounded-dm-input border border-dm-border bg-dm-control pl-3 pr-8 text-dm-body text-dm-primary"
                   >
                     <option value="bottom">{t("下方")}</option>
                     <option value="top">{t("上方")}</option>
                     <option value="left">{t("左侧")}</option>
                     <option value="right">{t("右侧")}</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-400" />
+                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-dm-secondary" />
                 </span>
               </label>
               <button
@@ -631,7 +632,7 @@ export function FormationEditorPage({
                 data-tooltip={translateText(resetLabel)}
                 aria-label={translateText(resetLabel)}
                 onClick={resetSelectedFormation}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-dm-primary transition-colors hover:bg-dm-hover disabled:cursor-not-allowed"
               >
                 {selected?.endpoint === "end" &&
                 !syncedEndIds.has(selected.id) ? (
@@ -646,7 +647,7 @@ export function FormationEditorPage({
                 data-tooltip={t("撤回")}
                 aria-label={t("撤回")}
                 onClick={undo}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-dm-primary transition-colors hover:bg-dm-hover disabled:cursor-not-allowed"
               >
                 <Undo2 className="h-4 w-4" />
               </button>
@@ -656,7 +657,7 @@ export function FormationEditorPage({
                 data-tooltip={t("前进")}
                 aria-label={t("前进")}
                 onClick={redo}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-dm-primary transition-colors hover:bg-dm-hover disabled:cursor-not-allowed"
               >
                 <Redo2 className="h-4 w-4" />
               </button>
@@ -681,6 +682,8 @@ export function FormationEditorPage({
               />
             </div>
           </div>
+            }
+          />
 
           <FormationTimeline
             changes={changes}
@@ -713,7 +716,7 @@ export function FormationEditorPage({
           />
 
           <FormationControls
-            className="bg-neutral-950"
+            className="bg-dm-panel"
             isPlaying={isPlaying}
             currentTime={currentTime}
             duration={duration}
