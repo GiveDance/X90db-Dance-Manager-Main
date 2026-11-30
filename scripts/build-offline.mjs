@@ -12,7 +12,8 @@ async function collect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) await collect(path);
-    else if (entry.isFile() && !/\.(?:map|mov|mp4|webm)$/i.test(entry.name) && !entry.name.startsWith("sw.js")) files.push(path);
+    else if (entry.isFile() && !entry.name.startsWith("sw.js") &&
+      (!/\.(?:map|mov|mp4|webm)$/i.test(entry.name) || relative(output, path).split("\\").join("/") === "examples/pink-venom.mp4")) files.push(path);
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getDanceBlob } from "@/lib/danceStore";
+import { getProjectVideo } from "@/lib/projectMedia";
 import { getPerformingProjectMedia } from "@/lib/performingStore";
 
 export function useProjectPreview(learningId: string | undefined, performingId: string | undefined, enabled: boolean) {
@@ -18,7 +18,7 @@ export function useProjectPreview(learningId: string | undefined, performingId: 
     let objectUrl: string | null = null;
     const load = async () => {
       let media: Blob | null = null;
-      if (learningId) media = await getDanceBlob(learningId).catch(() => null);
+      if (learningId) media = await getProjectVideo(learningId).catch(() => null);
       if (!media && performingId && !cancelled) media = await getPerformingProjectMedia(performingId).catch(() => null);
       if (cancelled || !media) return;
       objectUrl = URL.createObjectURL(media);

@@ -1,4 +1,14 @@
 export const englishMessages = {
+  "内置示例。打开时创建可编辑副本，原版始终保留。":
+    "Built-in example. Opening creates an editable copy; the original is always retained.",
+  "复制并练习": "Copy and practice",
+  "复制并创作演出": "Copy and create performance",
+  "内置示例不能删除，请编辑或删除它的副本。":
+    "The built-in example cannot be deleted. Edit or delete its copies instead.",
+  "无法加载本地练习项目，请刷新页面后重试。":
+    "Unable to load saved practice projects. Refresh the page and try again.",
+  "无法读取导出视频，请刷新页面后重试。":
+    "Unable to read the video for export. Refresh the page and try again.",
   "解码音频": "Decode audio",
   "AI 检测节拍（本地）": "Detect beats with AI on device",
   "切分八拍": "Create 8-counts",

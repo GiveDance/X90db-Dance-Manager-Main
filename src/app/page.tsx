@@ -10,6 +10,8 @@ import { MotionAnalyzer } from "@/features/motion-analyzer/MotionAnalyzer";
 import { pairProjects } from "@/lib/projectLibrary";
 import { workspaceReturnHash, type WorkspaceOrigin } from "@/lib/workspaceNavigation";
 import { RecoverableSaveQueue } from "@/lib/recoverableSaveQueue";
+import { createExampleCopy, isExampleProject, withExampleProject } from "@/lib/exampleProject";
+import { getProjectVideo } from "@/lib/projectMedia";
 import {
   analyzeAudio,
   type AnalyzeStage,
@@ -22,7 +24,6 @@ import {
 } from "@/lib/segments";
 import {
   deleteDance,
-  getDanceBlob,
   listDances,
   saveDance,
   updateDanceMeta,
@@ -73,7 +74,7 @@ export default function HomePage() {
   const [workspaceOrigin, setWorkspaceOrigin] = useState<WorkspaceOrigin>("home");
   const [switchingWorkspace, setSwitchingWorkspace] = useState(false);
   const [mode, setMode] = useState<WorkspaceMode>("learning");
-  const [dances, setDances] = useState<SavedDanceMeta[]>([]);
+  const [dances, setDances] = useState<SavedDanceMeta[]>(() => withExampleProject([]));
   const [libLoading, setLibLoading] = useState(true);
   const [stage, setStage] = useState<AnalyzeStage>("decode");
   const [pendingName, setPendingName] = useState("");
@@ -121,9 +122,19 @@ export default function HomePage() {
 
   useEffect(() => {
     listDances()
-      .then(setDances)
-      .catch(() => {})
+      .then((savedDances) => setDances(withExampleProject(savedDances)))
+      .catch((error) => {
+        console.error("Failed to load saved practice projects.", error);
+        setLibraryError("无法加载本地练习项目，请刷新页面后重试。");
+      })
       .finally(() => setLibLoading(false));
+  }, []);
+
+  const saveExampleCopy = useCallback(async (blob: Blob) => {
+    const copy = createExampleCopy();
+    await saveDance(copy, blob);
+    setDances((previous) => [copy, ...previous]);
+    return copy;
   }, []);
 
   useEffect(() => {
@@ -484,14 +495,14 @@ export default function HomePage() {
       setOpeningId(id);
       setLibraryError(null);
       try {
-        const blob = await getDanceBlob(id);
+        const blob = await getProjectVideo(id);
         if (!blob) {
           setLibraryError(
             `“${meta.name}”的视频文件已不在本地存储中，请重新上传原视频。`,
           );
           return;
         }
-        let resolvedMeta = meta;
+        let resolvedMeta = isExampleProject(id) ? await saveExampleCopy(blob) : meta;
         const regressedAnalysis =
           meta.analysisEngine == null &&
           meta.detectedBeats == null &&
@@ -568,7 +579,7 @@ export default function HomePage() {
         urlRef.current = url;
         latestLearningMetaRef.current = resolvedMeta;
         setCurrent({
-          id,
+          id: resolvedMeta.id,
           url,
           meta: resolvedMeta,
           openCalibrationOnEnter: false,
@@ -586,10 +597,14 @@ export default function HomePage() {
         setOpeningId(null);
       }
     },
-    [dances, revoke],
+    [dances, revoke, saveExampleCopy],
   );
 
   const handleDelete = useCallback(async (id: string) => {
+    if (isExampleProject(id)) {
+      setLibraryError("内置示例不能删除，请编辑或删除它的副本。");
+      throw new Error("The bundled example cannot be deleted.");
+    }
     setLibraryError(null);
     try {
       await saveQueueRef.current.waitForIdle();
@@ -607,12 +622,18 @@ export default function HomePage() {
     async (id: string) => {
       const meta = dances.find((d) => d.id === id);
       if (!meta) return;
-      const blob = await getDanceBlob(id).catch(() => null);
-      if (!blob) return;
-      if (exportUrlRef.current) URL.revokeObjectURL(exportUrlRef.current);
-      const url = URL.createObjectURL(blob);
-      exportUrlRef.current = url;
-      setExportTarget({ url, meta });
+      setLibraryError(null);
+      try {
+        const blob = await getProjectVideo(id);
+        if (!blob) throw new Error("The saved practice video is missing.");
+        if (exportUrlRef.current) URL.revokeObjectURL(exportUrlRef.current);
+        const url = URL.createObjectURL(blob);
+        exportUrlRef.current = url;
+        setExportTarget({ url, meta });
+      } catch (error) {
+        console.error("Failed to export the practice video.", error);
+        setLibraryError("无法读取导出视频，请刷新页面后重试。");
+      }
     },
     [dances],
   );
@@ -620,7 +641,7 @@ export default function HomePage() {
   const handleCreatePerformance = useCallback(
     async (id: string) => {
       if (creatingPerformanceRef.current != null) return;
-      const meta = latestLearningMetaRef.current?.id === id
+      let meta = latestLearningMetaRef.current?.id === id
         ? latestLearningMetaRef.current
         : dances.find((dance) => dance.id === id);
       if (!meta) return;
@@ -630,10 +651,11 @@ export default function HomePage() {
       setLibraryError(null);
       setPerformingError(null);
       try {
-        const blob = await getDanceBlob(id);
+        const blob = await getProjectVideo(id);
         if (!blob) {
           throw new Error("The saved Learning video is missing.");
         }
+        if (isExampleProject(id)) meta = await saveExampleCopy(blob);
 
         const now = Date.now();
         const beats = meta.analysisBeats ?? meta.detectedBeats;
@@ -687,7 +709,7 @@ export default function HomePage() {
         setCreatingPerformanceId(null);
       }
     },
-    [dances, revoke],
+    [dances, revoke, saveExampleCopy],
   );
 
   const handleCreateLearning = useCallback(

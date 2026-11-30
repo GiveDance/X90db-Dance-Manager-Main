@@ -1,4 +1,5 @@
 import type { PerformingProject, SavedDanceMeta } from "./types";
+import { isExampleProject } from "./exampleProject";
 
 export interface ProjectPair {
   id: string;
@@ -15,6 +16,9 @@ function mediaKey(name: string, size: number | undefined, duration: number | und
 export function pairProjects(dances: SavedDanceMeta[], performingProjects: PerformingProject[]): ProjectPair[] {
   const unusedPerforming = new Map(performingProjects.map((project) => [project.id, project]));
   const pairs: ProjectPair[] = dances.map((learning) => {
+    if (isExampleProject(learning.id)) {
+      return { id: learning.id, learning, updatedAt: learning.updatedAt };
+    }
     const linked = performingProjects.find((project) => unusedPerforming.has(project.id) && project.learningProjectId === learning.id)
       ?? performingProjects.find((project) => unusedPerforming.has(project.id) && mediaKey(project.sourceName ?? project.name, project.size, project.duration) === mediaKey(learning.name, learning.size, learning.duration));
     if (linked) unusedPerforming.delete(linked.id);
