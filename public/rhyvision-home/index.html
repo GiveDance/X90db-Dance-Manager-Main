@@ -917,6 +917,13 @@
     .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { width: 100%; height: auto; max-height: none; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; }
     .hardware-gallery .design-figure figcaption { font-size: 11px; }
     @media(max-width:480px) { .hardware-gallery { gap: 10px; } .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { border-radius: 16px; } }
+
+    /* Let orbit cards grow with large displays while retaining their original proportions. */
+    @media (min-width: 1440px) {
+      .dancer-card { width: clamp(178px, 13.2vw, 254px); height: clamp(221px, 16.4vw, 316px); }
+      .dancer-card:nth-child(3n + 2) { width: clamp(164px, 12.2vw, 234px); height: clamp(184px, 13.7vw, 263px); }
+      .dancer-card:nth-child(3n) { width: clamp(174px, 12.9vw, 248px); height: clamp(215px, 16vw, 307px); }
+    }
 </style>
 <style>.projects-entry { box-sizing: border-box; min-height: 0; font-weight: 550; pointer-events: auto; margin: 14px auto 0; padding: 9px 18px; border-radius: 999px; border: 1px solid #cab6e537; background: #ffffff04; color: #ded4e9; font-size: 12px; } .projects-entry #projects-count { margin-left: 8px; opacity: .65; }</style></head>
 <body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
