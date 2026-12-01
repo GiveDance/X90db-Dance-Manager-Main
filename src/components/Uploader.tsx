@@ -8,9 +8,11 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 interface UploaderProps {
   onFile: (file: File) => void;
   mode?: "learning" | "performing";
+  fill?: boolean;
+  descriptionId?: string;
 }
 
-export function Uploader({ onFile, mode = "learning" }: UploaderProps) {
+export function Uploader({ onFile, mode = "learning", fill = false, descriptionId }: UploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,9 +50,10 @@ export function Uploader({ onFile, mode = "learning" }: UploaderProps) {
   );
 
   return (
-    <div className="w-full">
+    <div className={cn("dm-uploader w-full", fill && "dm-uploader-fill")}>
         <button
           type="button"
+          aria-describedby={descriptionId}
           onClick={() => inputRef.current?.click()}
           onDragOver={(e) => {
             e.preventDefault();
@@ -63,7 +66,7 @@ export function Uploader({ onFile, mode = "learning" }: UploaderProps) {
             handleFile(e.dataTransfer.files?.[0]);
           }}
           className={cn(
-            "group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-10 text-center transition-colors sm:px-8 sm:py-12",
+            "dm-uploader-dropzone group flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-10 text-center transition-colors sm:px-8 sm:py-12",
             dragging
               ? mode === "learning"
                 ? "border-blue-500 bg-blue-500/10"
@@ -94,7 +97,7 @@ export function Uploader({ onFile, mode = "learning" }: UploaderProps) {
             {t("点击选择或将视频拖入此处")}
           </p>
         </button>
-        <p className="text-ui-secondary mt-2 px-1 text-xs">
+        <p id={descriptionId} className="dm-uploader-hint text-ui-secondary mt-2 px-1 text-xs">
           {t("推荐使用 H.264 编码的 MP4 · 所有处理均在本地完成")}
         </p>
 

@@ -131,7 +131,13 @@
 .dm-explore summary::after { content: "+"; }
 .dm-explore[open] summary::after { content: "−"; }
 .dm-explore[open] > div { margin-top: var(--dm-space-3); }
-.dm-upload-dialog { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100vw - 40px)); max-height: calc(100dvh - 48px); overflow-y: auto; border: 1px solid var(--dm-border); border-radius: var(--dm-radius-panel); background: var(--dm-panel); padding: var(--dm-space-8); color: var(--dm-text); box-shadow: var(--dm-flyout-shadow); }
+.dm-upload-dialog { --dm-upload-viewport-gap: 48px; position: fixed; inset: 0; margin: auto; width: min(560px, calc(100vw - 40px)); height: min(488px, calc(100dvh - var(--dm-upload-viewport-gap))); max-height: calc(100dvh - var(--dm-upload-viewport-gap)); overflow-y: auto; border: 1px solid var(--dm-border); border-radius: var(--dm-radius-panel); background: var(--dm-panel); padding: var(--dm-space-8); color: var(--dm-text); box-shadow: var(--dm-flyout-shadow); }
+.dm-upload-dialog[open] { display: flex; flex-direction: column; }
+.dm-upload-dialog > :not(.dm-upload-surface) { flex-shrink: 0; }
+.dm-upload-dialog .dm-upload-surface { display: flex; flex: 1; min-height: 0; margin-top: var(--dm-space-6); }
+.dm-uploader-fill { display: flex; flex-direction: column; flex: 1; gap: var(--dm-space-3); }
+.dm-upload-dialog .dm-uploader-fill .dm-uploader-dropzone { flex: 1; min-height: 176px; padding: var(--dm-space-6); }
+.dm-uploader-fill .dm-uploader-hint { flex-shrink: 0; margin: 0; padding: 0; line-height: 1.6; }
 .dm-upload-dialog::backdrop { background: #030208b8; backdrop-filter: blur(12px); }
 .dm-upload-dialog-topline { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--dm-space-6); }
 .dm-upload-mode-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--dm-border-soft); border-radius: var(--dm-radius-card); background: var(--dm-selected); color: var(--dm-accent); }
@@ -141,7 +147,6 @@
 .dm-icon-button:hover { background: var(--dm-control-hover); color: var(--dm-accent); }
 .dm-icon-button:active { background: var(--dm-control-pressed); }
 .dm-upload-dialog h2 { margin-top: var(--dm-space-3); font-size: clamp(26px, 4vw, 34px); line-height: 1.25; font-weight: 550; letter-spacing: -.035em; }
-.dm-upload-description { margin-block: var(--dm-space-4) var(--dm-space-6); font-size: 13px; line-height: 1.8; color: var(--dm-text-muted); }
 .dm-upload-dialog .dm-mode-tabs { margin-bottom: var(--dm-space-5); }
 .dm-upload-dialog .dm-upload-surface > div > button { padding-block: var(--dm-space-8); }
 .dm-upload-dialog .dm-mode-tabs button:hover { background: var(--dm-control-hover); color: var(--dm-accent); }
@@ -172,7 +177,7 @@
   .dm-workspace-heading { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 650px) {
-  .dm-upload-dialog { padding: var(--dm-space-6); width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .dm-upload-dialog { --dm-upload-viewport-gap: 24px; padding: var(--dm-space-6); width: calc(100vw - 24px); }
   .dm-landing { min-height: max(700px, 100svh); }
   .dm-wordmark { font-size: 20px; }
   .dm-home-topline, .dm-page-topline { padding: var(--dm-space-5); }

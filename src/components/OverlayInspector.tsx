@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   ChevronDown,
   Eye,
@@ -17,11 +17,14 @@ import type {
   StageSignalPosition,
 } from "@/lib/types";
 import { Toggle } from "./Toggle";
+import { InspectorCard } from "./InspectorCard";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 interface OverlayInspectorProps {
   settings: PerformingStageSettings;
   onChange: (patch: Partial<PerformingStageSettings>) => void;
+  selected: boolean;
+  onSelect: () => void;
 }
 
 const POSITIONS: Array<{ id: StageSignalPosition; label: string }> = [
@@ -102,6 +105,7 @@ function ThemePicker({
               <button
                 type="button"
                 key={theme.id}
+                aria-pressed={selected}
                 onClick={() =>
                   onPresetChange(theme.id, themeBeat, themeAccent)
                 }
@@ -238,22 +242,21 @@ function SignalCard({
   onEnabledChange: (enabled: boolean) => void;
   children: React.ReactNode;
 }) {
-  const { language, translateText } = useLanguage();
+  const { translateText } = useLanguage();
   const localizedTitle = translateText(title);
+  const contentId = useId();
   return (
     <section
-      className={`${order} overflow-hidden rounded-dm-card border transition-colors ${
-        enabled ? "border-dm-accent/25" : "border-dm-border"
-      }`}
+      className={`${order} overflow-hidden rounded-dm-input border border-dm-border bg-dm-panel`}
     >
       <div
-        className={`flex items-center gap-3 px-3 py-2.5 ${
-          enabled ? "bg-dm-toggle" : "bg-dm-control"
-        }`}
+        className="flex items-center gap-3 p-3"
       >
         <button
           type="button"
           aria-expanded={expanded}
+          aria-controls={contentId}
+          aria-label={localizedTitle}
           onClick={() => onExpandedChange(!expanded)}
           className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
         >
@@ -261,27 +264,16 @@ function SignalCard({
             {icon}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-dm-item text-dm-primary">
+            <span className="block text-dm-body font-medium text-dm-primary">
               {localizedTitle}
             </span>
             <span className="block text-dm-body leading-[22px] text-dm-secondary">
               {translateText(description)}
             </span>
           </span>
-        </button>
-        <button
-          type="button"
-          aria-label={
-            language === "en"
-              ? `${expanded ? "Collapse" : "Expand"} ${localizedTitle}`
-              : `${expanded ? "收起" : "展开"}${title}`
-          }
-          aria-expanded={expanded}
-          onClick={() => onExpandedChange(!expanded)}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
-        >
           <ChevronDown
-            className={`h-3.5 w-3.5 transition-transform ${
+            aria-hidden="true"
+            className={`h-3.5 w-3.5 shrink-0 text-dm-secondary ${
               expanded ? "rotate-180" : ""
             }`}
           />
@@ -294,13 +286,16 @@ function SignalCard({
         />
       </div>
       {expanded && (
-        <div
-          className={`space-y-4 bg-black/25 p-3 ${
-            enabled ? "" : "pointer-events-none opacity-35"
+        <fieldset
+          id={contentId}
+          disabled={!enabled}
+          aria-label={localizedTitle}
+          className={`min-w-0 space-y-4 border-t border-dm-border p-3 ${
+            enabled ? "" : "opacity-60"
           }`}
         >
           {children}
-        </div>
+        </fieldset>
       )}
     </section>
   );
@@ -309,22 +304,18 @@ function SignalCard({
 export function OverlayInspector({
   settings,
   onChange,
+  selected,
+  onSelect,
 }: OverlayInspectorProps) {
   const { language, t, translateText } = useLanguage();
   const [beatPointsExpanded, setBeatPointsExpanded] = useState(true);
   const [cornerExpanded, setCornerExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-0">
-      <div className="pl-2">
-        <p className="text-dm-item text-dm-primary">{t("节拍信号")}</p>
-      </div>
-
-      <section className="mt-3">
-        <div className="pl-2">
-          <p className="text-dm-title text-dm-primary">{t("节拍设定")}</p>
-        </div>
-        <div className="mt-2 rounded-dm-card border border-dm-border bg-dm-control p-3">
+    <InspectorCard title={t("节拍信号")} selected={selected} onSelect={onSelect} expanded={expanded} onExpandedChange={setExpanded}>
+      <div className="flex flex-col gap-3">
+        <div className="rounded-dm-input border border-dm-border bg-dm-panel p-3">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
               <p className="text-dm-body font-medium text-dm-primary">{t("次重拍")}</p>
@@ -345,6 +336,7 @@ export function OverlayInspector({
               <button
                 type="button"
                 key={count}
+                aria-pressed={settings.secondaryAccentCount === count}
                 onClick={() => onChange({ secondaryAccentCount: count })}
                 className={`rounded-md px-1 py-1.5 text-dm-body transition-colors ${
                   settings.secondaryAccentCount === count
@@ -357,13 +349,111 @@ export function OverlayInspector({
             ))}
           </div>
         </div>
-      </section>
+          <SignalCard
+          title={t("拍点视觉")}
+          description={t("显示当前八拍和计数位置")}
+          enabled={settings.showBeatCode}
+          icon={<Grid2X2 className="h-4 w-4" />}
+          expanded={beatPointsExpanded}
+          order="order-1"
+          onExpandedChange={setBeatPointsExpanded}
+          onEnabledChange={(showBeatCode) => onChange({ showBeatCode })}
+        >
+          <div>
+            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("样式")}</p>
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
+              {BEAT_POINT_SHAPES.map((shape) => (
+                <button
+                  type="button"
+                  key={shape.id}
+                  aria-pressed={settings.beatPointShape === shape.id}
+                  onClick={() => onChange({ beatPointShape: shape.id })}
+                  className={`rounded-md px-1 py-1.5 text-dm-body font-medium transition-colors ${
+                    settings.beatPointShape === shape.id
+                      ? "bg-dm-accent text-dm-on-accent"
+                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
+                  }`}
+                >
+                  {translateText(shape.label)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ThemePicker
+            value={settings.beatPointTheme}
+            beatColor={settings.beatPointBeatColor}
+            accentColor={settings.beatPointAccentColor}
+            onPresetChange={(
+              beatPointTheme,
+              beatPointBeatColor,
+              beatPointAccentColor,
+            ) =>
+              onChange({
+                beatPointTheme,
+                beatPointBeatColor,
+                beatPointAccentColor,
+              })
+            }
+            onBeatColorChange={(beatPointBeatColor) =>
+              onChange({ beatPointBeatColor })
+            }
+            onAccentColorChange={(beatPointAccentColor) =>
+              onChange({ beatPointAccentColor })
+            }
+          />
+          <PositionPicker
+            value={settings.beatCodePositions}
+            onChange={(beatCodePositions) => onChange({ beatCodePositions })}
+          />
+          <div>
+            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("排列")}</p>
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
+              {([1, 2] as const).map((rows) => (
+                <button
+                  type="button"
+                  key={rows}
+                  aria-pressed={settings.beatPointRows === rows}
+                  onClick={() => onChange({ beatPointRows: rows })}
+                  className={`rounded-md px-2 py-1.5 text-dm-body font-medium transition-colors ${
+                    settings.beatPointRows === rows
+                      ? "bg-dm-accent text-dm-on-accent"
+                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
+                  }`}
+                >
+                  {rows === 1 ? t("单行") : t("双行")}
+                </button>
+              ))}
+            </div>
+          </div>
+          <RangeControl
+            label={t("大小")}
+            value={settings.beatPointSize}
+            min={0.6}
+            max={1.8}
+            step={0.05}
+            display={`${Math.round(settings.beatPointSize * 100)}%`}
+            onChange={(beatPointSize) => onChange({ beatPointSize })}
+          />
+          <RangeControl
+            label={t("拍点间距")}
+            value={settings.beatPointSpacing}
+            min={0.5}
+            max={1.5}
+            step={0.05}
+            display={`${Math.round(settings.beatPointSpacing * 100)}%`}
+            onChange={(beatPointSpacing) => onChange({ beatPointSpacing })}
+          />
+          <RangeControl
+            label={t("透明度")}
+            value={settings.beatPointOpacity}
+            min={0.2}
+            max={1}
+            step={0.05}
+            display={`${Math.round(settings.beatPointOpacity * 100)}%`}
+            onChange={(beatPointOpacity) => onChange({ beatPointOpacity })}
+          />
+          </SignalCard>
 
-      <section className="mt-4">
-        <div className="pl-2">
-          <p className="text-dm-title text-dm-primary">{t("信号视觉")}</p>
-        </div>
-        <div className="mt-2 flex flex-col gap-2">
           <SignalCard
           title={t("四角闪烁")}
           description={t("在四角随每拍闪烁")}
@@ -383,6 +473,7 @@ export function OverlayInspector({
                 <button
                   type="button"
                   key={shape.id}
+                  aria-pressed={settings.cornerSignalShape === shape.id}
                   onClick={() => onChange({ cornerSignalShape: shape.id })}
                   className={`rounded-md px-2 py-1.5 text-dm-body font-medium transition-colors ${
                     settings.cornerSignalShape === shape.id
@@ -439,123 +530,12 @@ export function OverlayInspector({
           />
           </SignalCard>
 
-          <SignalCard
-          title={t("拍点视觉")}
-          description={t("显示当前八拍和计数位置")}
-          enabled={settings.showBeatCode}
-          icon={<Grid2X2 className="h-4 w-4" />}
-          expanded={beatPointsExpanded}
-          order="order-1"
-          onExpandedChange={setBeatPointsExpanded}
-          onEnabledChange={(showBeatCode) => onChange({ showBeatCode })}
-        >
-          <div>
-            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("样式")}</p>
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
-              {BEAT_POINT_SHAPES.map((shape) => (
-                <button
-                  type="button"
-                  key={shape.id}
-                  onClick={() => onChange({ beatPointShape: shape.id })}
-                  className={`rounded-md px-1 py-1.5 text-dm-body font-medium transition-colors ${
-                    settings.beatPointShape === shape.id
-                      ? "bg-dm-accent text-dm-on-accent"
-                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
-                  }`}
-                >
-                  {translateText(shape.label)}
-                </button>
-              ))}
-            </div>
-          </div>
-          <ThemePicker
-            value={settings.beatPointTheme}
-            beatColor={settings.beatPointBeatColor}
-            accentColor={settings.beatPointAccentColor}
-            onPresetChange={(
-              beatPointTheme,
-              beatPointBeatColor,
-              beatPointAccentColor,
-            ) =>
-              onChange({
-                beatPointTheme,
-                beatPointBeatColor,
-                beatPointAccentColor,
-              })
-            }
-            onBeatColorChange={(beatPointBeatColor) =>
-              onChange({ beatPointBeatColor })
-            }
-            onAccentColorChange={(beatPointAccentColor) =>
-              onChange({ beatPointAccentColor })
-            }
-          />
-          <PositionPicker
-            value={settings.beatCodePositions}
-            onChange={(beatCodePositions) => onChange({ beatCodePositions })}
-          />
-          <div>
-            <p className="mb-1.5 text-dm-body text-dm-secondary">{t("排列")}</p>
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-black/25 p-1">
-              {([1, 2] as const).map((rows) => (
-                <button
-                  type="button"
-                  key={rows}
-                  onClick={() => onChange({ beatPointRows: rows })}
-                  className={`rounded-md px-2 py-1.5 text-dm-body font-medium transition-colors ${
-                    settings.beatPointRows === rows
-                      ? "bg-dm-accent text-dm-on-accent"
-                      : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary"
-                  }`}
-                >
-                  {rows === 1 ? t("单行") : t("双行")}
-                </button>
-              ))}
-            </div>
-          </div>
-          <RangeControl
-            label={t("大小")}
-            value={settings.beatPointSize}
-            min={0.6}
-            max={1.8}
-            step={0.05}
-            display={`${Math.round(settings.beatPointSize * 100)}%`}
-            onChange={(beatPointSize) => onChange({ beatPointSize })}
-          />
-          <RangeControl
-            label={t("拍点间距")}
-            value={settings.beatPointSpacing}
-            min={0.5}
-            max={1.5}
-            step={0.05}
-            display={`${Math.round(settings.beatPointSpacing * 100)}%`}
-            onChange={(beatPointSpacing) => onChange({ beatPointSpacing })}
-          />
-          <RangeControl
-            label={t("透明度")}
-            value={settings.beatPointOpacity}
-            min={0.2}
-            max={1}
-            step={0.05}
-            display={`${Math.round(settings.beatPointOpacity * 100)}%`}
-            onChange={(beatPointOpacity) => onChange({ beatPointOpacity })}
-          />
-          </SignalCard>
-
           {(settings.showBeatCode || settings.cornerSignalEnabled) && (
             <section
-              className={`order-3 overflow-hidden rounded-dm-card border transition-colors ${
-                settings.visualLeadEnabled
-                  ? "border-dm-accent/25"
-                  : "border-dm-border"
-              }`}
+              className="order-3 overflow-hidden rounded-dm-input border border-dm-border bg-dm-panel"
             >
               <div
-                className={`flex items-center gap-4 px-3 py-2.5 ${
-              settings.visualLeadEnabled
-                ? "bg-dm-toggle"
-                : "bg-dm-control"
-                }`}
+                className="flex items-center gap-3 p-3"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-dm-control text-dm-accent">
                   <Eye className="h-4 w-4" />
@@ -579,8 +559,7 @@ export function OverlayInspector({
               </div>
             </section>
           )}
-        </div>
-      </section>
-    </div>
+      </div>
+    </InspectorCard>
   );
 }

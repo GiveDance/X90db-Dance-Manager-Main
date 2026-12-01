@@ -1,5 +1,7 @@
 "use client";
 
+import { PrimaryButton } from "./PrimaryButton";
+
 import { useEffect, useRef, useState } from "react";
 import {
   Check,
@@ -323,15 +325,15 @@ export function PerformingExportDialog({
               {t("关闭")}
             </button>
           )}
-          <button
+          <PrimaryButton
             type="button"
             disabled={!supported || exporting}
             onClick={() => void startExport()}
-            className="flex items-center gap-2 rounded-lg bg-dm-accent px-4 py-2 text-dm-body font-medium text-dm-on-accent transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-35"
+            className="shrink-0"
           >
             <Download className="h-3.5 w-3.5" />
             {status === "done" ? t("重新导出") : t("开始导出")}
-          </button>
+          </PrimaryButton>
         </div>
       </div>
     </div>

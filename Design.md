@@ -335,3 +335,64 @@ restyle these protected screens. Preserve save-before-navigation, recoverable
 save retries, paired practice/performance projects, workspace switching, and
 the approved rhythm-analysis chain. Investigate integration regressions
 against this baseline rather than restoring older application behavior.
+
+## 15. Shared accessibility refinements (2026-12-01)
+
+- `UploadDialog` keeps its 560px desktop width and approximately 488px height.
+  Remove the redundant introductory note; the reusable fill-layout `Uploader`
+  expands into the freed space, retains its format/privacy hint, and respects
+  viewport insets on smaller screens.
+- `TimelineNavigationControls` is shared by practice, formation, and composition
+  timelines. Its 24px scrollbar hit area contains a distinct stage-colored track
+  and secondary-ink thumb; hover/focus uses accent ink. At 100% zoom, hide the
+  scrollbar with visibility while retaining its layout space. Keyboard arrows, PageUp/PageDown, and
+  Home/End pan only the focused scrollbar, without triggering player shortcuts.
+- `InspectorCard` owns the shared material-card surface, selection border,
+  title role, action placement, focus treatment, and selected-card visibility.
+  Timeline and inspector selections use the same clip identity. Card titles have
+  no independent hover fill; selection belongs to the entire card.
+- Beat signal is the first inspector card, collapsed by default, with a trailing
+  chevron. Its child cards form one uninterrupted list without intermediate
+  section headings. Signal options use inset panel surfaces and field radii,
+  not peer material-card headings. Expanded state does not enable or disable
+  the underlying signals.
+- `BeatTimeField` makes the whole start/end tile an editing target. It displays
+  and accepts eight-count/beat notation such as `7-1`, not seconds. Earlier/later
+  controls and Up/Down use the calibrated timestamps and appear on hover or
+  keyboard focus; coarse pointers keep these controls available. Unchanged
+  labels preserve exact off-grid times, including intro and video-end bounds.
+  Neighboring clips, source bounds, and the 0.2s minimum duration remain enforced.
+  Escape cancels a typed draft.
+- New Pink Venom example copies inherit the eight generated composition ranges
+  read from the requested `48874c56` copy. New clip identities isolate each copy;
+  existing user projects and their saved compositions are never reseeded.
+
+## 16. Accessible selection and action states (2026-12-01)
+
+- `workspace-components.css` maps component states to the existing semantic
+  palette. Checkboxes use native inputs, 32px hit areas, compact 16px indicators,
+  1px secondary-ink boundaries, accent checks, and explicit keyboard focus. `Toggle` separates its
+  44x24 track from its 44x32 hit area, shares the 1px off-state border, and uses
+  both thumb position and color to communicate state. Forced-color and reduced
+  motion preferences have component-level treatments.
+- `CheckboxCard` gives each Beat visuals option the same container and 12px
+  inter-card gap. Position and size controls stay inside their enabled parent.
+  Checkbox and switch interaction must not trigger the player's global shortcuts.
+- `PrimaryButton` owns paired fill/ink states. Hover lightens the lavender fill
+  without leaving dark text on a dark background; pressed and disabled states
+  use the same semantic family. Legacy primary selections share that pairing.
+- At 100% zoom the entire shared scrollbar is hidden, including its hit area
+  and accessibility-tree presence, without changing layout or zoom controls.
+  Above 100%, existing fill, track, hover, focus, and disabled treatments remain
+  unchanged. Zoom calculations, scrolling handlers, and content timing are unchanged.
+- Formation selection belongs to the endpoint thumbnail, with one thin accent
+  boundary and `aria-pressed`. Transition containers keep a neutral border in
+  both selected and hovered states; they do not gain a selection outline.
+- Count-in holds a separate requested target for sidebar selection; native media
+  seek rounding cannot move selection into the preceding segment during 5–8.
+  Playback scheduling and loop cadence are unchanged. Countdown playback and
+  export use the shared accent/text tokens, retaining gray pre-music feedback.
+- New example copies are named `Pink Venom · Example copy 1`,
+  `Pink Venom · Example copy 2`, and so on, using the next unused
+  number above the current local library's maximum. Internal IDs remain unique;
+  existing names and compositions are not rewritten.

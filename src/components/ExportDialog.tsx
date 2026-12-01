@@ -1,5 +1,7 @@
 "use client";
 
+import { PrimaryButton } from "./PrimaryButton";
+
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -525,14 +527,14 @@ export function ExportDialog({
                   {status === "done" ? t("关闭") : t("取消")}
                 </button>
               )}
-              <button
+              <PrimaryButton
                 onClick={startExport}
                 disabled={status === "exporting"}
-                className="flex items-center gap-2 rounded-lg bg-dm-accent px-4 py-2 text-dm-body font-medium text-dm-on-accent hover:bg-dm-hover disabled:opacity-50"
+                className="shrink-0"
               >
                 <Download className="h-4 w-4" />
                 {status === "done" ? t("重新导出") : t("导出 MP4")}
-              </button>
+              </PrimaryButton>
             </div>
           </>
         )}

@@ -1,10 +1,11 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useRef, useState } from "react";
 import type { PlacedPerformingClip } from "@/lib/composition";
 import type { GeneratedStageTemplate } from "@/lib/types";
 import { Toggle } from "./Toggle";
+import { InspectorCard } from "./InspectorCard";
+import { BeatTimeField } from "./BeatTimeField";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const GENERATED_NAMES: Record<GeneratedStageTemplate, string> = {
@@ -16,6 +17,12 @@ const GENERATED_NAMES: Record<GeneratedStageTemplate, string> = {
 
 interface ClipInspectorProps {
   clip: PlacedPerformingClip;
+  selected: boolean;
+  onSelect: () => void;
+  beatTimes: number[];
+  duration: number;
+  bpm: number;
+  offset: number;
   onChange: (
     id: string,
     patch: Partial<
@@ -40,74 +47,14 @@ function numericValue(value: string, fallback: number): number {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-function TimeField({
-  label,
-  accessibleLabel,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  accessibleLabel: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (value: number) => void;
-}) {
-  const [editing, setEditing] = useState(false);
-  const cancelled = useRef(false);
-  return (
-    <div className="rounded-dm-input border border-dm-border bg-dm-card px-3 py-2">
-      <span className="block text-dm-body text-dm-accent">{label}</span>
-      {editing ? (
-        <input
-          autoFocus
-          type="number"
-          required
-          step="any"
-          min={min}
-          max={max}
-          defaultValue={value}
-          aria-label={accessibleLabel}
-          className="mt-1 block w-full min-w-0 bg-transparent text-dm-body tabular-nums text-dm-accent outline-none"
-          onFocus={(event) => event.target.select()}
-          onBlur={(event) => {
-            if (cancelled.current) return;
-            if (!event.currentTarget.reportValidity()) return;
-            const next = event.currentTarget.valueAsNumber;
-            setEditing(false);
-            if (next !== value) onChange(next);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") {
-              event.preventDefault();
-              event.currentTarget.blur();
-            } else if (event.key === "Escape") {
-              cancelled.current = true;
-              setEditing(false);
-            }
-          }}
-        />
-      ) : (
-        <button
-          type="button"
-          aria-label={accessibleLabel}
-          onClick={() => {
-            cancelled.current = false;
-            setEditing(true);
-          }}
-          className="mt-1 block w-full rounded text-left text-dm-body tabular-nums text-dm-accent hover:bg-dm-hover"
-        >
-          {value.toFixed(1)}s
-        </button>
-      )}
-    </div>
-  );
-}
-
 export function ClipInspector({
   clip,
+  selected,
+  onSelect,
+  beatTimes,
+  duration,
+  bpm,
+  offset,
   onChange,
   onDelete,
   previousEnd,
@@ -126,75 +73,51 @@ export function ClipInspector({
     ? nextStart
     : Math.min(nextStart, clip.timelineStart + (clip.sourceDuration - clip.sourceIn) / clip.playbackRate);
   const timeFields = (
-    <div className="!mt-3 grid grid-cols-2 gap-2">
-      <TimeField
+    <div className="grid grid-cols-2 gap-2">
+      <BeatTimeField
         label={t("开始")}
         accessibleLabel={`${localizedName} ${t("开始")}`}
         value={clip.timelineStart}
+        beatTimes={beatTimes}
+        duration={duration}
+        bpm={bpm}
+        offset={offset}
         min={minStart}
         max={clip.timelineEnd - 0.2}
         onChange={(start) => onChangeRange(clip.id, start, clip.timelineEnd - start)}
       />
-      <TimeField
+      <BeatTimeField
         label={t("结束")}
         accessibleLabel={`${localizedName} ${t("结束")}`}
         value={clip.timelineEnd}
+        beatTimes={beatTimes}
+        duration={duration}
+        bpm={bpm}
+        offset={offset}
         min={clip.timelineStart + 0.2}
         max={maxEnd}
         onChange={(end) => onChangeRange(clip.id, clip.timelineStart, end - clip.timelineStart)}
       />
     </div>
   );
-  if (clip.kind === "generated") {
-    return (
-      <div className="space-y-4 rounded-dm-card border border-dm-border bg-dm-card p-4">
-        <div className="flex min-h-7 items-center gap-3 pl-2">
-          <div className="min-w-0 flex-1">
-            <p
-              className="truncate text-dm-item text-dm-primary"
-              title={translateText(displayName)}
-            >
-              {translateText(displayName)}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onDelete(clip.id)}
-            aria-label={
-              language === "en"
-                ? `Delete ${translateText(displayName)}`
-                : `删除 ${displayName}`
-            }
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
-          >
-            <Trash2 className="h-4 w-4" />
-          </button>
-        </div>
-        {timeFields}
-      </div>
-    );
-  }
-
   return (
-    <div className="space-y-4 rounded-dm-card border border-dm-border bg-dm-card p-4">
-      <div className="flex min-h-7 items-center gap-3 pl-2">
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-dm-item text-dm-primary" title={clip.name}>
-            {clip.name}
-          </p>
-        </div>
+    <InspectorCard
+      title={localizedName}
+      selected={selected}
+      onSelect={onSelect}
+      actions={
         <button
           type="button"
           onClick={() => onDelete(clip.id)}
-          aria-label={language === "en" ? `Delete ${clip.name}` : `删除 ${clip.name}`}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
+          aria-label={language === "en" ? `Delete ${localizedName}` : `删除 ${localizedName}`}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary"
         >
-          <Trash2 className="h-4 w-4" />
+          <Trash2 aria-hidden="true" className="h-4 w-4" />
         </button>
-      </div>
-
+      }
+    >
       {timeFields}
-
+      {clip.kind !== "generated" && <>
       {[
         {
           label: "素材入点",
@@ -264,6 +187,7 @@ export function ClipInspector({
           />
         </div>
       </div>
-    </div>
+      </>}
+    </InspectorCard>
   );
 }

@@ -183,12 +183,8 @@ export function VideoStage({
                 initial={{ opacity: 0.85 }}
                 animate={{ opacity: 0.15 }}
                 transition={{ duration: 0.55, ease: "easeOut" }}
-                className={cn(
-                  "absolute inset-0",
-                  musicStarted
-                    ? "shadow-[inset_0_0_90px_24px_rgba(59,130,246,0.55)]"
-                    : "shadow-[inset_0_0_90px_24px_rgba(115,115,115,0.5)]",
-                )}
+                className="dm-count-in-pulse absolute inset-0"
+                data-music-started={musicStarted}
               />
               <div className="absolute h-56 w-56 rounded-full bg-black/30 blur-2xl" />
               <motion.span
@@ -196,7 +192,7 @@ export function VideoStage({
                 initial={{ scale: 0.6, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.2 }}
-                className="relative text-[140px] font-bold leading-none text-white tabular-nums [text-shadow:0_2px_24px_rgba(0,0,0,0.7)]"
+                className="dm-count-in-number relative text-[140px] font-bold leading-none tabular-nums [text-shadow:0_2px_24px_rgba(0,0,0,0.7)]"
               >
                 {countdown}
               </motion.span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { isInteractiveShortcutTarget } from "@/lib/keyboard";
+
 import {
   useCallback,
   useEffect,
@@ -385,14 +387,7 @@ export function FormationEditorPage({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement;
-      if (
-        target.tagName === "INPUT" ||
-        target.tagName === "TEXTAREA" ||
-        target.isContentEditable
-      ) {
-        return;
-      }
+      if (event.defaultPrevented || isInteractiveShortcutTarget(event.target)) return;
       if (event.code === "Space") {
         event.preventDefault();
         onTogglePlay();

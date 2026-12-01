@@ -9,6 +9,7 @@ import type {
 import { formatTime } from "./format";
 import { beatPulseAppearance } from "./beatPulse";
 import { drawBeatBreathGlow } from "./beatBreath";
+import { readCountInPalette, type CountInPalette } from "./countInAppearance";
 import { FORMATION_COLORS, formationAtTime } from "./formations";
 import {
   hasMusicStarted,
@@ -540,6 +541,7 @@ function drawCountIn(
   t: number,
   bpm: number,
   musicStart: number | null,
+  palette: CountInPalette,
 ) {
   const count = musicStartCountIn(t, bpm, musicStart);
   if (count == null) return;
@@ -547,12 +549,13 @@ function drawCountIn(
   const remaining = (musicStart ?? 0) - t;
 
   ctx.save();
-  // 半透明蓝色边框，每拍脉冲（刚过拍点最亮）
   const frac = (remaining / spb) % 1;
   const pulse = 0.2 + 0.5 * frac;
   ctx.lineWidth = Math.max(8, h * 0.025);
-  ctx.strokeStyle = `rgba(59,130,246,${pulse})`;
+  ctx.globalAlpha = pulse;
+  ctx.strokeStyle = hasMusicStarted(t, musicStart) ? palette.pulse : palette.muted;
   ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
+  ctx.globalAlpha = 1;
 
   // 数字 + 柔和暗晕（仅为可读性）
   const fs = h * 0.28;
@@ -565,7 +568,7 @@ function drawCountIn(
   ctx.textBaseline = "middle";
   ctx.shadowColor = "rgba(0,0,0,0.7)";
   ctx.shadowBlur = fs * 0.15;
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = palette.text;
   ctx.fillText(String(count), w / 2, h / 2);
   ctx.restore();
 }
@@ -846,6 +849,7 @@ function exportLayout(
  * 在浏览器本地把叠加图层「烧录」进视频并导出。实时录制，耗时约等于视频时长。
  */
 export async function exportVideoWithOverlays(params: ExportParams): Promise<ExportResult> {
+  const countInPalette = readCountInPalette();
   const picked = pickMime();
   if (!picked || typeof HTMLCanvasElement.prototype.captureStream !== "function") {
     throw new ExportUnsupportedError();
@@ -968,7 +972,7 @@ export async function exportVideoWithOverlays(params: ExportParams): Promise<Exp
     videoCtx.restore();
     if (options.markers) drawMarkers(videoCtx, w, h, t, markers);
     if (options.countIn) {
-      drawCountIn(videoCtx, w, h, t, bpm, countInStart);
+      drawCountIn(videoCtx, w, h, t, bpm, countInStart, countInPalette);
     }
 
     ctx.fillStyle = "#050505";

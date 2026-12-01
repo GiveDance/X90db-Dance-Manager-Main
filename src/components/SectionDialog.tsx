@@ -1,5 +1,7 @@
 "use client";
 
+import { PrimaryButton } from "./PrimaryButton";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { X, Trash2, Crosshair } from "lucide-react";
@@ -155,13 +157,13 @@ export function SectionDialog({
             <button onClick={onClose} className="rounded-lg px-3 py-2 text-dm-body text-dm-secondary hover:text-dm-primary">
               {t("取消")}
             </button>
-            <button
+            <PrimaryButton
               onClick={() => valid && onSave({ name: name.trim() || "未命名段落", startSeg, endSeg })}
               disabled={!valid}
-              className="rounded-lg bg-dm-accent px-4 py-2 text-dm-body font-medium text-dm-on-accent hover:bg-dm-hover disabled:opacity-50"
+              className="shrink-0"
             >
               {t("保存")}
-            </button>
+            </PrimaryButton>
           </div>
         </div>
       </motion.div>

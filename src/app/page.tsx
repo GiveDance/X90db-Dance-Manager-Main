@@ -10,7 +10,7 @@ import { MotionAnalyzer } from "@/features/motion-analyzer/MotionAnalyzer";
 import { pairProjects } from "@/lib/projectLibrary";
 import { workspaceReturnHash, type WorkspaceOrigin } from "@/lib/workspaceNavigation";
 import { RecoverableSaveQueue } from "@/lib/recoverableSaveQueue";
-import { createExampleCopy, isExampleProject, withExampleProject } from "@/lib/exampleProject";
+import { createExampleComposition, createExampleCopy, isExampleProject, withExampleProject } from "@/lib/exampleProject";
 import { getProjectVideo } from "@/lib/projectMedia";
 import {
   analyzeAudio,
@@ -131,7 +131,7 @@ export default function HomePage() {
   }, []);
 
   const saveExampleCopy = useCallback(async (blob: Blob) => {
-    const copy = createExampleCopy();
+    const copy = createExampleCopy(await listDances());
     await saveDance(copy, blob);
     setDances((previous) => [copy, ...previous]);
     return copy;
@@ -682,6 +682,7 @@ export default function HomePage() {
           analysisEngine: meta.analysisEngine,
           analysisConfidence: meta.analysisConfidence,
           learningProjectId: meta.id,
+          clips: createExampleComposition(meta),
         };
 
         await savePerformingProjectWithMedia(project, blob);

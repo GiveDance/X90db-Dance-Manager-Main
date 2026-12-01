@@ -146,8 +146,6 @@ button.dm-wordmark { cursor: pointer; }
 .dm-segment-card { border-radius: var(--dm-radius-card); }
 .dm-segment-card-selected { background: var(--dm-card-selected); border-color: var(--dm-accent); }
 .dm-popover { background: var(--dm-panel); border-color: var(--dm-border-soft); border-radius: var(--dm-radius-card); }
-.dm-toggle-on { background: var(--dm-accent); }
-.dm-toggle-on > span { background: var(--dm-accent-ink); }
 .dm-toggle:focus-visible, .dm-editor-shell button:focus-visible { outline: 2px solid var(--dm-focus); outline-offset: 3px; }
 
 .dm-editor-shell :is(button, [role="button"], [role="checkbox"], input, select) { -webkit-tap-highlight-color: transparent; }
@@ -157,8 +155,8 @@ button.dm-wordmark { cursor: pointer; }
 .dm-sidebar .dm-segment-card { border-radius: var(--dm-radius-card); }
 .dm-sidebar .dm-segment-card:hover { border-color: var(--dm-accent); }
 .dm-sidebar .dm-segment-card:active { background: var(--dm-control-pressed); }
-.dm-sidebar :is(button, [role="button"], [role="checkbox"]):not(.dm-segment-card):hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--dm-control-hover); color: var(--dm-accent); }
-.dm-sidebar :is(button, [role="button"], [role="checkbox"]):not(.dm-segment-card):active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--dm-control-pressed); }
+.dm-sidebar :is(button, [role="button"], [role="checkbox"]):not(.dm-segment-card):not(.dm-primary-button):not(.bg-dm-accent):not(.dm-toggle):hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--dm-control-hover); color: var(--dm-accent); }
+.dm-sidebar :is(button, [role="button"], [role="checkbox"]):not(.dm-segment-card):not(.dm-primary-button):not(.bg-dm-accent):not(.dm-toggle):active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--dm-control-pressed); }
 .dm-sidebar span[class~="rounded"] { border-radius: var(--dm-radius-checkbox); }
 .dm-sidebar [role="checkbox"][aria-checked="true"] { background: var(--dm-accent); color: var(--dm-accent-ink); }
 .dm-sidebar :is([role="button"], [role="checkbox"]):focus-visible { outline: 2px solid var(--dm-focus); outline-offset: 2px; }

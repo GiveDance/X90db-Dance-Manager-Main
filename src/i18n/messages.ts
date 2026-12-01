@@ -2,7 +2,7 @@ export const englishMessages = {
   "内置示例。打开时创建可编辑副本，原版始终保留。":
     "Built-in example. Opening creates an editable copy; the original is always retained.",
   "复制并练习": "Copy and practice",
-  "复制并创作演出": "Copy and create performance",
+  "复制演出": "Copy performance",
   "内置示例不能删除，请编辑或删除它的副本。":
     "The built-in example cannot be deleted. Edit or delete its copies instead.",
   "无法加载本地练习项目，请刷新页面后重试。":
@@ -310,6 +310,10 @@ export const englishMessages = {
   "缩小时间线": "Zoom timeline out",
   "放大时间线": "Zoom timeline in",
   "移动时间线": "Pan timeline",
+  "时间线缩放与滚动": "Timeline zoom and scroll",
+  "时间线已完整显示": "The full timeline is visible",
+  "请输入有效范围内的八拍-拍号，例如 7-1。": "Enter an 8-count–beat within the available range, for example 7-1.",
+  "八拍-拍号，例如 7-1；上下方向键按拍调整。": "8-count–beat, for example 7-1. Use Up and Down to move by one beat.",
   "视频进度": "Video progress",
   "请选择视频文件（mp4 / webm 等浏览器支持的格式）。":
     "Choose a browser-supported video, such as MP4 or WebM.",

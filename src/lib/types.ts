@@ -110,6 +110,7 @@ export interface SavedDanceMeta {
   sections?: DanceSection[]; // 段落（可选，旧数据可能没有）
   formationChanges?: FormationChange[];
   formationAudiencePosition?: FormationAudiencePosition;
+  compositionPreset?: "pink-venom";
 }
 
 export interface PerformingProject {

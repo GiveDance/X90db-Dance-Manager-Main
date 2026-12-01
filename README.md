@@ -37,13 +37,27 @@ the matching 20.8 MB video is in `public/examples/pink-venom.mp4`.
 These assets are included in the static export and its offline cache.
 
 **Copy and practice** saves a new editable practice project before opening it.
-**Copy and create performance** first saves an editable practice copy, then links
+**Copy performance** first saves an editable practice copy, then links
 the new performance project to that copy. Each copy has a new identity and is
 saved normally; the example cannot be edited, deleted, or paired with a user's
 performance project. Clearing site data removes user projects but not the bundled
 example. Existing projects, media, and parsed rhythm data are not overwritten or
 reanalyzed when copying. Offline access requires a completed offline installation;
 the example remains recoverable from the repository if browser caches are cleared.
+
+The example also includes an eight-part generated composition in
+`src/data/examples/pink-venom-composition.json`, using the exact ranges from the
+requested `Pink Venom · Example copy 48874c56` project. **Copy performance** starts
+with this composition. **Copy and practice** retains preset
+provenance so its first performance counterpart also receives it. Clip identities
+are regenerated for each new performance. Existing projects and existing paired
+performances are not overwritten or reseeded, including when their names match
+the example. Rhythm analysis, formations, and source media are unchanged.
+
+New copies use readable incrementing names (`Pink Venom · Example copy 1`,
+`Pink Venom · Example copy 2`, `Pink Venom · Example copy 3`, ...).
+The next number is chosen from the saved local library; existing copies retain
+their names and internal identities.
 
 The supplied source media and formation data are distributed with this repository,
 not uploaded by the app. Repository access and the source media's existing usage

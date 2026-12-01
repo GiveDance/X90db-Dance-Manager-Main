@@ -255,7 +255,7 @@ export function ProjectLibrary({
                       {creatingPerformanceId === learning?.id
                         ? t("创建中…")
                         : example
-                          ? t("复制并创作演出")
+                          ? t("复制演出")
                           : language === "en"
                             ? t("演出操作")
                             : t("演出")}

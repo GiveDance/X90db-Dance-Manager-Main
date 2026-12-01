@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 import {
   createExampleCopy,
+  createExampleComposition,
   EXAMPLE_PROJECT_ID,
   getExampleProject,
   withExampleProject,
@@ -12,8 +13,8 @@ import {
 const source = JSON.parse(readFileSync(new URL("../src/data/examples/pink-venom.json", import.meta.url), "utf8"));
 
 function content(meta) {
-  const { id, name, createdAt, updatedAt, ...data } = meta;
-  void id; void name; void createdAt; void updatedAt;
+  const { id, name, createdAt, updatedAt, compositionPreset, ...data } = meta;
+  void id; void name; void createdAt; void updatedAt; void compositionPreset;
   return data;
 }
 
@@ -30,7 +31,7 @@ test("the built-in example preserves the supplied video, formations, and parsed 
 
 test("editing a copy cannot mutate the bundled example or another copy", () => {
   const first = createExampleCopy();
-  const second = createExampleCopy();
+  const second = createExampleCopy([first]);
   assert.notEqual(first.id, second.id);
   assert.notEqual(first.id, source.meta.id);
   assert.notEqual(first.id, EXAMPLE_PROJECT_ID);
@@ -53,4 +54,47 @@ test("the example survives an empty library without overwriting the original use
   const canonical = withExampleProject([{ ...getExampleProject(), formationChanges: [] }, original]);
   assert.equal(canonical.filter(project => project.id === EXAMPLE_PROJECT_ID).length, 1);
   assert.deepEqual(content(canonical[0]), content(source.meta));
+});
+
+test("example composition copies preserve all eight configured ranges with independent clip identities", () => {
+  const preset = JSON.parse(readFileSync(new URL("../src/data/examples/pink-venom-composition.json", import.meta.url), "utf8"));
+  const copy = createExampleCopy();
+  const clips = createExampleComposition(copy);
+  const anotherCopy = createExampleComposition(createExampleCopy());
+  assert.equal(clips.length, 8);
+  assert.equal(copy.compositionPreset, "pink-venom");
+  assert.equal(createExampleComposition(structuredClone(copy)).length, 8);
+  assert.deepEqual(clips.map(clip => ({ template: clip.generatedTemplate, name: clip.name, start: clip.timelineStart, end: clip.timelineStart + clip.timelineDuration })), preset.clips);
+  assert.equal(clips[0].timelineStart, 0);
+  assert.equal(clips.at(-1).timelineStart + clips.at(-1).timelineDuration, copy.duration);
+  clips.forEach((clip, index) => {
+    assert.equal(clip.kind, "generated");
+    assert.equal(clip.placed, true);
+    assert.equal(clip.playbackRate, 1);
+    assert.notEqual(clip.id, anotherCopy[index].id);
+    if (index > 0) assert.equal(clip.timelineStart, clips[index - 1].timelineStart + clips[index - 1].timelineDuration);
+  });
+  clips[0].timelineDuration = 1;
+  assert.equal(createExampleComposition(getExampleProject())[0].timelineDuration, 40.7045783996582);
+});
+
+test("ordinary projects and existing copies are not silently reseeded based on a matching name", () => {
+  const unrelated = { ...structuredClone(source.meta), name: "Pink Venom · Example copy 48874c56.mp4" };
+  const before = structuredClone(unrelated);
+  assert.equal(createExampleComposition(unrelated), undefined);
+  assert.deepEqual(unrelated, before);
+});
+
+test("new copies use readable incrementing names without renaming existing projects", () => {
+  const first = createExampleCopy();
+  assert.equal(first.name, "Pink Venom · Example copy 1.mp4");
+  const second = createExampleCopy([first]);
+  assert.equal(second.name, "Pink Venom · Example copy 2.mp4");
+  const third = createExampleCopy([first, second]);
+  assert.equal(third.name, "Pink Venom · Example copy 3.mp4");
+  const existing = [{ ...first, name: "Pink Venom · Example copy 9.mp4" }, { ...second, name: "Pink Venom · Example copy 48874c56.mp4" }];
+  const before = structuredClone(existing);
+  assert.equal(createExampleCopy(existing).name, "Pink Venom · Example copy 10.mp4");
+  assert.deepEqual(existing, before);
+  assert.equal(createExampleCopy([{ ...first, name: "copy4.mp4" }]).name, "Pink Venom · Example copy 5.mp4");
 });

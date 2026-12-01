@@ -7,7 +7,6 @@ import {
   BarChart3,
   Pencil,
   Loader2,
-  Check,
 } from "lucide-react";
 import { SegmentThumbnail } from "./SegmentThumbnail";
 import type { ThumbnailGenerator } from "@/lib/thumbnailGenerator";
@@ -18,6 +17,8 @@ import { cn } from "@/lib/cn";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { localizeSectionName } from "@/i18n/sectionNames";
 import { ResizableSidePane } from "./ResizableSidePane";
+import { Checkbox } from "./Checkbox";
+import { PrimaryButton } from "./PrimaryButton";
 
 export type SidebarTab = "beat" | "section";
 
@@ -73,7 +74,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
     onAddSection,
   } = props;
 
-  const activeRef = useRef<HTMLButtonElement>(null);
+  const activeRef = useRef<HTMLDivElement>(null);
   const lastActive = useRef(-1);
   const sortedSelection = [...selectedBeatIndices].sort((a, b) => a - b);
   const selectionIsContinuous = sortedSelection.every(
@@ -134,10 +135,10 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
               const isSelected = selectedBeatIndices.includes(i);
               const segMarkers = markers.filter((m) => m.time >= seg.start && m.time < seg.end);
               return (
-                <button
+                <div
                   key={seg.num}
                   ref={isActive ? activeRef : undefined}
-                  onClick={() => onJump(seg)}
+                  data-active-segment={isActive}
                   className={cn(
                     "group/beat flex w-full items-center gap-3 rounded-dm-card border p-4 text-left transition-colors",
                     isActive
@@ -147,6 +148,7 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                       : "border-dm-border bg-dm-card",
                   )}
                 >
+                  <button type="button" onClick={() => onJump(seg)} aria-current={isActive ? "true" : undefined} className="dm-segment-card flex min-w-0 flex-1 items-center gap-3 text-left">
                   <span
                     className={cn(
                       "flex h-6 w-6 shrink-0 items-center justify-center rounded text-dm-micro font-medium",
@@ -177,43 +179,14 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                       </div>
                     )}
                   </div>
+                  </button>
                   <span className="flex shrink-0 items-center gap-0.5">
-                    <span
-                      role="checkbox"
-                      aria-checked={isSelected}
-                      aria-label={
-                        language === "en"
-                          ? `${isSelected ? "Deselect" : "Select"} 8-count ${seg.num}`
-                          : isSelected
-                            ? `取消选择第 ${seg.num} 个八拍`
-                            : `选择第 ${seg.num} 个八拍`
-                      }
-                      tabIndex={0}
-                      data-tooltip={isSelected ? t("取消选择") : t("选择该八拍")}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onToggleBeatSelection(i);
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          event.stopPropagation();
-                          onToggleBeatSelection(i);
-                        }
-                      }}
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent",
-                        isSelected
-                          ? "bg-dm-toggle text-dm-accent hover:bg-dm-control"
-                          : "text-dm-secondary opacity-0 hover:bg-dm-hover hover:text-dm-primary group-hover/beat:opacity-100 focus-visible:opacity-100",
-                      )}
-                    >
-                      {isSelected ? (
-                        <Check className="h-4 w-4" />
-                      ) : (
-                        <span className="h-3.5 w-3.5 rounded-[3px] border border-current" />
-                      )}
-                    </span>
+                    <Checkbox
+                      checked={isSelected}
+                      label={language === "en" ? "Select 8-count " + seg.num : "选择第 " + seg.num + " 个八拍"}
+                      onChange={() => onToggleBeatSelection(i)}
+                      className={cn(!isSelected && "opacity-0 group-hover/beat:opacity-100 focus-within:opacity-100")}
+                    />
                     <span
                       role="button"
                       tabIndex={0}
@@ -241,36 +214,27 @@ function SegmentSidebarImpl(props: SegmentSidebarProps) {
                       <Repeat className="h-4 w-4" />
                     </span>
                   </span>
-                </button>
+                </div>
               );
                 })}
               </div>
           </div>
           {selectedBeatIndices.length > 0 ? (
             <div className="p-3">
-              <button
+              <PrimaryButton
                 type="button"
                 disabled={!selectionIsContinuous}
                 aria-disabled={!selectionIsContinuous}
                 aria-live="polite"
-                title={
-                  selectionIsContinuous
-                    ? t("将选中的连续八拍添加为段落")
-                    : t("请选择连续的八拍")
-                }
+                data-tooltip={!selectionIsContinuous ? t("请选择连续的八拍") : undefined}
                 onClick={onCreateSectionFromSelection}
-                className={cn(
-                  "flex w-full items-center justify-center gap-2 rounded-xl border py-3 text-dm-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dm-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dm-panel",
-                  selectionIsContinuous
-                    ? "border-dm-accent bg-dm-accent text-dm-on-accent hover:border-dm-accent hover:bg-dm-hover"
-                    : "cursor-not-allowed border-dm-border bg-dm-control text-dm-primary",
-                )}
+                className="w-full rounded-xl py-3"
               >
                 <Plus className="h-4 w-4" />
                 {selectionIsContinuous
                   ? t("添加选中八拍为段落")
                   : t("添加连续八拍为段落")}
-              </button>
+              </PrimaryButton>
             </div>
           ) : (
             <div className="flex items-center gap-2 px-5 py-3 text-dm-body text-dm-secondary">
