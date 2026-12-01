@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "clips": [
+    { "template": "street", "name": "Prismatic Spectrum", "start": 0, "end": 40.7045783996582 },
+    { "template": "minimal", "name": "Minimal Stage", "start": 40.7045783996582, "end": 51.374149322509766 },
+    { "template": "pulse", "name": "Neon Kaleidoscope", "start": 51.374149322509766, "end": 62.04371643066406 },
+    { "template": "street", "name": "Prismatic Spectrum", "start": 62.04371643066406, "end": 83.37124633789062 },
+    { "template": "constellation", "name": "Particle Burst", "start": 83.37124633789062, "end": 104.71038055419922 },
+    { "template": "minimal", "name": "Minimal Stage", "start": 104.71038055419922, "end": 115.36833953857422 },
+    { "template": "street", "name": "Prismatic Spectrum", "start": 115.36833953857422, "end": 147.37704467773438 },
+    { "template": "pulse", "name": "Neon Kaleidoscope", "start": 147.37704467773438, "end": 195.627891 }
+  ]
+}

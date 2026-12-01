@@ -142,11 +142,12 @@ function FormationKeyframeThumbnail({
       onClick={onClick}
       data-tooltip={editLabel}
       aria-label={editLabel}
+      aria-pressed={selected}
       data-formation-thumbnail={label}
       className={cn(
         "relative z-10 h-14 w-24 shrink-0 overflow-hidden rounded-lg border bg-dm-stage transition-colors",
         selected
-          ? "border-dm-accent ring-1 ring-dm-accent/40"
+          ? "border-dm-accent"
           : "border-dm-border hover:border-dm-accent",
       )}
     >
@@ -235,12 +236,7 @@ export function FormationSidebar({
           return (
             <div
               key={change.id}
-              className={cn(
-                "relative rounded-dm-card border bg-dm-card p-3 transition-colors",
-                sourceSelected || targetSelected
-                  ? "border-dm-accent"
-                  : "border-dm-border hover:border-dm-accent/50",
-              )}
+              className="dm-formation-change relative rounded-dm-card border border-dm-border bg-dm-card p-3"
             >
               {index > 0 && (
                 <span

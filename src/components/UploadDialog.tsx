@@ -55,10 +55,11 @@ export function UploadDialog({ mode, onFile, onClose }: UploadDialogProps) {
       </div>
       <p className="dm-eyebrow">{mode === "learning" ? "PRACTICE STUDIO" : "PERFORMANCE STUDIO"}</p>
       <h2 id={titleId}>{mode === "learning" ? copy.practiceTitle : copy.performanceTitle}</h2>
-      <p id={descriptionId} className="dm-upload-description">{copy.uploadNote}</p>
       <div className="dm-upload-surface">
         <Uploader
           mode={mode}
+          fill
+          descriptionId={descriptionId}
           onFile={(file) => {
             if (dialogRef.current?.open) onFileRef.current(file);
           }}

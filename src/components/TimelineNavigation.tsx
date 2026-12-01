@@ -83,9 +83,12 @@ export function useTimelineNavigation(contentKey: number) {
 
   useEffect(() => {
     const frame = requestAnimationFrame(syncScrollMetrics);
+    const observer = new ResizeObserver(syncScrollMetrics);
+    if (viewportRef.current) observer.observe(viewportRef.current);
     window.addEventListener("resize", syncScrollMetrics);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
       window.removeEventListener("resize", syncScrollMetrics);
     };
   }, [zoom, contentKey]);
@@ -137,6 +140,26 @@ export function useTimelineNavigation(contentKey: number) {
     event.currentTarget.releasePointerCapture?.(event.pointerId);
   };
 
+  const onScrollbarKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const viewport = viewportRef.current;
+    if (!viewport || scrollMetrics.visibleRatio >= 1) return;
+    const maximum = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const step = Math.max(24, viewport.clientWidth / 10);
+    const destinations: Record<string, number> = {
+      ArrowLeft: viewport.scrollLeft - step,
+      ArrowRight: viewport.scrollLeft + step,
+      PageUp: viewport.scrollLeft - viewport.clientWidth * .9,
+      PageDown: viewport.scrollLeft + viewport.clientWidth * .9,
+      Home: 0,
+      End: maximum,
+    };
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    viewport.scrollLeft = Math.max(0, Math.min(maximum, destinations[event.key]));
+    syncScrollMetrics();
+  };
+
   return {
     zoom,
     viewportId,
@@ -148,6 +171,7 @@ export function useTimelineNavigation(contentKey: number) {
     onScrollbarPointerDown,
     onScrollbarPointerMove,
     onScrollbarPointerUp,
+    onScrollbarKeyDown,
     onScrollbarPointerCancel: () => {
       scrollbarDragRef.current = null;
     },
@@ -174,13 +198,16 @@ export function TimelineNavigationControls({
     onScrollbarPointerMove,
     onScrollbarPointerUp,
     onScrollbarPointerCancel,
+    onScrollbarKeyDown,
   } = navigation;
 
   return (
     <div
       data-timeline-navigation
+      role="group"
+      aria-label={t("时间线缩放与滚动")}
       className={cn(
-        "mt-2 flex h-8 items-center overflow-hidden rounded-lg bg-dm-control",
+        "mt-2 flex h-9 items-center rounded-lg border border-dm-border bg-dm-control",
         className,
       )}
     >
@@ -191,7 +218,7 @@ export function TimelineNavigationControls({
           aria-label={t("缩小时间线")}
           data-tooltip={t("缩小时间线")}
           onClick={() => changeZoom(-1)}
-          className="flex h-7 w-7 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary active:bg-dm-control disabled:cursor-not-allowed disabled:opacity-25"
+          className="flex h-7 w-7 items-center justify-center rounded-md text-dm-primary transition-colors hover:bg-dm-hover active:bg-dm-control disabled:cursor-not-allowed disabled:text-dm-secondary"
         >
           <ZoomOut className="h-3.5 w-3.5" strokeWidth={1.75} />
         </button>
@@ -204,40 +231,46 @@ export function TimelineNavigationControls({
           aria-label={t("放大时间线")}
           data-tooltip={t("放大时间线")}
           onClick={() => changeZoom(1)}
-          className="flex h-7 w-7 items-center justify-center rounded-md text-dm-secondary transition-colors hover:bg-dm-hover hover:text-dm-primary active:bg-dm-control disabled:cursor-not-allowed disabled:opacity-25"
+          className="flex h-7 w-7 items-center justify-center rounded-md text-dm-primary transition-colors hover:bg-dm-hover active:bg-dm-control disabled:cursor-not-allowed disabled:text-dm-secondary"
         >
           <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.75} />
         </button>
       </div>
-      <span className="h-4 w-px shrink-0 bg-dm-control" />
+      <span className="h-4 w-px shrink-0 bg-dm-secondary/40" aria-hidden="true" />
       <div className="flex h-full min-w-0 flex-1 items-center px-3">
         <div
           ref={scrollbarRef}
           role="scrollbar"
+          data-fit={zoom === 1}
           aria-label={t("移动时间线")}
           aria-controls={viewportId}
           aria-orientation="horizontal"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(scrollMetrics.position * 100)}
+          aria-valuetext={scrollMetrics.visibleRatio >= 1 ? t("时间线已完整显示") : `${Math.round(scrollMetrics.position * 100)}%`}
+          aria-disabled={scrollMetrics.visibleRatio >= 1}
+          tabIndex={scrollMetrics.visibleRatio < 1 ? 0 : -1}
+          onKeyDown={onScrollbarKeyDown}
           onPointerDown={onScrollbarPointerDown}
           onPointerMove={onScrollbarPointerMove}
           onPointerUp={onScrollbarPointerUp}
           onPointerCancel={onScrollbarPointerCancel}
           className={cn(
-            "relative h-5 flex-1 touch-none rounded-full",
+            "dm-timeline-scrollbar group/scrollbar relative h-6 flex-1 touch-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dm-accent",
             scrollMetrics.visibleRatio < 1
               ? "cursor-ew-resize"
               : "cursor-default",
           )}
         >
-          <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-dm-control" />
+          <span aria-hidden="true" className="dm-timeline-track absolute left-0 right-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-dm-stage" />
           <span
+            aria-hidden="true"
             className={cn(
-              "absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full transition-colors",
+              "dm-timeline-thumb absolute top-1/2 h-3 -translate-y-1/2 rounded-full transition-colors",
               scrollMetrics.visibleRatio < 1
-                ? "bg-dm-control hover:bg-neutral-500"
-                : "bg-dm-control",
+                ? "bg-dm-secondary group-hover/scrollbar:bg-dm-accent group-focus-visible/scrollbar:bg-dm-accent"
+                : "bg-dm-secondary",
             )}
             style={{
               left: `${scrollMetrics.position * (1 - scrollMetrics.visibleRatio) * 100}%`,

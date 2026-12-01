@@ -1,43 +1,35 @@
 "use client";
 
-import { cn } from "@/lib/cn";
-
 export function Toggle({
   checked,
   onChange,
   label,
-  accent = "blue",
+  id,
+  descriptionId,
+  disabled,
 }: {
   checked: boolean;
   onChange: (checked: boolean) => void;
   label: string;
   accent?: "blue" | "violet";
+  id?: string;
+  descriptionId?: string;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
+      id={id}
       role="switch"
       aria-checked={checked}
       aria-label={label}
+      aria-describedby={descriptionId}
+      disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={cn(
-        "dm-toggle relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2",
-        accent === "violet"
-          ? "focus-visible:ring-violet-400"
-          : "focus-visible:ring-blue-400",
-        checked
-          ? accent === "violet"
-            ? "dm-toggle-on bg-violet-500"
-            : "dm-toggle-on bg-blue-500"
-          : "bg-neutral-600",
-      )}
+      className="dm-toggle"
     >
-      <span
-        className={cn(
-          "absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow transition-transform",
-          checked ? "translate-x-5" : "translate-x-0",
-        )}
-      />
+      <span className="dm-toggle-track" aria-hidden="true" />
+      <span className="dm-toggle-thumb" aria-hidden="true" />
     </button>
   );
 }

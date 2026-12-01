@@ -1,5 +1,7 @@
 "use client";
 
+import { isInteractiveShortcutTarget } from "@/lib/keyboard";
+
 import {
   ArrowLeft,
   Clapperboard,
@@ -754,15 +756,7 @@ export function PerformingWorkspace({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (switchingWorkspace) return;
-      const target = event.target as HTMLElement;
-      if (
-        target.tagName === "INPUT" ||
-        target.tagName === "TEXTAREA" ||
-        target.tagName === "SELECT" ||
-        target.isContentEditable
-      ) {
-        return;
-      }
+      if (event.defaultPrevented || isInteractiveShortcutTarget(event.target)) return;
       if (event.code === "Space") {
         event.preventDefault();
         actions.togglePlay();
@@ -1066,19 +1060,25 @@ export function PerformingWorkspace({
               {t("素材设置")}
             </p>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            {selectedId === OVERLAY_MATERIAL_ID ? (
-              <OverlayInspector
-                settings={stageSettings}
-                onChange={updateStage}
-              />
-            ) : null}
+          <div data-inspector-list className="scrollbar-thin min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pb-3">
+            <OverlayInspector
+              settings={stageSettings}
+              onChange={updateStage}
+              selected={selectedId === OVERLAY_MATERIAL_ID}
+              onSelect={() => setSelectedId(OVERLAY_MATERIAL_ID)}
+            />
             {layout.length > 0 ? (
-              <div className="space-y-3 px-3 pb-3 pt-0">
+              <div className="space-y-3">
                 {layout.map((clip, index) => (
                   <ClipInspector
                     key={clip.id}
                     clip={clip}
+                    selected={selectedId === clip.id}
+                    onSelect={() => setSelectedId(clip.id)}
+                    beatTimes={beats}
+                    duration={state.duration}
+                    bpm={project.bpm ?? 120}
+                    offset={performanceStart ?? project.offset ?? 0}
                     previousEnd={layout[index - 1]?.timelineEnd ?? 0}
                     nextStart={layout[index + 1]?.timelineStart ?? state.duration}
                     onChange={updateClip}

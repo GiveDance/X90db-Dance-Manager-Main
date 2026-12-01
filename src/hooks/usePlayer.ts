@@ -22,6 +22,7 @@ export function usePlayer() {
   const loopRef = useRef<LoopRange | null>(null);
   // 5678 倒计时（练舞准备时间）：每次循环重复前都会出现。
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [countdownTarget, setCountdownTarget] = useState<number | null>(null);
   const countingRef = useRef(false);
   const cdTimers = useRef<number[]>([]);
   const restartRef = useRef<() => void>(() => {});
@@ -38,18 +39,20 @@ export function usePlayer() {
   // 暂停 → 5→6→7→8（间隔 intervalMs，静音）→ 回调播放。
   // 循环用固定 1 秒；起播前的「跟拍 count-in」用一拍的时长。
   const runCountdown = useCallback(
-    (onDone: () => void, intervalMs = 1000) => {
+    (onDone: () => void, intervalMs = 1000, targetTime = 0) => {
       clearCountdownTimers();
       countingRef.current = true;
       setIsPlaying(false);
       videoRef.current?.pause();
       setCountdown(5);
+      setCountdownTarget(targetTime);
       cdTimers.current.push(window.setTimeout(() => setCountdown(6), intervalMs));
       cdTimers.current.push(window.setTimeout(() => setCountdown(7), intervalMs * 2));
       cdTimers.current.push(window.setTimeout(() => setCountdown(8), intervalMs * 3));
       cdTimers.current.push(
         window.setTimeout(() => {
           setCountdown(null);
+          setCountdownTarget(null);
           countingRef.current = false;
           onDone();
         }, intervalMs * 4),
@@ -70,7 +73,7 @@ export function usePlayer() {
     runCountdown(() => {
       setIsPlaying(true);
       v.play().catch(() => setIsPlaying(false));
-    }, beatMsRef.current);
+    }, beatMsRef.current, lp.start);
   }, [runCountdown]);
   useEffect(() => {
     restartRef.current = restartLoop;
@@ -114,6 +117,7 @@ export function usePlayer() {
       clearCountdownTimers();
       countingRef.current = false;
       setCountdown(null);
+      setCountdownTarget(null);
       setIsPlaying(true);
       v.play().catch(() => setIsPlaying(false));
       return;
@@ -133,6 +137,7 @@ export function usePlayer() {
     const clamped = Math.max(0, Math.min(t, v.duration || t));
     v.currentTime = clamped;
     setCurrentTime(clamped);
+    if (countingRef.current) setCountdownTarget(clamped);
   }, []);
 
   const startWithCountIn = useCallback(
@@ -148,7 +153,7 @@ export function usePlayer() {
       runCountdown(() => {
         setIsPlaying(true);
         v.play().catch(() => setIsPlaying(false));
-      }, beatMsRef.current);
+      }, beatMsRef.current, clamped);
     },
     [clearCountdownTimers, runCountdown],
   );
@@ -189,6 +194,7 @@ export function usePlayer() {
     clearCountdownTimers();
     countingRef.current = false;
     setCountdown(null);
+    setCountdownTarget(null);
   }, [clearCountdownTimers]);
 
   /** 设置循环 5678 每拍的真实时长（毫秒），由 BPM 与倍速推导。 */
@@ -223,7 +229,7 @@ export function usePlayer() {
   return {
     videoRef,
     videoProps,
-    state: { isPlaying, currentTime, duration, volume, muted, playbackRate, mirrored, countdown },
+    state: { isPlaying, currentTime, duration, volume, muted, playbackRate, mirrored, countdown, countdownTarget },
     actions: {
       play,
       pause,

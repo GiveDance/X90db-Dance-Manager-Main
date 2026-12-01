@@ -2,6 +2,7 @@
 @import "./dance-theme.css";
 @import "./home.css";
 @import "./library-views.css";
+@import "./workspace-components.css";
 @custom-variant workspace (&:where(.dm-workspace, .dm-workspace *));
 
 :root {
@@ -76,22 +77,6 @@
 
 .dm-workspace .dm-field:focus-within {
   border-color: var(--color-dm-accent);
-}
-
-.dm-workspace [role="switch"] {
-  background: var(--color-dm-control);
-}
-
-.dm-workspace [role="switch"][aria-checked="true"] {
-  background: var(--color-dm-accent);
-}
-
-.dm-workspace [role="switch"] > span {
-  background: var(--color-dm-primary);
-}
-
-.dm-workspace [role="switch"][aria-checked="true"] > span {
-  background: var(--color-dm-on-accent);
 }
 
 .dm-segment-selected {

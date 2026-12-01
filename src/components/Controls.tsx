@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { ProgressBar } from "./ProgressBar";
 import { Toggle } from "./Toggle";
+import { CheckboxCard } from "./CheckboxCard";
+import { PrimaryButton } from "./PrimaryButton";
 import { formatTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import type {
@@ -53,27 +55,26 @@ const AMBIENT_VIZ_MODES: {
   { key: "breath", label: "呼吸灯", desc: "边缘呼吸扩散，第1拍更重", icon: <Waves className="h-4 w-4" /> },
 ];
 
-function VizModeButton({
-  config,
-  onChange,
-}: {
-  config: BeatVizConfig;
-  onChange: (config: BeatVizConfig) => void;
-}) {
+export function VizModeButton({ config, onChange }: { config: BeatVizConfig; onChange: (config: BeatVizConfig) => void; }) {
   const { t, translateText } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
   const breathSizeId = useId();
   useWorkspacePopoverAlignment(open, ref, menuRef);
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    const onDown = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKeyDown);
@@ -83,177 +84,46 @@ function VizModeButton({
     };
   }, [open]);
 
-  const setCountPointPosition = (position: CountPointPosition) => {
-    onChange({ ...config, countPointPosition: position });
-  };
-
   return (
     <div ref={ref} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         data-tooltip={t("节拍视觉设置")}
         aria-label={t("节拍视觉设置")}
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className={cn(
-          "flex h-9 items-center justify-center rounded-lg px-2.5 text-dm-primary transition-colors hover:bg-dm-control [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
-          open && "text-dm-accent",
-          open && "bg-dm-toggle",
-        )}
+        aria-controls={open ? menuId : undefined}
+        onClick={() => setOpen(!open)}
+        className={cn("flex h-9 items-center justify-center rounded-lg px-2.5 text-dm-primary transition-colors hover:bg-dm-control [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]", open && "bg-dm-toggle text-dm-accent")}
       >
-        <Sparkles className="h-5 w-5" />
+        <Sparkles aria-hidden="true" className="h-5 w-5" />
       </button>
       {open && (
-        <div ref={menuRef} className="absolute bottom-full right-0 z-30 mb-2 max-h-[calc(100dvh-2rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-dm-border bg-dm-card p-2 shadow-2xl">
-          <div className="px-2 pb-1.5 pt-1 text-dm-body font-medium text-dm-secondary">
-            {t("节拍视觉")}
-          </div>
-
-          <div
-            className={cn(
-              "overflow-hidden rounded-lg border transition-colors",
-              config.countPoints
-                ? "border-dm-accent/25"
-                : "border-transparent",
-            )}
-          >
-            <button
-              type="button"
-              aria-pressed={config.countPoints}
-              onClick={() =>
-                onChange({ ...config, countPoints: !config.countPoints })
-              }
-              className={cn(
-                "flex w-full items-center gap-2.5 px-2 py-2 text-left transition-colors",
-                config.countPoints
-                  ? "bg-dm-toggle text-dm-accent"
-                  : "text-dm-primary hover:bg-dm-hover",
-              )}
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dm-control">
-                <Grid2X2 className="h-4 w-4" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-dm-body font-medium">{t("计数拍点")}</span>
-                <span className="block text-dm-body text-dm-secondary">
-                  {t("显示当前八拍和计数位置")}
-                </span>
-              </span>
-              <span
-                className={cn(
-                  "flex h-5 w-5 items-center justify-center rounded-md border",
-                  config.countPoints
-                    ? "border-dm-accent bg-dm-accent text-dm-on-accent"
-                    : "border-dm-border",
-                )}
-              >
-                {config.countPoints && <Check className="h-3.5 w-3.5" />}
-              </span>
-            </button>
-
-            {config.countPoints && (
-              <div className="border-t border-dm-accent/20 bg-black/25 p-2.5">
-                <div className="mb-1.5 text-dm-body text-dm-secondary">
-                  {t("位置")}
-                </div>
-                <div className="grid grid-cols-4 gap-1 rounded-lg bg-black/25 p-1">
-                  {(
-                    [
-                      ["top", "顶部"],
-                      ["bottom", "底部"],
-                      ["left", "左侧"],
-                      ["right", "右侧"],
-                    ] as [CountPointPosition, string][]
-                  ).map(([position, label]) => (
-                    <button
-                      type="button"
-                      key={position}
-                      aria-pressed={config.countPointPosition === position}
-                      onClick={() => setCountPointPosition(position)}
-                      className={cn(
-                        "rounded-md px-1 py-1.5 text-dm-body font-medium transition-colors",
-                        config.countPointPosition === position
-                          ? "bg-dm-accent text-dm-on-accent"
-                          : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary",
-                      )}
-                    >
-                      {translateText(label)}
-                    </button>
-                  ))}
-                </div>
+        <div ref={menuRef} id={menuId} role="group" aria-label={t("节拍视觉")} className="absolute bottom-full right-0 z-30 mb-2 max-h-[calc(100dvh-2rem)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-dm-border bg-dm-card p-3 shadow-2xl">
+          <p className="mb-3 text-dm-body font-medium text-dm-secondary">{t("节拍视觉")}</p>
+          <div className="space-y-3" data-beat-visual-options>
+            <CheckboxCard checked={config.countPoints} onChange={(countPoints) => onChange({ ...config, countPoints })} label={t("计数拍点")} description={t("显示当前八拍和计数位置")} icon={<Grid2X2 className="h-4 w-4" />}>
+              <div className="mb-2 text-dm-body text-dm-secondary">{t("位置")}</div>
+              <div role="group" aria-label={t("位置")} className="grid grid-cols-4 gap-1 rounded-lg bg-dm-stage p-1">
+                {([["top", "顶部"], ["bottom", "底部"], ["left", "左侧"], ["right", "右侧"]] as [CountPointPosition, string][]).map(([position, label]) => (
+                  <button type="button" key={position} aria-pressed={config.countPointPosition === position} onClick={() => onChange({ ...config, countPointPosition: position })} className={cn("rounded-md px-1 py-1.5 text-dm-body font-medium transition-colors", config.countPointPosition === position ? "bg-dm-accent text-dm-on-accent" : "text-dm-secondary hover:bg-dm-hover hover:text-dm-primary")}>
+                    {translateText(label)}
+                  </button>
+                ))}
               </div>
-            )}
-          </div>
-
-          <div className="my-1 h-px bg-dm-control" />
-
-          {AMBIENT_VIZ_MODES.map((mode) => {
-            const on = config[mode.key];
-            return (
-              <div
-                key={mode.key}
-                className={cn(
-                  "overflow-hidden rounded-lg",
-                  mode.key === "breath" && on && "border border-dm-accent/25",
-                )}
-              >
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() =>
-                    onChange({ ...config, [mode.key]: !config[mode.key] })
-                  }
-                  className={cn(
-                    "flex w-full items-center gap-2.5 px-2 py-2 text-left transition-colors",
-                    on ? "bg-dm-toggle text-dm-accent" : "text-dm-primary hover:bg-dm-hover",
-                  )}
-                >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-dm-control">
-                    {mode.icon}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-dm-body font-medium">
-                      {translateText(mode.label)}
-                    </span>
-                    <span className="block text-dm-body text-dm-secondary">
-                      {translateText(mode.desc)}
-                    </span>
-                  </span>
-                  <span
-                    className={cn(
-                      "flex h-5 w-5 items-center justify-center rounded-md border",
-                      on ? "border-dm-accent bg-dm-accent text-dm-on-accent" : "border-dm-border",
-                    )}
-                  >
-                    {on && <Check className="h-3.5 w-3.5" />}
-                  </span>
-                </button>
-                {mode.key === "breath" && on && (
-                  <div className="border-t border-dm-accent/20 bg-black/25 p-2.5">
-                    <div className="mb-2 flex items-center justify-between text-dm-body">
-                      <label htmlFor={breathSizeId} className="text-dm-secondary">{t("大小")}</label>
-                      <span className="tabular-nums text-dm-accent">{config.breathSize}%</span>
-                    </div>
-                    <input
-                      id={breathSizeId}
-                      type="range"
-                      min={100}
-                      max={300}
-                      step={1}
-                      value={config.breathSize}
-                      aria-label={t("呼吸灯大小")}
-                      aria-valuetext={`${config.breathSize}%`}
-                      onChange={(event) => onChange({
-                        ...config,
-                        breathSize: Number(event.target.value),
-                      })}
-                      className="h-5 w-full cursor-pointer accent-dm-accent"
-                    />
+            </CheckboxCard>
+            {AMBIENT_VIZ_MODES.map((mode) => (
+              <CheckboxCard key={mode.key} checked={config[mode.key]} onChange={(checked) => onChange({ ...config, [mode.key]: checked })} label={translateText(mode.label)} description={translateText(mode.desc)} icon={mode.icon}>
+                {mode.key === "breath" && <>
+                  <div className="mb-2 flex items-center justify-between text-dm-body">
+                    <label htmlFor={breathSizeId} className="text-dm-secondary">{t("大小")}</label>
+                    <span className="tabular-nums text-dm-accent">{config.breathSize}%</span>
                   </div>
-                )}
-              </div>
-            );
-          })}
+                  <input id={breathSizeId} type="range" min={100} max={300} step={1} value={config.breathSize} aria-label={t("呼吸灯大小")} aria-valuetext={config.breathSize + "%"} onChange={(event) => onChange({ ...config, breathSize: Number(event.target.value) })} className="h-5 w-full cursor-pointer accent-dm-accent" />
+                </>}
+              </CheckboxCard>
+            ))}
+          </div>
         </div>
       )}
     </div>
@@ -543,6 +413,8 @@ function HintMenu(props: {
   onAdd: ControlsProps["onAddMarker"];
 }) {
   const { language, t } = useLanguage();
+  const toggleId = useId();
+  const toggleDescriptionId = useId();
   const [open, setOpen] = useState(props.initiallyOpen);
   const [time, setTime] = useState(() => formatTime(props.currentTime));
   const [label, setLabel] = useState("");
@@ -616,23 +488,25 @@ function HintMenu(props: {
 
           {props.showToggle && (
             <>
-              <div className="flex items-center justify-between gap-4 rounded-lg bg-dm-control px-3 py-2.5">
-                <div className="min-w-0 flex-1">
-                  <div className="text-dm-body text-dm-primary">
+              <label htmlFor={toggleId} className="flex cursor-pointer items-center justify-between gap-4 rounded-lg bg-dm-control px-3 py-2.5">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-dm-body text-dm-primary">
                     {language === "en" ? t("动作提示") : t("显示提示")}
-                  </div>
-                  <div className="text-dm-body text-dm-secondary">
+                  </span>
+                  <span id={toggleDescriptionId} className="block text-dm-body text-dm-secondary">
                     {t("在视频上显示已添加的动作提示")}
-                  </div>
-                </div>
+                  </span>
+                </span>
                 <Toggle
+                  id={toggleId}
+                  descriptionId={toggleDescriptionId}
                   checked={props.enabled}
                   onChange={props.onToggle}
                   label={
                     language === "en" ? t("动作提示") : t("显示动作提示")
                   }
                 />
-              </div>
+              </label>
               <div className="my-3 h-px bg-dm-control" />
               <div className="mb-2 text-dm-body font-medium text-dm-primary">
                 {t("添加提示")}
@@ -709,15 +583,15 @@ function HintMenu(props: {
               </div>
             </fieldset>
           </div>
-          <button
+          <PrimaryButton
             type="button"
             disabled={!canAdd}
             onClick={addHint}
-            className="mt-4 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-dm-accent text-dm-body font-medium text-dm-on-accent transition-colors hover:bg-dm-hover disabled:cursor-not-allowed disabled:bg-dm-control disabled:text-dm-primary"
+            className="mt-4 h-9 w-full gap-1.5"
           >
             <Plus className="h-4 w-4" />
             {t("添加提示")}
-          </button>
+          </PrimaryButton>
         </div>
       )}
     </div>

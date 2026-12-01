@@ -181,7 +181,7 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
           </BrandButton>
           <BrandButton disabled={busy} onClick={() => performing ? actions.onOpenPerforming(performing.id) : learning && actions.onCreatePerformance(learning.id)}>
             {actions.openingPerformingId || actions.creatingPerformanceId ? <Loader2 className="dm-spinner" aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
-            {actions.creatingPerformanceId ? copy.creating : actions.openingPerformingId ? copy.opening : example ? t("复制并创作演出") : copy.editPerformance}
+            {actions.creatingPerformanceId ? copy.creating : actions.openingPerformingId ? copy.opening : example ? t("复制演出") : copy.editPerformance}
           </BrandButton>
           {libraryView === "cards" && utilities}
         </div>

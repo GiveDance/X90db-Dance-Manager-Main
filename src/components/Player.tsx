@@ -1,5 +1,7 @@
 "use client";
 
+import { isInteractiveShortcutTarget } from "@/lib/keyboard";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { ArrowLeft, Crosshair, Download, Loader2, Sparkles, Upload } from "lucide-react";
@@ -275,6 +277,9 @@ export function Player({
     () => findSectionIndex(sections, segments, currentTime),
     [sections, segments, currentTime],
   );
+  const selectionTime = state.countdown != null ? state.countdownTarget ?? currentTime : currentTime;
+  const selectedSegmentIndex = useMemo(() => findSegmentIndex(segments, selectionTime), [segments, selectionTime]);
+  const selectedSectionIndex = useMemo(() => findSectionIndex(sections, segments, selectionTime), [sections, segments, selectionTime]);
   const activeSegmentNumber =
     activeIndex >= 0 ? segments[activeIndex]?.num ?? null : null;
   const secondsPerBeat = activeIndex >= 0
@@ -623,9 +628,7 @@ export function Player({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (switchingWorkspace || sectionDialog || exportOpen || formationEditing) return;
-      const t = e.target as HTMLElement;
-      const tag = t.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || t.isContentEditable) return;
+      if (e.defaultPrevented || isInteractiveShortcutTarget(e.target)) return;
       if (e.code === "Space") {
         e.preventDefault();
         actions.togglePlay();
@@ -914,7 +917,7 @@ export function Player({
         segments={segments}
         markers={markers}
         generator={generator}
-        activeIndex={activeIndex}
+        activeIndex={selectedSegmentIndex}
         beatLoopKey={beatLoopKey}
         onJump={playSegmentWithCountIn}
         onToggleBeatLoop={toggleBeatLoop}
@@ -922,7 +925,7 @@ export function Player({
         onToggleBeatSelection={toggleBeatSelection}
         onCreateSectionFromSelection={createSectionFromSelection}
         sections={sections}
-        activeSectionIndex={activeSectionIndex}
+        activeSectionIndex={selectedSectionIndex}
         sectionLoopKey={sectionLoopKey}
         detectingSections={detecting}
         onJumpSection={jumpSection}
