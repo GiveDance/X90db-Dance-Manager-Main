@@ -18,11 +18,11 @@ export function LandingExperience({
   onPractice, onPerformance, onProjects, onMotion, projectCount, projectsLoading, active = true,
 }: LandingExperienceProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const { setLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage();
 
   useEffect(() => {
     const sendState = () => frameRef.current?.contentWindow?.postMessage({
-      type: "rhyvision-home-state", projectCount, projectsLoading, active,
+      type: "rhyvision-home-state", projectCount, projectsLoading, active, language,
     }, window.location.origin);
     const receive = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frameRef.current?.contentWindow) return;
@@ -42,7 +42,7 @@ export function LandingExperience({
     window.addEventListener("message", receive);
     sendState();
     return () => window.removeEventListener("message", receive);
-  }, [onPractice, onPerformance, onProjects, onMotion, projectCount, projectsLoading, active, setLanguage]);
+  }, [onPractice, onPerformance, onProjects, onMotion, projectCount, projectsLoading, active, language, setLanguage]);
 
   return (
     <iframe
@@ -51,7 +51,7 @@ export function LandingExperience({
       title="Rhyvision — Home and our story"
       allow="autoplay"
       onLoad={() => frameRef.current?.contentWindow?.postMessage({
-        type: "rhyvision-home-state", projectCount, projectsLoading, active,
+        type: "rhyvision-home-state", projectCount, projectsLoading, active, language,
       }, window.location.origin)}
       style={{ display: "block", width: "100%", height: "100%", border: 0, background: "#100a19" }}
     />

@@ -178,7 +178,7 @@ export const englishMessages = {
   "抢先体验": "Early access",
   "开发中": "Beta",
   "听障人士舞蹈小助手": "Built for Deaf and hard-of-hearing dancers",
-  "Designed for X90dB 聋人街舞团 by Studio 8 × Give":
+  "Designed for X-90dB 聋人街舞团 by Studio 8 × Give":
     "by Studio 8 × Give",
   "选择模式开始": "Choose a mode to begin",
   "配色": "Color palette",
