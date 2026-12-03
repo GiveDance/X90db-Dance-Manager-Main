@@ -83,7 +83,6 @@ interface PlayerProps {
     "bpm" | "offset" | "beats" | "engine" | "confidence"
   >;
   initialPerformanceStart?: number | null;
-  initialCalibrationOpen?: boolean;
   initialMarkers?: Marker[];
   initialSections?: DanceSection[];
   initialFormationChanges?: FormationChange[];
@@ -116,7 +115,6 @@ export function Player({
   analysis,
   defaultAnalysis,
   initialPerformanceStart,
-  initialCalibrationOpen = false,
   initialMarkers,
   initialSections,
   initialFormationChanges,
@@ -155,7 +153,6 @@ export function Player({
   const calibrationAnchorRef = useRef<HTMLDivElement>(null);
   const calibrationPanelRef = useRef<HTMLDivElement>(null);
   useWorkspacePopoverAlignment(calibOpen, calibrationAnchorRef, calibrationPanelRef);
-  const calibrationTimerRef = useRef<number | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
   const [detecting, setDetecting] = useState(false);
   const [selectedBeatIndices, setSelectedBeatIndices] = useState<number[]>([]);
@@ -163,25 +160,7 @@ export function Player({
     { mode: "new" | "edit"; index: number; draft: DanceSection } | null
   >(null);
   const [loopTarget, setLoopTarget] = useState<LoopTarget>(null);
-  useEffect(() => {
-    if (!initialCalibrationOpen) return;
-    calibrationTimerRef.current = window.setTimeout(() => {
-      calibrationTimerRef.current = null;
-      setCalibOpen(true);
-    }, 1000);
-    return () => {
-      if (calibrationTimerRef.current != null) {
-        window.clearTimeout(calibrationTimerRef.current);
-        calibrationTimerRef.current = null;
-      }
-    };
-  }, [initialCalibrationOpen]);
-
   const toggleCalibration = useCallback(() => {
-    if (calibrationTimerRef.current != null) {
-      window.clearTimeout(calibrationTimerRef.current);
-      calibrationTimerRef.current = null;
-    }
     setCalibOpen((open) => !open);
   }, []);
 

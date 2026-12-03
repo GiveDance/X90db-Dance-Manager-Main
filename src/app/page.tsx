@@ -58,7 +58,6 @@ interface CurrentDance {
   id: string;
   url: string;
   meta: SavedDanceMeta;
-  openCalibrationOnEnter: boolean;
 }
 
 interface CurrentPerformingProject {
@@ -462,7 +461,7 @@ export default function HomePage() {
       };
 
       latestLearningMetaRef.current = meta;
-      setCurrent({ id: meta.id, url, meta, openCalibrationOnEnter: true });
+      setCurrent({ id: meta.id, url, meta });
       setPhase("player");
 
       // Persist independently so a large IndexedDB write cannot hold the analysis screen open.
@@ -582,7 +581,6 @@ export default function HomePage() {
           id: resolvedMeta.id,
           url,
           meta: resolvedMeta,
-          openCalibrationOnEnter: false,
         });
         setMode("learning");
         setPhase("player");
@@ -790,7 +788,6 @@ export default function HomePage() {
           id: meta.id,
           url,
           meta,
-          openCalibrationOnEnter: false,
         });
         setMode("learning");
         setPhase("player");
@@ -1000,7 +997,6 @@ export default function HomePage() {
           engine: current.meta.analysisEngine,
           confidence: current.meta.analysisConfidence,
         }}
-        initialCalibrationOpen={current.openCalibrationOnEnter}
         initialMarkers={current.meta.markers}
         initialSections={current.meta.sections}
         initialFormationChanges={current.meta.formationChanges}
