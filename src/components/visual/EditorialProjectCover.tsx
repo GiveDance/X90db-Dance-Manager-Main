@@ -24,8 +24,8 @@ export function EditorialProjectCover({ id, title, learningId, performingId, siz
   const imageUrl = (clearEdges ? ready?.cardUrl : ready?.url) ?? fallbackUrl;
 
   return (
-    <div className="dm-editorial-cover" data-cover-style={style} data-frame-time={ready?.frameTime} aria-hidden="true">
-      {imageUrl ? <Image src={imageUrl} alt="" width={768} height={768} loading="eager" draggable={false} /> : <span className="dm-editorial-placeholder">{coverTitle(title)}</span>}
+    <div className="dm-editorial-cover" data-cover-style={style} data-cover-layout={clearEdges ? "card" : "cd"} data-frame-time={ready?.frameTime} aria-hidden="true">
+      {imageUrl ? <Image src={imageUrl} alt="" width={768} height={768} loading="eager" draggable={false} /> : !clearEdges && <span className="dm-editorial-placeholder">{coverTitle(title)}</span>}
     </div>
   );
 }

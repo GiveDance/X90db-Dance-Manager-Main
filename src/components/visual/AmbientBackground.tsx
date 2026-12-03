@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/cn";
+import { createLibraryParticlePath, sampleAmbientParticlePath, type AmbientParticlePath } from "./ambientPaths";
 
 interface Particle {
   x: number;
@@ -9,11 +11,12 @@ interface Particle {
   lifetime: number;
   speed: number;
   color: number;
+  path?: AmbientParticlePath;
 }
 
 const COLORS = ["#D3B5F1", "#AA73DB", "#D782C8", "#7977D9"];
 
-export function AmbientBackground() {
+export function AmbientBackground({ className, variant = "default" }: { className?: string; variant?: "default" | "subtle" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -25,6 +28,7 @@ export function AmbientBackground() {
       return;
     }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const speed = variant === "subtle" ? .7 : 1;
     const sprites = COLORS.map((color) => {
       const sprite = document.createElement("canvas");
       sprite.width = sprite.height = 24;
@@ -47,14 +51,23 @@ export function AmbientBackground() {
     let elapsed = 0;
     let particles: Particle[] = [];
 
-    const seed = (): Particle => ({
-      x: Math.random() * width,
-      y: height * (0.2 + Math.random() * 0.6),
-      age: 0,
-      lifetime: 6 + Math.random() * 8,
-      speed: 24 + Math.random() * 30,
-      color: Math.floor(Math.random() * COLORS.length),
-    });
+    const seed = (): Particle => {
+      const particle: Particle = {
+        x: Math.random() * width,
+        y: height * (0.2 + Math.random() * 0.6),
+        age: 0,
+        lifetime: 6 + Math.random() * 8,
+        speed: (24 + Math.random() * 30) * speed,
+        color: Math.floor(Math.random() * COLORS.length),
+        path: variant === "subtle" ? createLibraryParticlePath() : undefined,
+      };
+      if (particle.path) {
+        const point = sampleAmbientParticlePath(particle.path, width, height);
+        particle.x = point.x;
+        particle.y = point.y;
+      }
+      return particle;
+    };
 
     const draw = (delta: number) => {
       ctx.globalCompositeOperation = "destination-out";
@@ -64,14 +77,22 @@ export function AmbientBackground() {
       for (const particle of particles) {
         const x = particle.x;
         const y = particle.y;
-        const nx = x / width;
-        const ny = y / height;
-        // A slowly evolving flow field curls the particles into loose ribbons.
-        const angle =
-          Math.sin(nx * 9 + elapsed * 0.12) * 2.4 +
-          Math.cos(ny * 8 - nx * 4 - elapsed * 0.09) * 2.1;
-        particle.x += Math.cos(angle) * particle.speed * delta;
-        particle.y += Math.sin(angle) * particle.speed * delta;
+        if (particle.path) {
+          const current = sampleAmbientParticlePath(particle.path, width, height);
+          particle.path.progress += particle.speed * delta / (Math.max(1, width) * Math.hypot(1, current.slope));
+          const next = sampleAmbientParticlePath(particle.path, width, height);
+          particle.x = next.x;
+          particle.y = next.y;
+        } else {
+          const nx = x / width;
+          const ny = y / height;
+          // A slowly evolving flow field curls the particles into loose ribbons.
+          const angle =
+            Math.sin(nx * 9 + elapsed * 0.12) * 2.4 +
+            Math.cos(ny * 8 - nx * 4 - elapsed * 0.09) * 2.1;
+          particle.x += Math.cos(angle) * particle.speed * delta;
+          particle.y += Math.sin(angle) * particle.speed * delta;
+        }
         particle.age += delta;
         if (
           particle.age > particle.lifetime ||
@@ -145,10 +166,10 @@ export function AmbientBackground() {
       motion.removeEventListener("change", resume);
       document.removeEventListener("visibilitychange", resume);
     };
-  }, []);
+  }, [variant]);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 top-16 overflow-hidden" aria-hidden="true">
+    <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 top-16 overflow-clip", className)} data-ambient-variant={variant} aria-hidden="true">
       <canvas ref={canvasRef} className="h-full w-full" data-ambient-background />
     </div>
   );

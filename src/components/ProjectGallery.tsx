@@ -12,7 +12,7 @@ import { useGallerySwipe } from "./visual/useGallerySwipe";
 import { projectArcPosition } from "./visual/libraryNavigation";
 import { EditorialProjectCover } from "./visual/EditorialProjectCover";
 import { useCDViewSettings } from "./visual/useCDViewSettings";
-import { CARD_STACK_SPACING, cardStackScale, cardStackTilt } from "./visual/cardStackLayout";
+import { CARD_STACK_SPACING, cardStackOffset, cardStackScale, cardStackTilt } from "./visual/cardStackLayout";
 import { useCardStackWidth } from "./visual/useCardStackWidth";
 import { isExampleProject } from "@/lib/exampleProject";
 
@@ -34,7 +34,7 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
   const selectedIndex = Math.max(0, projects.findIndex((project) => project.id === selectedId));
   const selected = projects[selectedIndex];
   const busy = deleting || Boolean(actions.openingLearningId || actions.openingPerformingId || actions.creatingLearningId || actions.creatingPerformanceId);
-  const preview = useProjectPreview(selected?.learning?.id, selected?.performing?.id, previewEnabled && !loading && !busy);
+  const preview = useProjectPreview(selected?.learning?.id, selected?.performing?.id, previewEnabled && !loading && !busy, libraryView);
   const select = useCallback((index: number) => {
     if (!busy && projects[index]) setSelectedId(projects[index].id);
   }, [busy, projects]);
@@ -136,7 +136,7 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
                   className="dm-stack-card"
                   data-offset={offset}
                   onClick={() => select(index)}
-                  style={{ "--offset": offset, "--depth": depth, "--tilt": `${cardStackTilt(offset)}deg`, "--card-stack-scale": cardStackWidth === undefined ? undefined : cardStackScale(cardStackWidth, offset), "--arc-x": `${arc.x}%`, "--arc-y": `${arc.y}%`, "--arc-z": `${arc.depth}px`, "--arc-tilt-x": `${arc.tiltX}deg`, "--arc-tilt-y": `${arc.tiltY}deg`, "--arc-rotation": `${arc.rotation}deg`, zIndex: 5 - depth } as CSSProperties}
+                  style={{ "--offset": offset, "--card-stack-offset": cardStackOffset(offset), "--depth": depth, "--tilt": `${cardStackTilt(offset)}deg`, "--card-stack-scale": cardStackWidth === undefined ? undefined : cardStackScale(cardStackWidth, offset), "--arc-x": `${arc.x}%`, "--arc-y": `${arc.y}%`, "--arc-z": `${arc.depth}px`, "--arc-tilt-x": `${arc.tiltX}deg`, "--arc-tilt-y": `${arc.tiltY}deg`, "--arc-rotation": `${arc.rotation}deg`, zIndex: 5 - depth } as CSSProperties}
                 >
                   <div className="dm-project-artwork">
                   <EditorialProjectCover id={project.id} title={title} learningId={project.learning?.id} performingId={project.performing?.id} size={project.learning?.size ?? project.performing?.size} duration={projectDuration} fallbackUrl={project.learning?.cover ?? project.performing?.cover} clearEdges={libraryView === "cards"} />
@@ -190,7 +190,7 @@ export function ProjectGallery({ projects, loading, onNewProject, previewEnabled
         <button type="button" disabled={selectedIndex === 0 || busy} aria-label={copy.previous} onClick={() => step(-1)}>{horizontal ? <ArrowLeft aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}</button>
         <span>{number}<span> {copy.of} {String(projects.length).padStart(2, "0")}</span></span>
         <button type="button" disabled={selectedIndex === projects.length - 1 || busy} aria-label={copy.next} onClick={() => step(1)}>{horizontal ? <ArrowRight aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}</button>
-        {preview.url && <button type="button" disabled={!previewEnabled || busy} aria-label={preview.playing ? copy.pausePreview : copy.playPreview} data-tooltip={preview.playing ? copy.pausePreview : copy.playPreview} onClick={preview.toggle}>{preview.playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</button>}
+        <button type="button" className="dm-preview-toggle" disabled={!preview.url || !previewEnabled || busy} data-loading={preview.loading && previewEnabled && !busy} aria-busy={preview.loading} aria-label={preview.playing ? copy.pausePreview : copy.playPreview} data-tooltip={preview.playing ? copy.pausePreview : copy.playPreview} onClick={preview.toggle}>{preview.playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}</button>
         <span className="dm-pagination-divider" aria-hidden="true" />
         <div className="dm-library-view-toggle dm-segmented" role="group" aria-label={copy.view}>
           <button type="button" aria-pressed={libraryView === "cards"} aria-label={copy.cardView} data-tooltip={copy.cardView} onClick={() => onLibraryViewChange("cards")}><GalleryVerticalEnd aria-hidden="true" /></button>
