@@ -916,6 +916,7 @@
 
     .hardware-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
     .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { width: 100%; height: auto; max-height: none; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; }
+    .hardware-gallery .design-figure img[src$="m5-device-detail.jpg"] { object-position: left center; }
     .hardware-gallery .design-figure figcaption { font-size: 11px; }
     @media(max-width:480px) { .hardware-gallery { gap: 10px; } .hardware-gallery .design-figure img, .hardware-gallery .design-figure img[src$="vibebeat-iphone-watch.png"] { border-radius: 16px; } }
 
@@ -1008,7 +1009,7 @@
       </div>
       <button class="scroll-story" id="scroll-story"><span id="scroll-story-label">探索我们的故事</span><span aria-hidden="true">↓</span></button>
       <footer class="home-footer">
-        <div class="home-credit"><span id="home-credit-title">听障人士舞蹈小助手</span><span id="home-credit-byline">Designed for X-90dB 聋人街舞团 by Studio 8 × Give</span></div>
+        <div class="home-credit"><span id="home-credit-byline">Designed for X-90dB by Studio 8 × Give</span></div>
       </footer>
       </div>
       </div>
@@ -1016,7 +1017,7 @@
       <section class="story-page" id="our-story" aria-labelledby="story-title">
 
         <div class="story-cover story-copy text-story-cover">
-          <span class="story-eyebrow" id="story-eyebrow">GIVE × AI · 与 X-90dB 听障舞团共创</span>
+          <span class="story-eyebrow" id="story-eyebrow">GIVE × AI · 与 X-90dB 舞团共创</span>
           <h2 id="story-title" tabindex="-1">我们的故事</h2>
           <div class="cover-statement" lang="en">SEE THE <em>BEAT.</em></div>
           <p class="story-body" id="story-body">从倾听舞者开始，我们共同探索一套贯穿学、练、演的多感官舞蹈系统，让节奏清晰可见，让表达拥有更多可能。</p>
@@ -1278,13 +1279,12 @@
       $("#performance-label").textContent = t.performance;
       $("#story-title").textContent = t.story;
       $("#story-body").textContent = homeLanguage === "zh" ? "从倾听舞者开始，我们共同探索一套贯穿学、练、演的多感官舞蹈系统，让节奏清晰可见，让表达拥有更多可能。" : "Starting by listening to dancers, we co-create a multisensory dance system spanning learning, practice and performance—making rhythm visible and opening up more possibilities for expression.";
-      $("#story-eyebrow").textContent = homeLanguage === "zh" ? "GIVE × AI · 与 X-90dB 听障舞团共创" : "GIVE × AI · CO-CREATING WITH X-90dB DEAF DANCE CREW";
+      $("#story-eyebrow").textContent = homeLanguage === "zh" ? "GIVE × AI · 与 X-90dB 舞团共创" : "GIVE × AI · CO-CREATING WITH X-90dB DANCE CREW";
       $$("[data-story-zh]").forEach((element) => { element.textContent = element.dataset[homeLanguage === "zh" ? "storyZh" : "storyEn"]; });
       $("#story-back").setAttribute("aria-label", homeLanguage === "zh" ? "返回首页" : "Back to home");
       $("#story-back").title = homeLanguage === "zh" ? "返回首页" : "Back to home";
       $("#scroll-story-label").textContent = homeLanguage === "zh" ? "探索我们的故事" : "Explore our story";
-      $("#home-credit-title").textContent = homeLanguage === "zh" ? "听障人士舞蹈小助手" : "A dance companion for deaf and hard-of-hearing dancers";
-      $("#home-credit-byline").textContent = homeLanguage === "zh" ? "Designed for X-90dB 聋人街舞团 by Studio 8 × Give" : "Designed for X-90dB Deaf Street Dance Crew by Studio 8 × Give";
+      $("#home-credit-byline").textContent = "Designed for X-90dB by Studio 8 × Give";
       syncHomeMotion();
       updateMusicControl();
     }
