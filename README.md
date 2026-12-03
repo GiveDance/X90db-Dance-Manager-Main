@@ -131,6 +131,45 @@ The homepage shows practice and performance side by side, followed by a full-wid
 projects button. Its count uses the same paired-project list as the library, so
 linked practice and performance versions count as one project.
 
+## VibeHub publishing
+
+`.github/workflows/vibehub.yml` builds and publishes the static `out/` website
+after a push to `main`, or a manual run on `main`. Publishing runs are serialized;
+an in-progress publication is not cancelled by a newer commit. This is
+build-triggered deployment, not instantaneous live reload.
+
+Set the repository Actions secret `VIBEHUB_API_KEY` to a current VibeHub personal
+key. Never put it in code, logs, or chat. Keys expire after 90 days; regenerating
+immediately revokes the previous key. Pause publishing, update the secret, then
+resume. Authentication failures stop rather than repeatedly retrying a rejected key.
+
+The target defaults to `charzhou-rh-yvi-si-on`, the supplied application's URL
+identifier. Set the Actions repository variable `VIBEHUB_PROJECT_ID` to its exact
+internal Project ID if the API does not resolve that alias. The upload supplies
+only `projectId` and the built ZIP: it never creates a replacement project, claims
+a slug, changes visibility, or attaches repository source. Each successful push
+adds an active, rollback-capable version while preserving existing project metadata.
+VibeHub may require the owner/operator to enable durable uploads on an older project
+(`UPLOAD_V2_ENROLLMENT_REQUIRED`); retries cannot enable it.
+
+VibeHub builds use `DANCE_RELATIVE_ASSETS=1` for relative Next.js bundle URLs.
+Normal local builds and the rhythm-analysis implementation are unchanged.
+Only a V2 `ready` response with an existing-project version confirms publication;
+HTTP 202 alone does not. The Actions summary links the authoritative published URL.
+
+Before submitting, Actions preserves the exact ZIP, its checksum, target and stable
+upload key in `vibehub-request-<run-id>` for 30 days. If observation is interrupted,
+do not dispatch a new run to recover it. Use **Re-run failed jobs** to rerun only
+the failed publish job with that artifact and key; the script first looks up the
+original operation. Do not rebuild or edit a pending request, change its identity,
+or rotate its key to observe it. Rerunning all jobs intentionally fails on the
+existing immutable request artifact rather than reusing its key with new bytes.
+Operation metadata is retained in the result artifact. Resolve `needs-attention`
+or an unconfirmed operation before starting another publication; ending an Actions
+run does not cancel server-side work. Local recovery can use the downloaded
+`deployment/` artifact and `node scripts/vibehub-deploy.mjs publish` with the same
+credential supplied securely in the environment.
+
 ## Validation
 
 ```bash
