@@ -183,7 +183,8 @@ The analysis screen uses the shared workspace font, app surface, title/body role
 and lavender active-step treatment. Completed steps retain the existing green
 checkmark semantics; loading and completion colors are implementation choices,
 not newly verified Figma states. Pending steps use secondary ink and numbered
-badges. The language control inherits workspace styling and keyboard focus.
+badges. The analysis loading screen has no language or developer-settings entry;
+it inherits the selected application language without changing that preference.
 Long filenames wrap, short viewports scroll, and reduced motion disables spinner
 rotation while retaining the current-step cue. Stage order, messages, and analyzer
 behavior remain unchanged; no estimated percentage or synthetic progress is added.
@@ -199,8 +200,9 @@ behavior remain unchanged; no estimated percentage or synthetic progress is adde
   or keyboard focus. An enabled section repeat remains visible.
 - Move the existing calibration entry into the toolbar immediately before
   developer tools, with its icon and localized "Calibrate" label. Preserve all
-  existing calibration callbacks. The panel always starts collapsed, including
-  after a new upload finishes analysis; only the toolbar action opens it
+  existing calibration callbacks. Practice and performance calibration panels
+  start collapsed both after a new upload finishes analysis and when opening a
+  project from Library; only the manual calibration action opens them
   (user-directed revision, 2026-12-03).
 - Size the practice video to its viewport with `object-fit: contain`, scaling up
   or down until either width or height fits first. Keep the whole frame visible
@@ -274,7 +276,8 @@ background strip. Short viewports scroll naturally; results remain top-aligned.
 
 ## 10. Language entry
 
-All former developer-tools entries are language-only menus, labeled "语言"
+Except on the analysis loading screen, former developer-tools entries are
+language-only menus, labeled "语言"
 ("Language") with the Languages icon. Show the existing language choices directly,
 without a duplicate menu heading or embedded Next.js developer-tools action.
 Keep per-surface styling, selection persistence, and popover alignment unchanged.

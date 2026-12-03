@@ -57,6 +57,110 @@ const { TimelineNavigationControls } = load("src/components/TimelineNavigation.t
 const { DEFAULT_PERFORMING_STAGE } = load("src/lib/types.ts");
 const { beatTimeStep, BeatTimeField } = load("src/components/BeatTimeField.tsx");
 
+test("analysis stages retain the selected language without exposing language or settings controls", () => {
+  const { englishMessages } = load("src/i18n/messages.ts");
+  for (const language of ["en", "zh-CN"]) {
+    const translate = text => language === "en" ? englishMessages[text] ?? text : text;
+    const { AnalyzingScreen } = loader({
+      "@/i18n/LanguageProvider": { useLanguage: () => ({ language, t: translate, translateText: translate }) },
+    })("src/components/AnalyzingScreen.tsx");
+    for (const stage of ["decode", "detect", "segment"]) {
+      const markup = render(AnalyzingScreen, { stage, fileName: "New dance.mp4" });
+      assert.match(markup, /role="status" aria-live="polite"/);
+      assert.match(markup, /New dance\.mp4/);
+      assert.ok(markup.includes(translate("正在分析音频…")));
+      assert.equal((markup.match(/<li\b/g) ?? []).length, 3);
+      assert.equal((markup.match(/aria-current="step"/g) ?? []).length, 1);
+      const steps = [...markup.matchAll(/<li\b[\s\S]*?<\/li>/g)].map(match => match[0]);
+      assert.equal(steps.findIndex(step => step.includes('aria-current="step"')), ["decode", "detect", "segment"].indexOf(stage));
+      ["解码音频", "AI 检测节拍（本地）", "切分八拍"].forEach((label, index) => assert.ok(steps[index].includes(translate(label))));
+      assert.doesNotMatch(markup, /<button\b|<select\b|role="(?:menu|combobox)"/);
+    }
+  }
+});
+
+for (const engine of ["madmom", "essentia", "web-audio"]) {
+  test(`analysis dispatch preserves ${engine} results and stage callbacks`, async context => {
+    const previousWindow = global.window;
+    context.after(() => { global.window = previousWindow; });
+    context.mock.method(console, "warn", () => {});
+    const calls = [];
+    const stages = [];
+    const times = Array.from({ length: 16 }, (_, index) => .25 + index * .5);
+    const file = new File([new Uint8Array([0, 1, 2])], "New dance.mp4", { type: "video/mp4" });
+    const legacy = { bpm: 120, offset: .25, musicStart: .2, beats: times.map(time => ({ time, beatInBar: null, confidence: .25 })) };
+    global.window = {
+      desktopApi: { async analyzeRhythm(bytes, metadata) {
+        calls.push("madmom");
+        assert.deepEqual([...bytes], [0, 1, 2]);
+        assert.deepEqual(metadata, { name: file.name, type: file.type });
+        if (engine !== "madmom") throw new Error("Desktop engine unavailable");
+        return { bpm: 120, beats: times, positions: times.map((_, index) => index % 4 + 1), confidence: .8, musicStart: .2 };
+      } },
+      AudioContext: class {
+        constructor() {
+          calls.push("decode");
+          if (engine === "web-audio") throw new Error("Browser engine unavailable");
+        }
+        async decodeAudioData() { return { sampleRate: 44100, duration: 8, getChannelData: () => new Float32Array(16) }; }
+        async close() { calls.push("close"); }
+      },
+    };
+    const { analyzeAudio } = loader({
+      "./beatDetection.legacy": { analyzeAudio: async (input, onStage) => {
+        calls.push("legacy");
+        assert.equal(input, file);
+        for (const stage of ["decode", "detect", "segment"]) onStage(stage);
+        return legacy;
+      } },
+      "./audioOnset": { detectMusicStart: () => .2 },
+      "essentia.js/dist/essentia-wasm.es.js": { EssentiaWASM: { calledRun: true } },
+      "essentia.js/dist/essentia.js-core.es.js": { __esModule: true, default: class {
+        arrayToVector() { return { delete: () => calls.push("release-signal") }; }
+        RhythmExtractor2013() {
+          calls.push("essentia");
+          return { bpm: 120, confidence: 5.32, ticks: { delete: () => calls.push("release-ticks") } };
+        }
+        vectorToArray() { return times; }
+      } },
+    })("src/lib/beatDetection.ts");
+    const result = await analyzeAudio(file, stage => stages.push(stage));
+    assert.equal(result.engine, engine);
+    assert.equal(result.bpm, 120);
+    assert.equal(result.offset, .25);
+    assert.equal(result.musicStart, .2);
+    assert.deepEqual(result.beats.map(beat => beat.time), times);
+    assert.equal(calls[0], "madmom");
+    assert.equal(calls.includes("legacy"), engine === "web-audio");
+    assert.equal(calls.includes("essentia"), engine === "essentia");
+    if (engine === "madmom") {
+      assert.deepEqual(stages, ["decode", "segment"]);
+      assert.equal(calls.includes("decode"), false);
+    } else if (engine === "essentia") {
+      assert.deepEqual(stages, ["decode", "detect", "segment"]);
+      for (const cleanup of ["release-ticks", "release-signal", "close"]) assert.ok(calls.includes(cleanup));
+    } else {
+      assert.deepEqual(stages, ["decode", "detect", "decode", "detect", "segment"]);
+      assert.deepEqual(result, { ...legacy, engine: "web-audio", confidence: .25 });
+    }
+  });
+}
+
+test("upload and Library entry leave practice and performance calibration closed until manual activation", () => {
+  const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  const practice = readFileSync(new URL("../src/components/Player.tsx", import.meta.url), "utf8");
+  const performance = readFileSync(new URL("../src/components/PerformingWorkspace.tsx", import.meta.url), "utf8");
+  assert.match(practice, /\[calibOpen, setCalibOpen\] = useState\(false\)/);
+  assert.match(practice, /const toggleCalibration = useCallback\(\(\) => \{\s*setCalibOpen\(\(open\) => !open\);\s*\}, \[\]\)/);
+  assert.match(practice, /onClick=\{toggleCalibration\}/);
+  assert.equal((practice.match(/\bsetCalibOpen\(/g) ?? []).length, 1);
+  assert.match(performance, /\[calibrationOpen, setCalibrationOpen\] = useState\(false\)/);
+  assert.match(performance, /onClick=\{\(\) => setCalibrationOpen\(\(open\) => !open\)\}/);
+  assert.match(performance, /onClose=\{\(\) => setCalibrationOpen\(false\)\}/);
+  assert.equal((performance.match(/\bsetCalibrationOpen\(/g) ?? []).length, 2);
+  assert.doesNotMatch(page + practice + performance, /initialCalibrationOpen|openCalibrationOnEnter/);
+});
+
 test("the shared ambient background is decorative and preserves Movement analysis", () => {
   const { AmbientBackground } = load("src/components/visual/AmbientBackground.tsx");
   const markup = render(AmbientBackground, { className: "dm-library-background" });
