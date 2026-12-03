@@ -199,7 +199,9 @@ behavior remain unchanged; no estimated percentage or synthetic progress is adde
   or keyboard focus. An enabled section repeat remains visible.
 - Move the existing calibration entry into the toolbar immediately before
   developer tools, with its icon and localized "Calibrate" label. Preserve all
-  existing calibration callbacks and automatic-opening behavior.
+  existing calibration callbacks. The panel always starts collapsed, including
+  after a new upload finishes analysis; only the toolbar action opens it
+  (user-directed revision, 2026-12-03).
 - Size the practice video to its viewport with `object-fit: contain`, scaling up
   or down until either width or height fits first. Keep the whole frame visible
   and use black letterboxing for the remaining space.
