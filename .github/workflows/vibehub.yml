@@ -1,0 +1,71 @@
+name: Publish to VibeHub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vibehub-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/vibehub-deploy.test.mjs
+      - run: npm run build
+        env:
+          DANCE_RELATIVE_ASSETS: "1"
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Package static website
+        run: |
+          mkdir deployment
+          (cd out && zip -qr ../deployment/site.zip .)
+          node scripts/vibehub-deploy.mjs prepare
+        env:
+          VIBEHUB_PROJECT_ID: ${{ vars.VIBEHUB_PROJECT_ID || 'charzhou-rh-yvi-si-on' }}
+      - name: Preserve exact upload for recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: vibehub-request-${{ github.run_id }}
+          path: deployment/
+          retention-days: 30
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: vibehub-request-${{ github.run_id }}
+          path: deployment
+      - name: Publish and wait for Ready
+        run: node scripts/vibehub-deploy.mjs publish
+        env:
+          VIBEHUB_API_KEY: ${{ secrets.VIBEHUB_API_KEY }}
+      - name: Preserve operation result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vibehub-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: deployment/result.json
+          if-no-files-found: ignore
+          retention-days: 30
