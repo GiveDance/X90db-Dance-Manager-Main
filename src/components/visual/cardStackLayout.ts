@@ -1,5 +1,10 @@
 export const CARD_STACK_SPACING = .32;
 
+export function cardStackOffset(offset: number): number {
+  const depth = Math.abs(offset);
+  return Math.sign(offset) * (depth <= 1 ? depth : 1 + (depth - 1) * .55);
+}
+
 export function cardStackTilt(offset: number): number {
   const depth = Math.abs(offset);
   return Math.sign(offset) * (depth <= 1 ? depth * 54 : 54 + (depth - 1) * 7);
@@ -33,7 +38,7 @@ export function fitCardStackWidth(availableWidth: number, availableHeight: numbe
         if (depthPosition >= perspective) return false;
         const projection = perspective / (perspective - depthPosition);
         const projectedX = width / 2 * scale * projection;
-        const projectedY = (offset * height * CARD_STACK_SPACING + localY * Math.cos(tilt)) * projection;
+        const projectedY = (cardStackOffset(offset) * height * CARD_STACK_SPACING + localY * Math.cos(tilt)) * projection;
         if (projectedX > horizontalLimit) return false;
         if (depth === 1 && Math.abs(projectedY) > verticalLimit - outerCardPeek) return false;
       }

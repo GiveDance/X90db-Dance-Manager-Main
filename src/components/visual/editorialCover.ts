@@ -34,7 +34,7 @@ export function coverStyleForProject(id: string): EditorialCoverStyle {
 }
 
 export function editorialCoverKey(source: EditorialCoverSource) {
-  return JSON.stringify(["editorial-v5", source.id, source.title, source.learningId, source.performingId, source.size, source.duration]);
+  return JSON.stringify(["editorial-v7", source.id, source.title, source.learningId, source.performingId, source.size, source.duration]);
 }
 
 export function coverTitle(title: string) {
@@ -157,6 +157,7 @@ export function composeEditorialCover(image: CanvasImageSource, imageWidth: numb
   const fillScale = Math.max(COVER_SIZE / imageWidth, COVER_SIZE / imageHeight);
   if (clearEdges) {
     context.drawImage(image, (COVER_SIZE - imageWidth * fillScale) / 2, (COVER_SIZE - imageHeight * fillScale) / 2, imageWidth * fillScale, imageHeight * fillScale);
+    return canvas.toDataURL("image/jpeg", .88);
   } else {
     context.save();
     context.globalAlpha = .3;

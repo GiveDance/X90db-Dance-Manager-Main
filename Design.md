@@ -398,3 +398,46 @@ against this baseline rather than restoring older application behavior.
   `Pink Venom · Example copy 2`, and so on, using the next unused
   number above the current local library's maximum. Internal IDs remain unique;
   existing names and compositions are not rewritten.
+
+## 17. Library atmosphere and preview settling (2026-12-03)
+
+- Cards show clean, full-bleed photograph covers with no title, gradient mask,
+  shadow, or accent overlay at any stack depth. A uniform 0.5px edge uses
+  the `--dm-border-soft` hue (202, 182, 229) at 32% alpha in a Card-scoped token,
+  without changing the pagination token or adding an opacity multiplier.
+  It has no gradient, layout impact, or
+  pointer handling. The edge uses a native rounded border instead of an
+  excluded mask so the rounded stroke does not depend on two composited masks.
+  CD artwork, titles, gradients, and rims use their separate existing layout.
+- Card offsets use a symmetric non-linear spacing curve: the center-to-neighbor
+  step stays unchanged, while each outer step is 55% of that distance. Rendering
+  and responsive width fitting share this curve, keeping five cards visible.
+- At widths of 1440px and above, CD metadata and footer controls align within
+  a centered 1360px maximum UI width. Tighter spacing and capped type sizes
+  keep controls compact while retaining 44px primary action targets. The disc
+  stage stays full-bleed; arc settings, disc scale, and navigation are unchanged.
+- Card thumbnails use `--dm-card-thumbnail-brightness: 1.1` for a 10% brightness
+  increase. This image-only treatment does not affect playing video, CD covers,
+  captured source frames, or saved project media.
+- The Card view has a static radial background blending the accent token at
+  the center into the original deep purple (`--dm-plum-800`) at the 40% stop,
+  then fading to transparent at 80%. Both color stops use 32% opacity within
+  one gradient, without stacking opacity. It does not pulse or tint the cards.
+  The CD view retains its static background.
+- Pagination keeps its preview button mounted while project media loads or is
+  unavailable, so neighboring controls never shift. During loading the button
+  is disabled and marked busy but retains normal opacity; failed or missing
+  media uses the normal disabled appearance. Playback state still controls its
+  play/pause icon, and all navigation and view controls keep their positions.
+- Neither Library view mounts `visual/AmbientBackground`: particle canvases and
+  their animation loops are absent, rather than only visually hidden.
+  Movement analysis retains its existing ambient effect, including its original
+  density, speed, brightness, colors, reduced-motion fallback, and hidden-tab
+  suspension. Library card sizing, strokes, and navigation remain unchanged.
+- `useProjectPreview` uses one playback scheduler for both library views. It
+  waits for the selected card's transitions to finish, then waits another 200ms
+  before muted autoplay. Switching selection or view, hiding the page, opening
+  a modal, or manually toggling playback cancels pending automatic playback.
+  Reduced-motion and explicit user pause still prevent autoplay. Existing
+  animation durations, media loading, saved data, and workspace playback stay
+  unchanged.

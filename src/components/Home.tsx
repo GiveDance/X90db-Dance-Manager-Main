@@ -106,7 +106,7 @@ export function Home(props: HomeProps) {
       {target === "landing" ? (
         <LandingExperience onMotion={props.onOpenMotionAnalyzer} active={uploadMode === null} projectCount={projectCount} projectsLoading={props.loading || props.performingLoading} onPractice={() => openUpload("learning")} onPerformance={() => openUpload("performing")} onProjects={() => navigate("projects")} />
       ) : (
-        <main className="dm-project-page dm-editor-shell">
+        <main className="dm-project-page dm-editor-shell" data-library-view={libraryView}>
           <header className="dm-toolbar dm-library-toolbar flex min-h-12 shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-white/5 bg-neutral-950 px-4 py-1.5">
             <button type="button" onClick={() => navigate("landing")} aria-label={copy.back} className="flex shrink-0 items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/10 hover:text-white">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />{t("返回")}

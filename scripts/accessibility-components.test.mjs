@@ -57,6 +57,399 @@ const { TimelineNavigationControls } = load("src/components/TimelineNavigation.t
 const { DEFAULT_PERFORMING_STAGE } = load("src/lib/types.ts");
 const { beatTimeStep, BeatTimeField } = load("src/components/BeatTimeField.tsx");
 
+test("the shared ambient background is decorative and preserves Movement analysis", () => {
+  const { AmbientBackground } = load("src/components/visual/AmbientBackground.tsx");
+  const markup = render(AmbientBackground, { className: "dm-library-background" });
+  assert.match(markup, /aria-hidden="true"/);
+  assert.match(markup, /pointer-events-none/);
+  assert.match(markup, /overflow-clip/);
+  assert.match(markup, /dm-library-background/);
+  assert.match(markup, /data-ambient-background/);
+  assert.match(markup, /data-ambient-variant="default"/);
+  const subtle = render(AmbientBackground, { className: "dm-library-background", variant: "subtle" });
+  assert.match(subtle, /data-ambient-variant="subtle"/);
+  const analysis = readFileSync(new URL("../src/features/motion-analyzer/MotionAnalyzer.tsx", import.meta.url), "utf8");
+  assert.match(analysis, /<AmbientBackground \/>/);
+});
+
+test("neither library view mounts an ambient particle canvas", () => {
+  for (const libraryView of ["cards", "cd"]) {
+    const { Home } = loader({
+      react: { ...React, useState: initial => React.useState(initial === "cards" ? libraryView : initial) },
+      "./ProjectLibrary": { ProjectLibrary: props => React.createElement("div", { "data-gallery-view": props.libraryView }) },
+      "./LandingExperience": { LandingExperience: () => null },
+      "./UploadDialog": { UploadDialog: () => null },
+      "./visual/libraryNavigation": { deleteProjectVersions() {} },
+      "@/lib/projectLibrary": { pairProjects: () => [] },
+      "./visual/AmbientBackground": { AmbientBackground: () => { throw new Error("Library must not mount particles"); } },
+    })("src/components/Home.tsx");
+    const markup = render(Home, { initialTarget: "workspace", mode: "learning", dances: [], performingProjects: [] });
+    assert.ok(markup.includes(`data-library-view="${libraryView}"`));
+    assert.ok(markup.includes(`data-gallery-view="${libraryView}"`));
+    assert.doesNotMatch(markup, /data-ambient-background|dm-library-background|<canvas/);
+  }
+});
+
+test("the shared subtle background retains full particle count and slower motion without changing defaults", context => {
+  const previous = { window: global.window, document: global.document, ResizeObserver: global.ResizeObserver, requestAnimationFrame: global.requestAnimationFrame, cancelAnimationFrame: global.cancelAnimationFrame };
+  const random = Math.random;
+  Math.random = () => .5;
+  context.after(() => { Math.random = random; Object.assign(global, previous); });
+  const measure = variant => {
+    let drawCount = 0;
+    let frame;
+    let start;
+    let distance;
+    const effects = [];
+    const drawing = {
+      createRadialGradient: () => ({ addColorStop() {} }),
+      fillRect() {}, setTransform() {}, beginPath() {}, stroke() {},
+      moveTo(horizontal, vertical) { start = [horizontal, vertical]; },
+      lineTo(horizontal, vertical) { distance = Math.hypot(horizontal - start[0], vertical - start[1]); },
+      drawImage() { drawCount++; },
+    };
+    const canvas = { getContext: () => drawing, getBoundingClientRect: () => ({ width: 1280, height: 720 }) };
+    global.window = { devicePixelRatio: 1, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) };
+    global.document = { hidden: false, createElement: () => ({ getContext: () => drawing }), addEventListener() {}, removeEventListener() {} };
+    global.ResizeObserver = class { constructor(callback) { this.callback = callback; } observe() { this.callback(); } disconnect() {} };
+    global.requestAnimationFrame = callback => { frame = callback; return 1; };
+    global.cancelAnimationFrame = () => {};
+    const { AmbientBackground } = loader({ react: { ...React, useRef: () => ({ current: canvas }), useEffect: callback => effects.push(callback) } })("src/components/visual/AmbientBackground.tsx");
+    AmbientBackground({ variant });
+    const cleanup = effects[0]();
+    frame(1000);
+    cleanup();
+    return { drawCount, distance };
+  };
+  const original = measure(undefined);
+  const subtle = measure("subtle");
+  assert.equal(original.drawCount, 384);
+  assert.ok(Math.abs(original.distance - 39 / 30) < .00001);
+  assert.equal(subtle.drawCount, 384);
+  assert.ok(Math.abs(subtle.distance / original.distance - .7) < .001);
+});
+
+test("library particles concentrate on three weighted paths rather than a uniform field", () => {
+  const { createLibraryParticlePath, sampleAmbientParticlePath } = load("src/components/visual/ambientPaths.ts");
+  const counts = [0, 0, 0];
+  let background = 0;
+  for (let sample = 0; sample < 1000; sample++) {
+    let first = true;
+    const path = createLibraryParticlePath(() => { if (first) { first = false; return (sample + .5) / 1000; } return .5; });
+    if (!path) { background++; continue; }
+    counts[path.index]++;
+    const point = sampleAmbientParticlePath(path, 1280, 720);
+    assert.ok(point.y > 72 && point.y < 648);
+    assert.ok(point.x >= 0 && point.x < 1280);
+  }
+  assert.deepEqual(counts, [425, 255, 170]);
+  assert.equal(background, 150);
+});
+
+test("each library path has distinct dense segments with soft sparse connections", () => {
+  const { createLibraryParticlePath } = load("src/components/visual/ambientPaths.ts");
+  let seed = 123456;
+  const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const distributions = [.2, .55, .75].map(choice => {
+    const bins = Array(12).fill(0);
+    for (let sample = 0; sample < 10000; sample++) {
+      let first = true;
+      const path = createLibraryParticlePath(() => { if (first) { first = false; return choice; } return random(); });
+      assert.ok(Number.isFinite(path.progress) && path.progress >= 0 && path.progress < 1);
+      bins[Math.floor(path.progress * bins.length)]++;
+    }
+    assert.ok(Math.max(...bins) > Math.min(...bins) * 3);
+    assert.ok(Math.min(...bins) > 100);
+    return bins.indexOf(Math.max(...bins));
+  });
+  assert.equal(new Set(distributions).size, 3);
+});
+
+test("outer card spacing is tighter than center-neighbor spacing and stays symmetric", () => {
+  const { CARD_STACK_SPACING, cardStackOffset, cardStackTilt, cardStackScale, fitCardStackWidth } = load("src/components/visual/cardStackLayout.ts");
+  assert.deepEqual([-2, -1, 0, 1, 2].map(cardStackOffset), [-1.55, -1, 0, 1, 1.55]);
+  for (const width of [320, 480, 586, 700, 860]) {
+    const height = width * .75;
+    const bottom = offset => {
+      const tilt = cardStackTilt(offset) * Math.PI / 180;
+      const localY = height / 2 * cardStackScale(width, offset);
+      return (cardStackOffset(offset) * height * CARD_STACK_SPACING + localY * Math.cos(tilt)) * 660 / (660 + offset * 72 - localY * Math.sin(tilt));
+    };
+    const innerGap = bottom(1) - height / 2;
+    const outerGap = bottom(2) - bottom(1);
+    assert.ok(outerGap > 0 && outerGap < innerGap);
+  }
+  assert.equal(fitCardStackWidth(0, 0), 0);
+  assert.ok(fitCardStackWidth(800, 600) > 0);
+  const styles = readFileSync(new URL("../src/app/library-views.css", import.meta.url), "utf8");
+  assert.match(styles, /var\(--card-stack-offset, var\(--offset\)\)/);
+});
+
+test("card thumbnail brightness increases by 10% without filtering video or CD covers", () => {
+  const styles = readFileSync(new URL("../src/app/library-views.css", import.meta.url), "utf8");
+  assert.match(styles, /--dm-card-thumbnail-brightness: 1\.1;/);
+  assert.match(styles, /\.dm-gallery\[data-layout="cards"\] \.dm-editorial-cover > img \{ filter: brightness\(var\(--dm-card-thumbnail-brightness\)\); \}/);
+  assert.match(styles, /\.dm-gallery\[data-layout="cards"\] \.dm-project-video \{ filter: none; \}/);
+  assert.doesNotMatch(styles.match(/\.dm-editorial-cover > img \{([^}]+)\}/)[1], /filter/);
+});
+
+test("card rims retain the soft-border hue at 32 percent alpha without changing pagination or CD", () => {
+  const styles = readFileSync(new URL("../src/app/library-views.css", import.meta.url), "utf8");
+  const homeStyles = readFileSync(new URL("../src/app/home.css", import.meta.url), "utf8");
+  const theme = readFileSync(new URL("../src/app/dance-theme.css", import.meta.url), "utf8");
+  assert.match(styles, /--dm-library-card-stroke-width: \.5px;/);
+  assert.match(styles, /--dm-library-card-stroke-color: rgb\(202 182 229 \/ 32%\);/);
+  assert.match(theme, /--dm-border-soft: #cab6e529;/);
+  assert.match(homeStyles, /\.dm-stack-pagination button \{[^}]*border: 1px solid var\(--dm-border-soft\)/);
+  assert.doesNotMatch(styles, /--dm-library-card-stroke-opacity/);
+  const cardEdge = styles.match(/\.dm-gallery\[data-layout="cards"\] \.dm-stack-card::after \{([^}]+)\}/)[1];
+  assert.match(cardEdge, /box-sizing: border-box/);
+  assert.match(cardEdge, /border: var\(--dm-library-card-stroke-width\) solid var\(--dm-library-card-stroke-color\)/);
+  assert.match(cardEdge, /border-radius: inherit/);
+  assert.match(cardEdge, /pointer-events: none/);
+  assert.doesNotMatch(cardEdge, /box-shadow|filter|mask|background|padding|opacity|dm-library-edge-fill/);
+  const discEdge = styles.match(/\.dm-gallery\[data-layout="cd"\] \.dm-stack-card::after \{([^}]+)\}/)[1];
+  assert.match(discEdge, /background: var\(--dm-library-edge-fill\)/);
+  assert.match(styles, /--dm-library-edge-fill: conic-gradient\(from -40deg, #f2edf890, #18131f, #f2edf8bd, #d3b5f144, #211729, #f2edf890\)/);
+  assert.match(discEdge, /mask-image: radial-gradient\(circle closest-side, transparent 98.75%, #000 99%\)/);
+});
+
+test("card accent overlays are removed at every stack depth", () => {
+  const styles = readFileSync(new URL("../src/app/library-views.css", import.meta.url), "utf8");
+  assert.doesNotMatch(styles, /--dm-card-overlay/);
+  assert.match(styles, /\.dm-gallery\[data-layout="cards"\] \.dm-project-artwork::after \{ content: none; \}/);
+});
+
+test("wide CD chrome is compact and bounded without constraining the disc stage", () => {
+  const styles = readFileSync(new URL("../src/app/library-views.css", import.meta.url), "utf8");
+  const wide = styles.slice(styles.indexOf("@media (min-width: 1440px)"), styles.indexOf("@media (max-width: 1100px)"));
+  assert.match(styles, /--dm-cd-ui-max-width: 1360px;/);
+  assert.match(wide, /--dm-cd-inline-inset: max\(48px, calc\(\(100vw - var\(--dm-cd-ui-max-width\)\) \/ 2\)\)/);
+  assert.match(wide, /min-height: 44px/);
+  assert.match(wide, /\.dm-stack-pagination \{ gap: var\(--dm-space-3\)/);
+  assert.doesNotMatch(wide, /\.dm-stack-card|\.dm-project-stack/);
+  assert.match(styles, /width: calc\(100% \+ var\(--dm-cd-inline-inset\) \* 2\)/);
+  assert.match(styles, /margin-left: calc\(var\(--dm-cd-inline-inset\) \* -1\)/);
+  assert.match(styles, /\.dm-gallery\[data-layout="cd"\] \.dm-stack-region \{[^}]*justify-self: start;/);
+});
+
+test("card covers omit titles and gradients without changing CD artwork", context => {
+  const { composeEditorialCover, COVER_SIZE, EDITORIAL_COVER_STYLES } = loader({
+    "@/lib/projectMedia": { getProjectVideo() {} },
+    "@/lib/performingStore": { getPerformingProjectMedia() {} },
+  })("src/components/visual/editorialCover.ts");
+  const previous = { document: global.document, getComputedStyle: global.getComputedStyle };
+  const canvases = [];
+  global.getComputedStyle = () => ({ getPropertyValue: () => "#d3b5f1" });
+  global.document = {
+    documentElement: {},
+    createElement() {
+      const record = { gradients: [], titles: [] };
+      canvases.push(record);
+      let offsetY = 0;
+      const stack = [];
+      const drawing = {
+        font: "12px sans-serif",
+        save() { stack.push(offsetY); },
+        restore() { offsetY = stack.pop(); },
+        translate(horizontal, vertical) { offsetY += vertical; },
+        rotate() {}, scale() {}, fillRect() {}, drawImage() {},
+        measureText(text) { return { width: text.length * Number(this.font.match(/(\d+)px/)[1]) * .5 }; },
+        fillText(text, horizontal, vertical) { record.titles.push({ text, y: offsetY + vertical, size: Number(this.font.match(/(\d+)px/)[1]) }); },
+        createLinearGradient(...coordinates) { record.gradients.push(coordinates); return { addColorStop() {} }; },
+      };
+      return { getContext: () => drawing, toDataURL: () => "data:image/jpeg;base64,cover" };
+    },
+  };
+  context.after(() => Object.assign(global, previous));
+  for (const style of EDITORIAL_COVER_STYLES) {
+    canvases.length = 0;
+    composeEditorialCover({}, 1920, 1080, "Practice - Pink Venom Example copy 2", style, false);
+    const disc = canvases[0];
+    assert.deepEqual(disc.gradients, [[0, COVER_SIZE * .12, 0, COVER_SIZE * .42]]);
+    assert.ok(disc.titles.every(title => title.y < COVER_SIZE * .4));
+    canvases.length = 0;
+    composeEditorialCover({}, 1920, 1080, "Practice - Pink Venom Example copy 2", style, true);
+    const card = canvases[0];
+    assert.deepEqual(card.gradients, []);
+    assert.deepEqual(card.titles, []);
+  }
+});
+
+test("the card background blends accent and original purple at 32 percent without changing homepage or CD", () => {
+  const styles = readFileSync(new URL("../src/app/home.css", import.meta.url), "utf8");
+  const library = styles.match(/\.dm-project-page\[data-library-view="cards"\] \{([^}]+)\}/)[1];
+  const base = styles.match(/\.dm-project-page \{([^}]+)\}/)[1];
+  const homepage = styles.match(/\.dm-landing-glow \{([^}]+)\}/)[1];
+  assert.match(library, /color-mix\(in srgb, var\(--dm-accent\) 32%, transparent\)/);
+  assert.match(library, /color-mix\(in srgb, var\(--dm-plum-800\) 32%, transparent\)/);
+  assert.match(library, /background: radial-gradient\(ellipse 60% 60%/);
+  assert.match(library, /var\(--dm-library-glow\), var\(--dm-library-glow-purple\) 40%, transparent 80%/);
+  assert.match(base, /background: radial-gradient\(ellipse at 50% 45%, #39214f38, transparent 62%\), var\(--dm-canvas\)/);
+  assert.match(homepage, /background: var\(--dm-home-atmosphere\)/);
+  assert.doesNotMatch(library, /animation|glow-scale|glow-opacity/);
+  assert.doesNotMatch(base, /dm-home-atmosphere/);
+  assert.doesNotMatch(homepage, /dm-library-atmosphere/);
+  assert.doesNotMatch(styles, /\.dm-library-background/);
+});
+
+test("library pagination keeps all controls mounted while preview media loads", () => {
+  let preview = { videoRef: { current: null }, url: "blob:preview", playing: true, loading: false, toggle() {}, onPlay() {}, onPause() {} };
+  const { ProjectGallery } = loader({
+    "./visual/useProjectPreview": { useProjectPreview: () => preview },
+    "./visual/EditorialProjectCover": { EditorialProjectCover: () => null },
+    "@/lib/exampleProject": { isExampleProject: () => false },
+    "./visual/useHomeCopy": { useHomeCopy: () => ({ previous: "Previous project", next: "Next project", playPreview: "Play video preview", pausePreview: "Pause video preview", view: "Library view", cardView: "Card view", cdView: "CD view", allProjects: "Browse projects", of: "of" }) },
+  })("src/components/ProjectGallery.tsx");
+  const props = { projects: [{ id: "sample", learning: { id: "sample", name: "Sample.mp4", duration: 30, bpm: 120, updatedAt: 0 } }], loading: false, previewEnabled: true, onLibraryViewChange() {}, onDeleteProject() {} };
+  for (const libraryView of ["cards", "cd"]) {
+    for (const state of [
+      { url: "blob:preview", playing: true, loading: false },
+      { url: undefined, playing: false, loading: true },
+      { url: "blob:next", playing: false, loading: false },
+      { url: undefined, playing: false, loading: false },
+    ]) {
+      preview = { ...preview, ...state };
+      const markup = render(ProjectGallery, { ...props, libraryView });
+      const pagination = markup.slice(markup.indexOf('class="dm-stack-pagination"'));
+      assert.equal((pagination.match(/<button\b/g) ?? []).length, 5, `${libraryView}: all pagination controls must remain mounted`);
+      assert.match(pagination, /aria-label="(?:Play|Pause) video preview"/);
+      assert.match(pagination, /aria-label="Card view"/);
+      assert.match(pagination, /aria-label="CD view"/);
+      const previewButton = pagination.match(/<button[^>]*class="dm-preview-toggle"[^>]*>/)[0];
+      assert.equal(previewButton.includes('disabled=""'), !state.url);
+      assert.equal(previewButton.includes('aria-busy="true"'), state.loading);
+      assert.equal(previewButton.includes('data-loading="true"'), state.loading);
+    }
+  }
+  const styles = readFileSync(new URL("../src/app/library-views.css", import.meta.url), "utf8");
+  assert.match(styles, /\.dm-stack-pagination \.dm-preview-toggle\[data-loading="true"\]:disabled \{ opacity: 1;/);
+});
+
+function galleryActionHarness(projects, libraryView, onDeleteProject = async () => true) {
+  const states = [];
+  const calls = [];
+  let stateIndex = 0;
+  let previewEnabled;
+  const { ProjectGallery } = loader({
+    react: {
+      ...React,
+      useId: () => "gallery",
+      useCallback: callback => callback,
+      useState: initial => {
+        const index = stateIndex++;
+        if (!(index in states)) states[index] = initial;
+        return [states[index], value => { states[index] = typeof value === "function" ? value(states[index]) : value; }];
+      },
+    },
+    "./visual/useCDViewSettings": { useCDViewSettings: () => ({ settings: load("src/components/visual/cdViewSettings.ts").DEFAULT_CD_VIEW_SETTINGS }) },
+    "./visual/EditorialProjectCover": { EditorialProjectCover: () => null },
+    "./visual/useCardStackWidth": { useCardStackWidth: () => undefined },
+    "./visual/useGallerySwipe": { useGallerySwipe: () => ({ current: null }) },
+    "./visual/useProjectPreview": { useProjectPreview: (_learning, _performing, enabled) => {
+      previewEnabled = enabled;
+      return { videoRef: { current: null }, url: "blob:preview", playing: false, loading: false, toggle() {}, onPlay() {}, onPause() {} };
+    } },
+    "@/lib/exampleProject": { isExampleProject: id => id === "example" },
+    "./visual/useHomeCopy": { useHomeCopy: () => ({ practice: "Practice", editPerformance: "Performance", export: "Export", deleteProject: "Delete", previous: "Previous", next: "Next", cardView: "Cards", cdView: "CD" }) },
+  })("src/components/ProjectGallery.tsx");
+  const props = { projects, libraryView, loading: false, previewEnabled: true, onDeleteProject };
+  for (const action of ["onOpenLearning", "onOpenPerforming", "onCreateLearning", "onCreatePerformance", "onExportLearning", "onLibraryViewChange"]) {
+    props[action] = value => calls.push([action, value]);
+  }
+  return {
+    calls,
+    render(changes = {}) {
+      Object.assign(props, changes);
+      stateIndex = 0;
+      const nodes = [];
+      const visit = node => {
+        if (!React.isValidElement(node)) return;
+        nodes.push(node);
+        React.Children.forEach(node.props.children, visit);
+      };
+      visit(ProjectGallery(props));
+      return {
+        nodes,
+        previewEnabled,
+        control: label => nodes.find(node => typeof node.props.onClick === "function" && (node.props["aria-label"] === label || React.Children.toArray(node.props.children).includes(label))),
+        selected: nodes.find(node => node.props.role === "option" && node.props["aria-selected"]),
+        list: nodes.find(node => node.props.role === "listbox"),
+      };
+    },
+  };
+}
+
+test("both library views preserve workspace opening, conversion, and export targets", () => {
+  const learning = { id: "learning", name: "Sample.mp4", duration: 30, bpm: 120 };
+  const performing = { id: "performing", name: "Performance", duration: 30 };
+  for (const libraryView of ["cards", "cd"]) {
+    for (const scenario of [
+      { learning, performing, expected: [["onOpenLearning", "learning"], ["onOpenPerforming", "performing"], ["onExportLearning", "learning"]] },
+      { learning, expected: [["onOpenLearning", "learning"], ["onCreatePerformance", "learning"], ["onExportLearning", "learning"]] },
+      { performing, expected: [["onCreateLearning", "performing"], ["onOpenPerforming", "performing"]] },
+    ]) {
+      const gallery = galleryActionHarness([{ id: "pair", learning: scenario.learning, performing: scenario.performing, updatedAt: 0 }], libraryView);
+      const view = gallery.render();
+      view.control("Practice").props.onClick();
+      view.control("Performance").props.onClick();
+      if (scenario.learning) view.control("Export").props.onClick();
+      else assert.equal(view.control("Export"), undefined);
+      assert.deepEqual(gallery.calls, scenario.expected);
+    }
+  }
+});
+
+test("library keyboard navigation clamps selection and busy state blocks navigation and preview", () => {
+  const projects = ["first", "second", "third"].map(id => ({ id, learning: { id, name: id, duration: 30 }, updatedAt: 0 }));
+  for (const libraryView of ["cards", "cd"]) {
+    const gallery = galleryActionHarness(projects, libraryView);
+    let view = gallery.render();
+    assert.equal(view.control("Previous").props.disabled, true);
+    view.control("Next").props.onClick();
+    view = gallery.render();
+    assert.equal(view.selected.props["aria-posinset"], 2);
+    for (const [key, position] of [["End", 3], ["ArrowRight", 3], ["Home", 1], ["ArrowUp", 1]]) {
+      view.list.props.onKeyDown({ key, preventDefault() {} });
+      view = gallery.render();
+      assert.equal(view.selected.props["aria-posinset"], position);
+    }
+    view = gallery.render({ openingLearningId: "first" });
+    for (const label of ["Next", "Performance", "Export", "Delete"]) assert.equal(view.control(label).props.disabled, true);
+    assert.equal(view.nodes.find(node => node.props.variant === "primary").props.disabled, true);
+    view.control("Next").props.onClick();
+    view.list.props.onKeyDown({ key: "End", preventDefault() {} });
+    view = gallery.render();
+    assert.equal(view.selected.props["aria-posinset"], 1);
+    assert.equal(view.previewEnabled, false);
+    view = gallery.render({ openingLearningId: null, previewEnabled: false });
+    assert.equal(view.previewEnabled, false);
+  }
+});
+
+test("library deletion preserves paired IDs, failure selection, confirmation, and example protection", async context => {
+  const previousWindow = global.window;
+  context.after(() => { global.window = previousWindow; });
+  let confirmed = true;
+  global.window = { confirm: () => confirmed };
+  const projects = ["first", "second"].map(id => ({ id, learning: { id: `${id}-learning`, name: id }, performing: { id: `${id}-performing` }, updatedAt: 0 }));
+  for (const libraryView of ["cards", "cd"]) {
+    for (const result of [false, true]) {
+      const deleted = [];
+      const gallery = galleryActionHarness(projects, libraryView, async target => { deleted.push(target); return result; });
+      confirmed = false;
+      await gallery.render().control("Delete").props.onClick();
+      assert.deepEqual(deleted, []);
+      confirmed = true;
+      await gallery.render().control("Delete").props.onClick();
+      assert.deepEqual(deleted, [{ learningId: "first-learning", performingId: "first-performing" }]);
+      assert.equal(gallery.render().selected.props["aria-posinset"], result ? 2 : 1);
+    }
+    const example = galleryActionHarness([{ id: "example", learning: { id: "example", name: "Example" }, updatedAt: 0 }], libraryView);
+    assert.equal(example.render().control("Delete"), undefined);
+  }
+});
+
 test("inspector cards share selection semantics without making child controls nested buttons", () => {
   const props = { title: "Material", selected: true, onSelect() {}, children: "Controls" };
   const selected = render(InspectorCard, props);

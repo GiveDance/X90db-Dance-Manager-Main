@@ -17,7 +17,7 @@ import type { AudioSyncResult } from "@/features/motion-analyzer/lib/audio-sync"
 import { useLanguage } from "@/i18n/LanguageProvider";
 import type { TranslationKey } from "@/i18n/messages";
 import { LanguageButton } from "@/components/LanguageButton";
-import { AmbientBackground } from "./components/AmbientBackground";
+import { AmbientBackground } from "@/components/visual/AmbientBackground";
 
 interface MotionAnalyzerProps {
   onBack: () => void;
