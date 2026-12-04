@@ -7,13 +7,22 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, "out");
 const template = await readFile(join(root, "public/sw.js"), "utf8");
 const files = [];
+const bundledExampleVideos = new Set([
+  "examples/pink-venom.mp4",
+  "examples/jennie-mantra.mp4",
+  "examples/zhang-yixing-mian-sha.mp4",
+]);
 
 async function collect(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) await collect(path);
-    else if (entry.isFile() && !entry.name.startsWith("sw.js") &&
-      (!/\.(?:map|mov|mp4|webm)$/i.test(entry.name) || relative(output, path).split("\\").join("/") === "examples/pink-venom.mp4")) files.push(path);
+    else if (entry.isFile() && !entry.name.startsWith("sw.js")) {
+      const outputPath = relative(output, path).split("\\").join("/");
+      if (!/\.(?:map|mov|mp4|webm)$/i.test(entry.name) || bundledExampleVideos.has(outputPath)) {
+        files.push(path);
+      }
+    }
   }
 }
 

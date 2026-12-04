@@ -10,7 +10,7 @@ import { MotionAnalyzer } from "@/features/motion-analyzer/MotionAnalyzer";
 import { pairProjects } from "@/lib/projectLibrary";
 import { workspaceReturnHash, type WorkspaceOrigin } from "@/lib/workspaceNavigation";
 import { RecoverableSaveQueue } from "@/lib/recoverableSaveQueue";
-import { createExampleComposition, createExampleCopy, isExampleProject, withExampleProject } from "@/lib/exampleProject";
+import { createExampleComposition, createExampleCopy, isExampleProject, withExampleProjects, type ExampleProjectId } from "@/lib/exampleProject";
 import { getProjectVideo } from "@/lib/projectMedia";
 import {
   analyzeAudio,
@@ -73,7 +73,7 @@ export default function HomePage() {
   const [workspaceOrigin, setWorkspaceOrigin] = useState<WorkspaceOrigin>("home");
   const [switchingWorkspace, setSwitchingWorkspace] = useState(false);
   const [mode, setMode] = useState<WorkspaceMode>("learning");
-  const [dances, setDances] = useState<SavedDanceMeta[]>(() => withExampleProject([]));
+  const [dances, setDances] = useState<SavedDanceMeta[]>(() => withExampleProjects([]));
   const [libLoading, setLibLoading] = useState(true);
   const [stage, setStage] = useState<AnalyzeStage>("decode");
   const [pendingName, setPendingName] = useState("");
@@ -121,7 +121,7 @@ export default function HomePage() {
 
   useEffect(() => {
     listDances()
-      .then((savedDances) => setDances(withExampleProject(savedDances)))
+      .then((savedDances) => setDances(withExampleProjects(savedDances)))
       .catch((error) => {
         console.error("Failed to load saved practice projects.", error);
         setLibraryError("无法加载本地练习项目，请刷新页面后重试。");
@@ -129,8 +129,8 @@ export default function HomePage() {
       .finally(() => setLibLoading(false));
   }, []);
 
-  const saveExampleCopy = useCallback(async (blob: Blob) => {
-    const copy = createExampleCopy(await listDances());
+  const saveExampleCopy = useCallback(async (exampleId: ExampleProjectId, blob: Blob) => {
+    const copy = createExampleCopy(exampleId, await listDances());
     await saveDance(copy, blob);
     setDances((previous) => [copy, ...previous]);
     return copy;
@@ -501,7 +501,7 @@ export default function HomePage() {
           );
           return;
         }
-        let resolvedMeta = isExampleProject(id) ? await saveExampleCopy(blob) : meta;
+        let resolvedMeta = isExampleProject(id) ? await saveExampleCopy(id, blob) : meta;
         const regressedAnalysis =
           meta.analysisEngine == null &&
           meta.detectedBeats == null &&
@@ -653,7 +653,7 @@ export default function HomePage() {
         if (!blob) {
           throw new Error("The saved Learning video is missing.");
         }
-        if (isExampleProject(id)) meta = await saveExampleCopy(blob);
+        if (isExampleProject(id)) meta = await saveExampleCopy(id, blob);
 
         const now = Date.now();
         const beats = meta.analysisBeats ?? meta.detectedBeats;
