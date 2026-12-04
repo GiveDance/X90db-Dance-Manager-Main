@@ -27,14 +27,23 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Built-in example
+### Built-in examples
 
-My Projects always includes **Pink Venom · Example**, independent of browser
-storage and hostname/port. It contains Charlotte's supplied original video,
-seven formation changes, four sections, one movement cue, and the saved rhythm
-analysis. The source metadata is preserved in `src/data/examples/pink-venom.json`;
-the matching 20.8 MB video is in `public/examples/pink-venom.mp4`.
-These assets are included in the static export and its offline cache.
+My Projects always includes **Pink Venom · Example**, **JENNIE “Mantra” · Example**,
+and **张艺兴《面纱》· Example**, independent of browser storage and hostname/port.
+Each example preserves its supplied full video and saved rhythm analysis.
+Pink Venom retains its seven formation changes, four sections, and movement cue;
+《面纱》 retains all six supplied formation changes. Source metadata lives in
+`src/data/examples/`, with matching videos in `public/examples/`:
+
+| Example | Metadata | Video |
+| --- | --- | --- |
+| Pink Venom | `pink-venom.json` | `pink-venom.mp4` (20.8 MB) |
+| JENNIE “Mantra” | `jennie-mantra.json` | `jennie-mantra.mp4` (13.9 MB) |
+| 张艺兴《面纱》 | `zhang-yixing-mian-sha.json` | `zhang-yixing-mian-sha.mp4` (139.8 MB) |
+
+All three videos are included in the static export and offline cache. The two
+new videos use Git LFS because 《面纱》 exceeds GitHub's regular file-size limit.
 
 **Copy and practice** saves a new editable practice project before opening it.
 **Copy performance** first saves an editable practice copy, then links
@@ -43,21 +52,23 @@ saved normally; the example cannot be edited, deleted, or paired with a user's
 performance project. Clearing site data removes user projects but not the bundled
 example. Existing projects, media, and parsed rhythm data are not overwritten or
 reanalyzed when copying. Offline access requires a completed offline installation;
-the example remains recoverable from the repository if browser caches are cleared.
+the examples remain recoverable from the repository if browser caches are cleared.
 
-The example also includes an eight-part generated composition in
+Pink Venom also includes an eight-part generated composition in
 `src/data/examples/pink-venom-composition.json`, using the exact ranges from the
 requested `Pink Venom · Example copy 48874c56` project. **Copy performance** starts
 with this composition. **Copy and practice** retains preset
 provenance so its first performance counterpart also receives it. Clip identities
 are regenerated for each new performance. Existing projects and existing paired
 performances are not overwritten or reseeded, including when their names match
-the example. Rhythm analysis, formations, and source media are unchanged.
+the example. JENNIE “Mantra” and 《面纱》 intentionally have no built-in composition;
+their performance projects start without clips. Rhythm analysis, formations, and
+source media are unchanged.
 
-New copies use readable incrementing names (`Pink Venom · Example copy 1`,
-`Pink Venom · Example copy 2`, `Pink Venom · Example copy 3`, ...).
-The next number is chosen from the saved local library; existing copies retain
-their names and internal identities.
+New copies use readable per-example incrementing names (`Pink Venom · Example copy 1`,
+`JENNIE “Mantra” · Example copy 1`, `张艺兴《面纱》· Example copy 1`, ...).
+The next number is chosen independently for each example from the saved local
+library; existing copies retain their names and internal identities.
 
 The supplied source media and formation data are distributed with this repository,
 not uploaded by the app. Repository access and the source media's existing usage

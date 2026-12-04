@@ -1,0 +1,3486 @@
+{
+  "format": "dance-manager-example-source",
+  "version": 1,
+  "meta": {
+    "id": "2b8a10c3-8126-4ba0-abf2-d39a3f2d8be8",
+    "name": "张艺兴_面纱.mp4",
+    "createdAt": 1796370985805,
+    "updatedAt": 1796375442614,
+    "bpm": 95,
+    "offset": 0.03018972748204285,
+    "detectedBpm": 95,
+    "detectedOffset": 0.6617686748504639,
+    "detectedBeats": [
+      {
+        "time": 0.6617686748504639,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 1.3119274377822876,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 1.9504761695861816,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 2.589024782180786,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 3.2275736331939697,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 3.8545124530792236,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 4.481451034545898,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 5.108389854431152,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 5.746938705444336,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 6.3854875564575195,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 7.012426376342773,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 7.639364719390869,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 8.266304016113281,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 8.904852867126465,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 9.543400764465332,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 10.170339584350586,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 10.79727840423584,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 11.424217224121094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 12.051156044006348,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 12.689704895019531,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 13.328253746032715,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 13.955192565917969,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 14.593741416931152,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 15.232290267944336,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 15.85922908782959,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 16.486167907714844,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 17.11310577392578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 17.74004554748535,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 18.36698341369629,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 19.01714324951172,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 19.644081115722656,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 20.271020889282227,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 20.897958755493164,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 21.53650665283203,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 22.17505645751953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 22.80199432373047,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 23.42893409729004,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 24.055871963500977,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 24.694421768188477,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 25.332969665527344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 25.959909439086914,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 26.58684730529785,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 27.22539710998535,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 27.86394500732422,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 28.47927474975586,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 29.117822647094727,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 29.744760513305664,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 30.371700286865234,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 30.998638153076172,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 31.637187957763672,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 32.26412582397461,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 32.90267562866211,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 33.52961349487305,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 34.16816329956055,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 34.795101165771484,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 35.42203903198242,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 36.048980712890625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 36.67591857910156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 37.3144645690918,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 37.94140625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 38.56834411621094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 39.195281982421875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 39.833831787109375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 40.472381591796875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 41.09931945800781,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 41.74947738647461,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 42.37641525268555,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 43.00335693359375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 43.63029479980469,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 44.280452728271484,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 44.90739059448242,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 45.53432846069336,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 46.16127014160156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 46.7998161315918,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 47.4267578125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 48.065303802490234,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 48.69224548339844,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 49.33079147338867,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 49.96934127807617,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 50.59627914428711,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 51.22322082519531,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 51.85015869140625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 52.47709655761719,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 53.104034423828125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 53.742584228515625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 54.381134033203125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 55.00807189941406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 55.635009765625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 56.26194763183594,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 56.90049743652344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 57.527435302734375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 58.165985107421875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 58.79292297363281,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 59.43147277832031,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 60.07002258300781,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 60.69696044921875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 61.33551025390625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 61.974056243896484,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 62.60099792480469,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 63.227935791015625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 63.85487365722656,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 64.49342346191406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 65.120361328125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 65.7589111328125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 66.38584899902344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 67.02439880371094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 67.66294860839844,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 68.28988647460938,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 68.91682434082031,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 69.54376220703125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 70.17070007324219,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 70.79763793945312,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 71.42457580566406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 72.06312561035156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 72.6900634765625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 73.32861328125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 73.95555114746094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 74.5824966430664,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 75.22103881835938,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 75.85958862304688,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 76.48652648925781,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 77.11346435546875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 77.75201416015625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 78.39056396484375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 79.01750183105469,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 79.64443969726562,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 80.2713851928711,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 80.89832305908203,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 81.53687286376953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 82.1754150390625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 82.80236053466797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 83.4292984008789,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 84.05623626708984,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 84.69478607177734,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 85.33332824707031,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 85.96027374267578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 86.58721160888672,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 87.21414947509766,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 87.8410873413086,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 88.46802520751953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 89.10657501220703,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 89.74512481689453,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 90.37206268310547,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 90.9990005493164,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 91.62593841552734,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 92.26448822021484,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 92.89142608642578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 93.52997589111328,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 94.15691375732422,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 94.79546356201172,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 95.42240142822266,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 96.0493392944336,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 96.6878890991211,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 97.31482696533203,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 97.94176483154297,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 98.5687026977539,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 99.19564819335938,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 99.82258605957031,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 100.46112823486328,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 101.09967803955078,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 101.72661590576172,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 102.37677764892578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 103.00371551513672,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 103.64226531982422,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 104.26920318603516,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 104.90775299072266,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 105.5346908569336,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 106.16162872314453,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 106.78856658935547,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 107.43872833251953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 108.06566619873047,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 108.6926040649414,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 109.31954193115234,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 109.95809173583984,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 110.59664154052734,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 111.22357940673828,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 111.85051727294922,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 112.47745513916016,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 113.10440063476562,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 113.7429428100586,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 114.36988830566406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 115.00843048095703,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 115.63536834716797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 116.26231384277344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 116.9008560180664,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 117.5394058227539,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 118.15473937988281,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 118.79328918457031,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 119.42022705078125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 120.05877685546875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 120.69731903076172,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 121.32426452636719,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 121.96280670166016,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 122.60135650634766,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 123.2282943725586,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 123.85523223876953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 124.482177734375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 125.12071990966797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 125.75926971435547,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 126.3862075805664,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 127.01315307617188,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 127.65169525146484,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 128.29025268554688,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 128.9171905517578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 129.54412841796875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 130.18267822265625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 130.8096160888672,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 131.42494201660156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 132.0518798828125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 132.67881774902344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 133.30575561523438,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 133.9326934814453,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 134.5712432861328,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 135.19818115234375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 135.83673095703125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 136.47528076171875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 137.1022186279297,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 137.71754455566406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 138.35609436035156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 139.00625610351562,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 139.6564178466797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 140.1556396484375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 140.65487670898438,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 141.1540985107422,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 141.65333557128906,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 142.15255737304688,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 142.6401824951172,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 143.12779235839844,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 143.6270294189453,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 144.1378631591797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 144.66030883789062,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 145.14793395996094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 145.63555908203125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 146.13478088378906,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 146.64561462402344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 147.15646362304688,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 147.6556854248047,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 148.143310546875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 148.61932373046875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 149.09532165527344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 149.5713348388672,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 150.04734802246094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 150.51174926757812,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 150.97613525390625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 151.60308837890625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 152.2416229248047,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 152.8801727294922,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 153.5187225341797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 154.16888427734375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 154.7958221435547,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 155.4343719482422,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 156.06130981445312,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 156.68824768066406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 157.32679748535156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 157.96534729003906,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 158.59228515625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 159.21922302246094,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 159.84616088867188,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 160.4730987548828,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 161.1116485595703,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 161.7501983642578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 162.37713623046875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 163.0040740966797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 163.63101196289062,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 164.25794982910156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 164.89649963378906,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 165.53504943847656,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 166.1619873046875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 166.78892517089844,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 167.4390869140625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 168.06602478027344,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 168.69296264648438,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 169.3199005126953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 169.94683837890625,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 170.58538818359375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 171.2123260498047,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 171.8508758544922,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 172.47781372070312,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 173.11636352539062,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 173.74330139160156,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 174.38185119628906,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 175.02040100097656,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 175.65895080566406,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 176.285888671875,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 176.91282653808594,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 177.53976440429688,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 178.17831420898438,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 178.8052520751953,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 179.4438018798828,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 180.07073974609375,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 180.70928955078125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 181.3362274169922,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 181.9747772216797,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 182.6133270263672,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 183.34475708007812,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 184.0645751953125,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 184.78439331054688,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 185.5158233642578,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      }
+    ],
+    "analysisBeats": [
+      {
+        "time": 0.03018972748204285,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 0.6803484904138666,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 1.3188972222177606,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 1.9574458348123651,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 2.5959946858255485,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 3.2229335057108024,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 3.849872087177477,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 4.476810907062731,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 5.115359758075915,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 5.753908609089098,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 6.380847428974352,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 7.007785772022448,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 7.63472506874486,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 8.273273919758044,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 8.91182181709691,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 9.538760636982165,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 10.165699456867419,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 10.792638276752673,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 11.419577096637926,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 12.05812594765111,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 12.696674798664294,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 13.323613618549548,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 13.962162469562731,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 14.600711320575915,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 15.227650140461169,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 15.854588960346423,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 16.48152682655736,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 17.10846660011693,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 17.735404466327868,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 18.385564302143298,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 19.012502168354235,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 19.639441941913805,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 20.266379808124743,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 20.90492770546361,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 21.54347751015111,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 22.170415376362048,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 22.797355149921618,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 23.424293016132555,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 24.062842820820055,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 24.701390718158923,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 25.328330491718493,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 25.95526835792943,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 26.59381816261693,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 27.232366059955798,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 27.847695802387438,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 28.486243699726305,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 29.113181565937243,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 29.740121339496813,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 30.36705920570775,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 31.00560901039525,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 31.632546876606188,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 32.27109668129369,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 32.89803454750463,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 33.53658435219213,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 34.16352221840307,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 34.790460084614004,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 35.41740176552221,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 36.044339631733145,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 36.68288562172338,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 37.30982730263158,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 37.93676516884252,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 38.56370303505346,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 39.20225283974096,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 39.84080264442846,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 40.467740510639395,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 41.11789843910619,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 41.74483630531713,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 42.37177798622533,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 42.99871585243627,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 43.64887378090307,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 44.275811647114004,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 44.90274951332494,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 45.529691194233145,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 46.16823718422338,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 46.79517886513158,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 47.43372485512182,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 48.06066653603002,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 48.699212526020254,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 49.337762330707754,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 49.96470019691869,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 50.591641877826895,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 51.21857974403783,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 51.84551761024877,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 52.47245547645971,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 53.11100528114721,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 53.74955508583471,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 54.376492952045645,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 55.00343081825658,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 55.63036868446752,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 56.26891848915502,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 56.89585635536596,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 57.53440616005346,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 58.161344026264395,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 58.799893830951895,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 59.438443635639395,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 60.06538150185033,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 60.70393130653783,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 61.34247729652807,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 61.96941897743627,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 62.59635684364721,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 63.223294709858145,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 63.861844514545645,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 64.48878238075658,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 65.12733218544408,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 65.75427005165501,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 66.39281985634251,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 67.03136966103001,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 67.65830752724095,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 68.28524539345189,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 68.91218325966283,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 69.53912112587376,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 70.1660589920847,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 70.79299685829564,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 71.43154666298314,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 72.05848452919408,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 72.69703433388158,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 73.32397220009251,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 73.95091769569798,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 74.58945987099095,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 75.22800967567845,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 75.85494754188939,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 76.48188540810033,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 77.12043521278783,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 77.75898501747533,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 78.38592288368626,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 79.0128607498972,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 79.63980624550267,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 80.2667441117136,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 80.9052939164011,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 81.54383609169408,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 82.17078158729954,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 82.79771945351048,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 83.42465731972142,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 84.06320712440892,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 84.70174929970189,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 85.32869479530736,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 85.9556326615183,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 86.58257052772923,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 87.20950839394017,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 87.8364462601511,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 88.4749960648386,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 89.1135458695261,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 89.74048373573704,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 90.36742160194798,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 90.99435946815892,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 91.63290927284642,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 92.25984713905736,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 92.89839694374486,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 93.5253348099558,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 94.1638846146433,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 94.79082248085423,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 95.41776034706517,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 96.05631015175267,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 96.6832480179636,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 97.31018588417454,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 97.93712375038548,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 98.56406924599095,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 99.19100711220189,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 99.82954928749486,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 100.46809909218236,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 101.0950369583933,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 101.74519870155736,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 102.3721365677683,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 103.0106863724558,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 103.63762423866673,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 104.27617404335423,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 104.90311190956517,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 105.5300497757761,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 106.15698764198704,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 106.8071493851511,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 107.43408725136204,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 108.06102511757298,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 108.68796298378392,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 109.32651278847142,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 109.96506259315892,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 110.59200045936986,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 111.2189383255808,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 111.84587619179173,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 112.4728216873972,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 113.11136386269017,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 113.73830935829564,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 114.3768515335886,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 115.00378939979954,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 115.63073489540501,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 116.26927707069798,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 116.90782687538548,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 117.52316043251439,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 118.16171023720189,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 118.78864810341283,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 119.42719790810033,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 120.0657400833933,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 120.69268557899876,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 121.33122775429173,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 121.96977755897923,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 122.59671542519017,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 123.2236532914011,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 123.85059878700658,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 124.48914096229954,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 125.12769076698704,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 125.75462863319798,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 126.38157412880345,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 127.02011630409642,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 127.65867373817845,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 128.2856116043894,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 128.91254947060034,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 129.55109927528784,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 130.17803714149878,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 130.79336306923315,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 131.4203009354441,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 132.04723880165503,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 132.67417666786596,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 133.3011145340769,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 133.9396643387644,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 134.56660220497534,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 135.20515200966284,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 135.84370181435034,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 136.47063968056128,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 137.08596560829565,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 137.72451541298315,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 138.37467715614721,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 139.02483889931128,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 139.5240607010691,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 140.02329776161596,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 140.52251956337378,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 141.02175662392065,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 141.52097842567846,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 142.00860354774878,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 142.49621341103003,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 142.9954504715769,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 143.50628421181128,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 144.02872989052221,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 144.51635501259253,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 145.00398013466284,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 145.50320193642065,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 146.01403567665503,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 146.52488467567846,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 147.02410647743628,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 147.5117315995066,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 147.98774478310034,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 148.46374270790503,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 148.93975589149878,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 149.41576907509253,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 149.88017032020971,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 150.34455630653784,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 150.97150943153784,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 151.61004397743628,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 152.24859378212378,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 152.88714358681128,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 153.53730532997534,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 154.16424319618628,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 154.80279300087378,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 155.42973086708471,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 156.05666873329565,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 156.69521853798315,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 157.33376834267065,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 157.9607062088816,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 158.58764407509253,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 159.21458194130346,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 159.8415198075144,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 160.4800696122019,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 161.1186194168894,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 161.74555728310034,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 162.37249514931128,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 162.99943301552221,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 163.62637088173315,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 164.26492068642065,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 164.90347049110815,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 165.5304083573191,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 166.15734622353003,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 166.8075079666941,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 167.43444583290503,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 168.06138369911596,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 168.6883215653269,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 169.31525943153784,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 169.95380923622534,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 170.58074710243628,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 171.21929690712378,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 171.84623477333471,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 172.48478457802221,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 173.11172244423315,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 173.75027224892065,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 174.38882205360815,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 175.02737185829565,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 175.6543097245066,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 176.28124759071753,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 176.90818545692846,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 177.54673526161596,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 178.1736731278269,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 178.8122229325144,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 179.43916079872534,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 180.07771060341284,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 180.70464846962378,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 181.34319827431128,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 181.98174807899878,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 182.71317813270971,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 183.4329962479441,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 184.15281436317846,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      },
+      {
+        "time": 184.8842444168894,
+        "beatInBar": null,
+        "confidence": 0.3591961878582947
+      }
+    ],
+    "analysisEngine": "essentia",
+    "analysisConfidence": 0.8314866522083216,
+    "musicStart": 1.28,
+    "performanceStart": 0.6803484904138666,
+    "duration": 186.325,
+    "size": 146553912,
+    "type": "video/mp4",
+    "cover": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAC0AUADASIAAhEBAxEB/8QAGQABAQEBAQEAAAAAAAAAAAAAAAECAwQH/8QALBAAAgICAQQBBAIBBQEAAAAAAAECEQMSIRMxQVFhBCJxgTJSoRQjQpHBsf/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABgRAQEBAQEAAAAAAAAAAAAAAAABETFB/9oADAMBAAIRAxEAPwD5gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAfoAAOAABePRAAKCAAAABQAH6H6BAL+h+kQAX9IfogAv6IABQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAEBSpAZBqm3SRpQ59gcy0al6oyAALftAQh0+1+GHFfIHMFcaC5AgNNEAgKQAAUCAAAAAAAAAAAUgApAAKCADVIakFgaUGVQS7sxbFsDrrH2OnF9mcrZdmB06V+UZcUnTZE5SdIji0B3jiT52VDJGOOPDts4KTT4YbcnywO2OKn3dJf5OnTglxKjzWyNt+QNZEtuHZmjWOtuTo1H0grgalFQaW1/g3NJVwc6vkI7Y8cZP7nxRYTUJtShcfHwc1k1g0lyzDnJvuB7bhJVp3PLkg8cv8A4d/p5TlG5Pg6ThGapoDhGOOUU9qL0sf9jhOLxzcSW/YHd4Yf2J0Y/wBkcrfsmz9sDr04L/kNYdrOLYsDppHwydNe0Yti2BrVeWPtRkgGrQsyALYIAALRUgMg1RKAgNJCgMg1QoCA6KC8mJRpgSrOnTSX3S5JFK+Uzbi+8VQqpicYtt/o3OSkuxx8uzbbXDA5y7kXc06fCEY26CIE+Dbx0m2cwNvk7UeazayuqpBY3P15Od2yOTbtkCNVbM3T48G8f3SUW6TNzw0+Lr5AQnNviVHVTyLvTOMKjKn2Z0vgLHPO9pJpOzmuDrkto5pBG9YyVVTMSg4/gtX2NwbS1kuPkDiDrPFTtdjOnwBgHTpv0OmBzIb1DiBgGtWXQDINaigOzxonTROqXqFB4yaIryL0TqICqBdCdQvVAafA0+C9VE6qAqi14MutqNLKZbUiK6dN+jjKfhHR5ZqPtnD+T+QCi77Cd9ztGC4e3NeiZIOTdcdgjgag9ZJslEYHbLl2hSXD8nA05XVtv8mQAAAAqq+Q6vgAnTTXg9cs6eNfam37PGaT4A6ZpqUqgqSNw3cUedHohOorjsSrF2lFXJkf1C+TM5bKvBzlGo7Wiwrus8H7RreL8njKDXq2jdJlbS7HmindnWCcgNuTFP0VRo0uCoxXwKNOXwTdAZaZlpmnkSMdQA4szqzXUJv8AcgQEFBAUUWABbDFCgFixqKIOjddjMX9/CQSbZ0hil3tIK1S7XX+SqHp2WMPM6bEpxgQxxnilFW6/RxZ1yZXJV4ORUaUW1wRpruejBC8dvyc8/E0vgDkAAAAAqTfZEPVFXBX6PPNVJoLi45U+VaOil6JCMZL5KtoulFflgwqTVF6aa5Zbb8/9GFJ21Hkl28WZ65Ph0PQHkrL0dXGu0TLy/1VHEAd+syPKzjYsDo5mXIzYKFggIKQAAAAKACiot0Si0BSpmQBqxZABdq5RtZpRj/GyY1tNr4NwUZ7UnX/AKRXLaU3Wz59BRXd23fk7vHCCUa+53ydFFRnS9f+geOaaXKowen6nnEm/wCzPKEezDxiR5sktptnectcK/B5QoAAgAAPXjd41+Dz5f5s7YX/ALZwm7b/ACRUjJxdo9EckZx+7hmMeOLXJqWJKK179yoslCSScjnkSjxGqEsU0r7jJilCNugrmVfyEe5Y9wi6sOLNADnqSjoKQHOhR0pE1A5g3qHEDANNEAgLRaAyUuooCWLLQoCWLLQoCWWxqNQJbu02ajklFVF0u5ns+CAdFln1FNu2jtH6jZJOP33xR5nVKrvyWD1mpemB6PqZJ40kn/KzzdzpkyKcElGjGP8AnFfIHb6nx6POenO7j+GeYLQABAAqVtL2B6MKax37Zw7yR6nFLHrH0eTswtemPCNrx+DnBxl2f6LllLHCLVfIR0auTX4ZjKm8eTnszP8AqE4/x+43mlWKVR5a5A8qlQumZKuWBqxsTUagXYbE1LqA2GxNRqBdhZNRqBbJY1GoGqFCxZQFCwAoAoEotAABRSN0gOcuWNXVkOjdRVcWiDmAAKlfbwQADvGSm/k08cHy0c/p1bbOwVzeFe2Y6aurO0mcpummBViXmzrjxRV8dkF2OmPyBzlLWLPK+5680Uofs8suZAS+Ko3HLWNwatPt8HMBBcM7ZMylFpR7nKidwBV3IAOoFiygBZbQEBeCcAUULFgKFCxYHLZk2ZAQXZl2ZkAa2Y2ZkAa3Y2ZkAa3Ycm+5kACttkAAAAUWQAajNxdo11p/BzAG3kl7Js7syANrLJeTUc849mjkAOss85xptUc7IAAAAtsWQAWyAAa2Y2ZkAa3Y3ZkAa3Y2ZkAa2Y2ZkAa2Y2ZkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/2Q==",
+    "markers": [],
+    "formationChanges": [
+      {
+        "id": "742ad6f8-2eb4-4564-9c97-d2a421d4e329",
+        "startTime": 5.115359758075915,
+        "endTime": 7.007785772022448,
+        "startPositions": [
+          {
+            "dancer": 1,
+            "x": 0.18,
+            "y": 0.333333333
+          },
+          {
+            "dancer": 2,
+            "x": 0.34,
+            "y": 0.555555556
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.722222222
+          },
+          {
+            "dancer": 4,
+            "x": 0.66,
+            "y": 0.555555556
+          },
+          {
+            "dancer": 5,
+            "x": 0.82,
+            "y": 0.333333333
+          },
+          {
+            "dancer": 6,
+            "x": 0.078125,
+            "y": 0.111111111
+          },
+          {
+            "dancer": 7,
+            "x": 0.953125,
+            "y": 0.111111111
+          }
+        ],
+        "endPositions": [
+          {
+            "dancer": 1,
+            "x": 0.234375,
+            "y": 0.361111111
+          },
+          {
+            "dancer": 2,
+            "x": 0.359375,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.65625,
+            "y": 0.583333333
+          },
+          {
+            "dancer": 5,
+            "x": 0.765625,
+            "y": 0.361111111
+          },
+          {
+            "dancer": 6,
+            "x": 0.421875,
+            "y": 0.361111111
+          },
+          {
+            "dancer": 7,
+            "x": 0.578125,
+            "y": 0.361111111
+          }
+        ]
+      },
+      {
+        "id": "460f03a5-3951-4111-8d36-9d0904451aad",
+        "startTime": 11.419577096637926,
+        "endTime": 12.05812594765111,
+        "startPositions": [
+          {
+            "dancer": 1,
+            "x": 0.234375,
+            "y": 0.361111111
+          },
+          {
+            "dancer": 2,
+            "x": 0.359375,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.65625,
+            "y": 0.583333333
+          },
+          {
+            "dancer": 5,
+            "x": 0.765625,
+            "y": 0.361111111
+          },
+          {
+            "dancer": 6,
+            "x": 0.421875,
+            "y": 0.361111111
+          },
+          {
+            "dancer": 7,
+            "x": 0.578125,
+            "y": 0.361111111
+          }
+        ],
+        "endPositions": [
+          {
+            "dancer": 1,
+            "x": 0.25,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 2,
+            "x": 0.359375,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.65625,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 5,
+            "x": 0.765625,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 6,
+            "x": 0.140625,
+            "y": 0.194444444
+          },
+          {
+            "dancer": 7,
+            "x": 0.875,
+            "y": 0.166666667
+          }
+        ]
+      },
+      {
+        "id": "52d8f40c-082b-45de-a7e4-31c47248807f",
+        "startTime": 20.266379808124743,
+        "endTime": 20.90492770546361,
+        "startPositions": [
+          {
+            "dancer": 1,
+            "x": 0.25,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 2,
+            "x": 0.359375,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.65625,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 5,
+            "x": 0.765625,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 6,
+            "x": 0.140625,
+            "y": 0.194444444
+          },
+          {
+            "dancer": 7,
+            "x": 0.875,
+            "y": 0.166666667
+          }
+        ],
+        "endPositions": [
+          {
+            "dancer": 1,
+            "x": 0.25,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 2,
+            "x": 0.359375,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.65625,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 5,
+            "x": 0.765625,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 6,
+            "x": 0.140625,
+            "y": 0.194444444
+          },
+          {
+            "dancer": 7,
+            "x": 0.875,
+            "y": 0.166666667
+          }
+        ]
+      },
+      {
+        "id": "d79d0c05-c21a-4936-8533-4d5866643523",
+        "startTime": 27.232366059955798,
+        "endTime": 30.36705920570775,
+        "startPositions": [
+          {
+            "dancer": 1,
+            "x": 0.25,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 2,
+            "x": 0.359375,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.65625,
+            "y": 0.611111111
+          },
+          {
+            "dancer": 5,
+            "x": 0.765625,
+            "y": 0.416666667
+          },
+          {
+            "dancer": 6,
+            "x": 0.140625,
+            "y": 0.194444444
+          },
+          {
+            "dancer": 7,
+            "x": 0.875,
+            "y": 0.166666667
+          }
+        ],
+        "endPositions": [
+          {
+            "dancer": 1,
+            "x": 0.125,
+            "y": 0.694444444
+          },
+          {
+            "dancer": 2,
+            "x": 0.40625,
+            "y": 0.5
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.640625,
+            "y": 0.5
+          },
+          {
+            "dancer": 5,
+            "x": 0.890625,
+            "y": 0.694444444
+          },
+          {
+            "dancer": 6,
+            "x": 0.3125,
+            "y": 0.305555556
+          },
+          {
+            "dancer": 7,
+            "x": 0.734375,
+            "y": 0.305555556
+          }
+        ]
+      },
+      {
+        "id": "f85da2a8-c742-447f-bfa1-f5a4b828f883",
+        "startTime": 37.93676516884252,
+        "endTime": 41.74483630531713,
+        "startPositions": [
+          {
+            "dancer": 1,
+            "x": 0.125,
+            "y": 0.694444444
+          },
+          {
+            "dancer": 2,
+            "x": 0.40625,
+            "y": 0.5
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.640625,
+            "y": 0.5
+          },
+          {
+            "dancer": 5,
+            "x": 0.890625,
+            "y": 0.694444444
+          },
+          {
+            "dancer": 6,
+            "x": 0.3125,
+            "y": 0.305555556
+          },
+          {
+            "dancer": 7,
+            "x": 0.734375,
+            "y": 0.305555556
+          }
+        ],
+        "endPositions": [
+          {
+            "dancer": 1,
+            "x": 0.40625,
+            "y": 0.5
+          },
+          {
+            "dancer": 2,
+            "x": 0.328125,
+            "y": 0.333333333
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.703125,
+            "y": 0.333333333
+          },
+          {
+            "dancer": 5,
+            "x": 0.609375,
+            "y": 0.527777778
+          },
+          {
+            "dancer": 6,
+            "x": 0.25,
+            "y": 0.138888889
+          },
+          {
+            "dancer": 7,
+            "x": 0.8125,
+            "y": 0.138888889
+          }
+        ]
+      },
+      {
+        "id": "2c779caa-6346-4699-bf34-6199100e061c",
+        "startTime": 48.699212526020254,
+        "endTime": 49.337762330707754,
+        "startPositions": [
+          {
+            "dancer": 1,
+            "x": 0.40625,
+            "y": 0.5
+          },
+          {
+            "dancer": 2,
+            "x": 0.328125,
+            "y": 0.333333333
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.703125,
+            "y": 0.333333333
+          },
+          {
+            "dancer": 5,
+            "x": 0.609375,
+            "y": 0.527777778
+          },
+          {
+            "dancer": 6,
+            "x": 0.25,
+            "y": 0.138888889
+          },
+          {
+            "dancer": 7,
+            "x": 0.8125,
+            "y": 0.138888889
+          }
+        ],
+        "endPositions": [
+          {
+            "dancer": 1,
+            "x": 0.28125,
+            "y": 0.638888889
+          },
+          {
+            "dancer": 2,
+            "x": 0.09375,
+            "y": 0.444444444
+          },
+          {
+            "dancer": 3,
+            "x": 0.5,
+            "y": 0.666666667
+          },
+          {
+            "dancer": 4,
+            "x": 0.921875,
+            "y": 0.444444444
+          },
+          {
+            "dancer": 5,
+            "x": 0.734375,
+            "y": 0.583333333
+          },
+          {
+            "dancer": 6,
+            "x": 0.34375,
+            "y": 0.25
+          },
+          {
+            "dancer": 7,
+            "x": 0.671875,
+            "y": 0.25
+          }
+        ]
+      }
+    ],
+    "formationAudiencePosition": "bottom",
+    "sections": []
+  },
+  "videoFile": "zhang-yixing-mian-sha.mp4"
+}
